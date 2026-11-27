@@ -48,7 +48,7 @@ class AuctionsController < ApplicationController
     else
       @auction = result.auction
       respond_to do |format|
-        format.html { render :new, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
 
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace("auction-form", partial: "auctions/form", locals: { auction: @auction, url: auctions_path })
@@ -68,7 +68,7 @@ class AuctionsController < ApplicationController
     else
       @auction = result.auction
       respond_to do |format|
-        format.html { render :new, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
 
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace("auction-form", partial: "auctions/form", locals: { auction: @auction, url: auction_path(@auction) })
