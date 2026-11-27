@@ -13,7 +13,7 @@ ActiveRecordDoctor.configure do
 
     # Add project-specific tables here.
     /\Aff_/,
-    /\Amotor_/
+    /\Agood_job_/
   ]
 
   global :ignore_models, [
@@ -72,6 +72,9 @@ ActiveRecordDoctor.configure do
 
   detector :missing_presence_validation,
     ignore_attributes: [
+      "GoodJob::ConcurrencyClaim.job_id",
+      "GoodJob::ConcurrencyClaim.state",
+      "GoodJob::ConcurrencyClaim.key",
       "Horses::Horse.status",
       "Horses::Horse::Broodmare.status",
       "Horses::Horse::Foal.status",
@@ -224,4 +227,3 @@ ActiveRecordDoctor.configure do
       "idx_on_horse_id_first_jockey_id_second_jockey_id_th_b7c0ac41cd"
     ]
 end
-

@@ -5245,6 +5245,21 @@ CREATE TABLE public.good_job_batches (
 
 
 --
+-- Name: good_job_concurrency_claims; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.good_job_concurrency_claims (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    created_at timestamp(6) with time zone NOT NULL,
+    updated_at timestamp(6) with time zone NOT NULL,
+    job_id uuid NOT NULL,
+    locked_by_id uuid,
+    state smallint NOT NULL,
+    key text NOT NULL
+);
+
+
+--
 -- Name: good_job_executions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -8753,6 +8768,14 @@ ALTER TABLE ONLY public.good_job_batches
 
 
 --
+-- Name: good_job_concurrency_claims good_job_concurrency_claims_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.good_job_concurrency_claims
+    ADD CONSTRAINT good_job_concurrency_claims_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: good_job_executions good_job_executions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -11365,10 +11388,10 @@ CREATE INDEX index_eclipse_award_votes_on_voter_id ON public.eclipse_award_votes
 
 
 --
--- Name: index_eclipse_awards_on_year_and_category; Type: INDEX; Schema: public; Owner: -
+-- Name: index_eclipse_awards_on_year_and_category_and_awardable_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_eclipse_awards_on_year_and_category ON public.eclipse_awards USING btree (year, category);
+CREATE UNIQUE INDEX index_eclipse_awards_on_year_and_category_and_awardable_id ON public.eclipse_awards USING btree (year, category, awardable_id);
 
 
 --
@@ -11624,6 +11647,48 @@ CREATE INDEX index_game_alerts_on_start_time ON public.game_alerts USING btree (
 
 
 --
+-- Name: index_good_job_batches_on_created_at_and_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_batches_on_created_at_and_id ON public.good_job_batches USING btree (created_at DESC, id DESC);
+
+
+--
+-- Name: index_good_job_batches_on_finished_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_batches_on_finished_at ON public.good_job_batches USING btree (finished_at) WHERE (finished_at IS NOT NULL);
+
+
+--
+-- Name: index_good_job_concurrency_claims_for_promotion; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_concurrency_claims_for_promotion ON public.good_job_concurrency_claims USING btree (key, state, created_at);
+
+
+--
+-- Name: index_good_job_concurrency_claims_on_job_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_concurrency_claims_on_job_id ON public.good_job_concurrency_claims USING btree (job_id);
+
+
+--
+-- Name: index_good_job_concurrency_claims_on_key_and_job_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_good_job_concurrency_claims_on_key_and_job_id ON public.good_job_concurrency_claims USING btree (key, job_id);
+
+
+--
+-- Name: index_good_job_concurrency_claims_on_locked_by_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_concurrency_claims_on_locked_by_id ON public.good_job_concurrency_claims USING btree (locked_by_id) WHERE (locked_by_id IS NOT NULL);
+
+
+--
 -- Name: index_good_job_executions_on_active_job_id_and_created_at; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -11631,10 +11696,24 @@ CREATE INDEX index_good_job_executions_on_active_job_id_and_created_at ON public
 
 
 --
+-- Name: index_good_job_executions_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_executions_on_created_at ON public.good_job_executions USING btree (created_at);
+
+
+--
 -- Name: index_good_job_executions_on_process_id_and_created_at; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX index_good_job_executions_on_process_id_and_created_at ON public.good_job_executions USING btree (process_id, created_at);
+
+
+--
+-- Name: index_good_job_executions_on_scheduled_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_job_executions_on_scheduled_at ON public.good_job_executions USING btree (scheduled_at);
 
 
 --
@@ -11652,6 +11731,20 @@ CREATE UNIQUE INDEX index_good_job_settings_on_key ON public.good_job_settings U
 
 
 --
+-- Name: index_good_jobs_dequeue_by_queue; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_jobs_dequeue_by_queue ON public.good_jobs USING btree (queue_name, priority, created_at) WHERE ((finished_at IS NULL) AND (locked_by_id IS NULL));
+
+
+--
+-- Name: index_good_jobs_dequeue_by_queue_scheduled_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_jobs_dequeue_by_queue_scheduled_at ON public.good_jobs USING btree (queue_name, priority, scheduled_at) WHERE ((finished_at IS NULL) AND (locked_by_id IS NULL));
+
+
+--
 -- Name: index_good_jobs_for_candidate_dequeue_unlocked; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -11663,13 +11756,6 @@ CREATE INDEX index_good_jobs_for_candidate_dequeue_unlocked ON public.good_jobs 
 --
 
 CREATE INDEX index_good_jobs_jobs_on_finished_at_only ON public.good_jobs USING btree (finished_at) WHERE (finished_at IS NOT NULL);
-
-
---
--- Name: index_good_jobs_jobs_on_priority_created_at_when_unfinished; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_good_jobs_jobs_on_priority_created_at_when_unfinished ON public.good_jobs USING btree (priority DESC NULLS LAST, created_at) WHERE (finished_at IS NULL);
 
 
 --
@@ -11687,10 +11773,24 @@ CREATE INDEX index_good_jobs_on_batch_callback_id ON public.good_jobs USING btre
 
 
 --
+-- Name: index_good_jobs_on_batch_callback_id_unfinished; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_jobs_on_batch_callback_id_unfinished ON public.good_jobs USING btree (batch_callback_id) WHERE ((batch_callback_id IS NOT NULL) AND (finished_at IS NULL));
+
+
+--
 -- Name: index_good_jobs_on_batch_id; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX index_good_jobs_on_batch_id ON public.good_jobs USING btree (batch_id) WHERE (batch_id IS NOT NULL);
+
+
+--
+-- Name: index_good_jobs_on_batch_id_unfinished; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_jobs_on_batch_id_unfinished ON public.good_jobs USING btree (batch_id) WHERE ((batch_id IS NOT NULL) AND (finished_at IS NULL));
 
 
 --
@@ -11725,7 +11825,7 @@ CREATE INDEX index_good_jobs_on_cron_key_and_created_at_cond ON public.good_jobs
 -- Name: index_good_jobs_on_cron_key_and_cron_at_cond; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_good_jobs_on_cron_key_and_cron_at_cond ON public.good_jobs USING btree (cron_key, cron_at) WHERE (cron_key IS NOT NULL);
+CREATE UNIQUE INDEX index_good_jobs_on_cron_key_and_cron_at_cond ON public.good_jobs USING btree (cron_key, cron_at DESC NULLS LAST) WHERE (cron_key IS NOT NULL);
 
 
 --
@@ -11733,6 +11833,13 @@ CREATE UNIQUE INDEX index_good_jobs_on_cron_key_and_cron_at_cond ON public.good_
 --
 
 CREATE INDEX index_good_jobs_on_discarded ON public.good_jobs USING btree (finished_at DESC) WHERE ((finished_at IS NOT NULL) AND (error IS NOT NULL));
+
+
+--
+-- Name: index_good_jobs_on_discarded_job_class; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_good_jobs_on_discarded_job_class ON public.good_jobs USING btree (job_class, finished_at) WHERE ((finished_at IS NOT NULL) AND (error IS NOT NULL));
 
 
 --
@@ -11764,24 +11871,10 @@ CREATE INDEX index_good_jobs_on_priority_scheduled_at_unfinished ON public.good_
 
 
 --
--- Name: index_good_jobs_on_priority_scheduled_at_unfinished_unlocked; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_good_jobs_on_priority_scheduled_at_unfinished_unlocked ON public.good_jobs USING btree (priority, scheduled_at) WHERE ((finished_at IS NULL) AND (locked_by_id IS NULL));
-
-
---
 -- Name: index_good_jobs_on_queue_name; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX index_good_jobs_on_queue_name ON public.good_jobs USING btree (queue_name);
-
-
---
--- Name: index_good_jobs_on_queue_name_and_scheduled_at; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_good_jobs_on_queue_name_and_scheduled_at ON public.good_jobs USING btree (queue_name, scheduled_at) WHERE (finished_at IS NULL);
 
 
 --
@@ -14932,6 +15025,28 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261207163010'),
+('20261207163009'),
+('20261207163008'),
+('20261207163007'),
+('20261207163006'),
+('20261207163005'),
+('20261207163004'),
+('20261207163003'),
+('20261201123951'),
+('20261201123828'),
+('20261201123827'),
+('20261201123826'),
+('20261201123825'),
+('20261201123824'),
+('20261201123823'),
+('20261201123822'),
+('20261201123821'),
+('20261201123820'),
+('20261201123819'),
+('20261201123818'),
+('20261201123817'),
+('20261201123816'),
 ('20261130100559'),
 ('20261126230922'),
 ('20261126131939'),

@@ -23,7 +23,7 @@ class CurrentStable::PushSubscriptionsController < AuthenticatedController
     if subscription.save
       format.json { render :show, status: :ok, location: subscription }
     else
-      format.json { render json: subscription.errors, status: :unprocessable_entity }
+      format.json { render json: subscription.errors, status: :unprocessable_content }
     end
   end
 
