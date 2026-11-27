@@ -174,7 +174,7 @@ module Racing
 
     def update_activity(user)
       activity = user.activity || user.build_activity
-      activities = activity.activities
+      activities = activity.activities.symbolize_keys
       activities[:entered_race] = Time.current
       activity.update(activities:)
     end
@@ -203,4 +203,3 @@ module Racing
     end
   end
 end
-
