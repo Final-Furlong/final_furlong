@@ -23,7 +23,7 @@ module Horse
       else
         @termination_request = result.termination
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("lease-termination-form", partial: "horse/lease_terminations/form",
