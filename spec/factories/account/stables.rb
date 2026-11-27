@@ -15,7 +15,7 @@ end
 #  available_balance :bigint           default(0), indexed
 #  description       :text
 #  last_online_at    :datetime         indexed
-#  miles_from_track  :integer          default(1), not null
+#  miles_from_track  :integer          default(10), not null
 #  name              :string           not null
 #  slug              :string           indexed
 #  total_balance     :bigint           default(0), indexed
