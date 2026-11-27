@@ -18,7 +18,7 @@ module Horse
         redirect_to horse_path(horse)
       else
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("race-options-form", partial: "horse/race_options/form", locals: { options: result.options, horse: })
