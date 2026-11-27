@@ -134,3 +134,4 @@ Rails.application.configure do
     dashboard_default_locale: :en
   }
 end
+
