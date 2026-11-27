@@ -25,7 +25,7 @@ class UsersController < AuthenticatedController
     else
       flash[:alert] = t(".failure")
       respond_to do |format|
-        format.html { render :edit, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
 
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace("user-form", partial: "users/form", locals: { user: @user })
