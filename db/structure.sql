@@ -14932,6 +14932,7 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261130100559'),
 ('20261126230922'),
 ('20261126131939'),
 ('20261125111418'),

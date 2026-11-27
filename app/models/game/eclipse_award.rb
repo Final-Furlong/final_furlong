@@ -9,6 +9,7 @@ module Game
     belongs_to :awardable, polymorphic: true
 
     validates :year, :category, presence: true
+    validates :category, uniqueness: { scope: %i[year awardable_id] }
 
     scope :joins_awardable, ->(klass) {
       joins("INNER JOIN #{klass.table_name}
@@ -37,15 +38,15 @@ end
 #
 #  id                                                                                                                                                                                 :bigint           not null, primary key
 #  awardable_type                                                                                                                                                                     :string           not null, indexed => [awardable_id, year]
-#  category(2yo_colt,2yo_filly,3yo_colt,3yo_filly,older_horse,older_mare,sprinter,classic,endurance,turf_horse,turf_mare,sc_colt,sc_filly,sc_horse,sc_mare,horse,stable,breeder,sire) :enum             not null, indexed => [year]
-#  year                                                                                                                                                                               :integer          default(0), not null, indexed => [awardable_type, awardable_id], indexed => [category]
+#  category(2yo_colt,2yo_filly,3yo_colt,3yo_filly,older_horse,older_mare,sprinter,classic,endurance,turf_horse,turf_mare,sc_colt,sc_filly,sc_horse,sc_mare,horse,stable,breeder,sire) :enum             not null, indexed => [year], uniquely indexed => [year, awardable_id]
+#  year                                                                                                                                                                               :integer          default(0), not null, indexed => [awardable_type, awardable_id], indexed => [category], uniquely indexed => [category, awardable_id]
 #  created_at                                                                                                                                                                         :datetime         not null
 #  updated_at                                                                                                                                                                         :datetime         not null
-#  awardable_id                                                                                                                                                                       :bigint           not null, indexed => [awardable_type, year]
+#  awardable_id                                                                                                                                                                       :bigint           not null, indexed => [awardable_type, year], uniquely indexed => [year, category]
 #
 # Indexes
 #
-#  idx_on_awardable_type_awardable_id_year_e897327595  (awardable_type,awardable_id,year)
-#  index_eclipse_awards_on_year_and_category           (year,category)
+#  idx_on_awardable_type_awardable_id_year_e897327595          (awardable_type,awardable_id,year)
+#  index_eclipse_awards_on_year_and_category                   (year,category)
+#  index_eclipse_awards_on_year_and_category_and_awardable_id  (year,category,awardable_id) UNIQUE
 #
-

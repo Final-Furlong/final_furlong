@@ -203,7 +203,7 @@ end
 #  fee                                                      :integer          default(0), not null
 #  open_booking                                             :boolean          default(FALSE), not null, indexed
 #  status(pending, approved, bred, denied)                  :enum             not null, indexed
-#  year                                                     :integer          default(2026), not null, indexed => [stud_id, mare_id], uniquely indexed => [mare_id, stud_id], uniquely indexed => [stud_id, mare_id], indexed
+#  year                                                     :integer          default(0), not null, indexed => [stud_id, mare_id], uniquely indexed => [mare_id, stud_id], uniquely indexed => [stud_id, mare_id], indexed
 #  created_at                                               :datetime         not null
 #  updated_at                                               :datetime         not null
 #  first_foal_id                                            :bigint           uniquely indexed
