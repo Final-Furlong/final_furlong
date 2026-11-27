@@ -1,6 +1,9 @@
 inherit_from:
   - .rubocop.yml
 
+LineLength:
+  Enabled: false
+
 Layout/SpaceInsideParens:
   Enabled: false
 

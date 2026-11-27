@@ -28,7 +28,7 @@ module Horse
         redirect_to horse_path(@horse)
       else
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("comment-form", partial: "horse/comments/form", locals: { horse: @horse, comment: @comment, url: horse_comments_path(@horse) })
@@ -47,7 +47,7 @@ module Horse
         redirect_to horse_path(@horse)
       else
         respond_to do |format|
-          format.html { render :edit, status: :unprocessable_entity }
+          format.html { render :edit, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("comment-form", partial: "horse/comments/form", locals: { horse: @horse, comment: @comment, url: horse_comment_path(@horse, @comment) })
