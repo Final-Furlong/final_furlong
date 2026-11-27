@@ -43,3 +43,4 @@ class Racing::BreedersSeries::BulkSelectionJob < ApplicationJob
     store_job_info(outcome: { horses:, races: })
   end
 end
+
