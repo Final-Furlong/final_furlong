@@ -1,6 +1,6 @@
 module JSONHelpers
   def json_body
-    JSON.parse(response.body, { symbolize_names: true })
+    JSON.parse(response.body, symbolize_names: true)
   end
 
   def serialize(model:, stringify: true)
@@ -9,4 +9,3 @@ module JSONHelpers
     attributes.stringify_keys if stringify
   end
 end
-
