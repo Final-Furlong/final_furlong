@@ -7,57 +7,39 @@ describe Daily::MorningUpdatesJob, :perform_enqueued_jobs do
     end
 
     it "triggers boarding job" do
-      allow(Horses::UpdateBoardingJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Horses::UpdateBoardingJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Horses::UpdateBoardingJob)
     end
 
     it "triggers leases job" do
-      allow(Horses::UpdateLeasesJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Horses::UpdateLeasesJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Horses::UpdateLeasesJob)
     end
 
     it "triggers sales job" do
-      allow(Horses::UpdateSalesJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Horses::UpdateSalesJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Horses::UpdateSalesJob)
     end
 
     it "triggers naming job" do
-      allow(Horses::NameHorsesJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Horses::NameHorsesJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Horses::NameHorsesJob)
     end
 
     it "triggers babies job" do
-      allow(Horses::UpdateBabiesJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Horses::UpdateBabiesJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Horses::UpdateBabiesJob)
     end
 
     it "triggers future events jobs" do
-      allow(Horses::FutureEventsJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Horses::FutureEventsJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Horses::FutureEventsJob)
     end
 
     it "triggers notifications job" do
-      allow(Daily::DeleteReadNotificationsJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Daily::DeleteReadNotificationsJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Daily::DeleteReadNotificationsJob)
     end
 
     it "triggers rest days job" do
-      allow(Racing::RestDayUpdaterJob).to receive(:perform_later)
-      described_class.perform_later
-      expect(Racing::RestDayUpdaterJob).to have_received(:perform_later)
+      expect { described_class.perform_later }.to have_enqueued_job(Racing::RestDayUpdaterJob)
     end
 
     it "triggers future shipments job" do
-      allow(Daily::ProcessFutureShipmentsJob).to receive(:set).and_call_original
-      described_class.perform_later
-      expect(Daily::ProcessFutureShipmentsJob).to have_received(:set)
+      expect { described_class.perform_later }.to have_enqueued_job(Daily::ProcessFutureShipmentsJob)
     end
 
     it "stores job result" do

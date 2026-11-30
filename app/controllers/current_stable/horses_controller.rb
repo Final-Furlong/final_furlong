@@ -39,7 +39,7 @@ module CurrentStable
       if @horse.update(horse_params)
         redirect_to stable_horses_path, notice: t(".success", name: @horse.name)
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

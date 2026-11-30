@@ -50,3 +50,4 @@ end
 #  index_eclipse_awards_on_year_and_category                   (year,category)
 #  index_eclipse_awards_on_year_and_category_and_awardable_id  (year,category,awardable_id) UNIQUE
 #
+
