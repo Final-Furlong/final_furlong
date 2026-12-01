@@ -24,7 +24,7 @@ module Horse
         redirect_to horse_path(@horse), success: t(".success", name: @horse.name, schedule:)
       else
         respond_to do |format|
-          format.html { render :edit, status: :unprocessable_entity }
+          format.html { render :edit, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("training-schedule-form", partial: "horse/training_schedules/form", locals: { horse: @horse, schedule: schedule_horse })

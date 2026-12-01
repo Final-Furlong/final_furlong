@@ -1,5 +1,5 @@
-require "colorize"
 require "fileutils"
+require_relative "logging"
 
 namespace :db do
   desc "Show database size, table row counts, and index usage"
@@ -160,26 +160,6 @@ namespace :db do
       system! "systemctl --user stop final_furlong_puma_staging.service"
       log "All done!", color: :green
     end
-  end
-end
-
-private
-
-def system!(*args)
-  log "Executing #{args}"
-  if system(*args)
-    log "#{args} succeeded", color: :green
-  else
-    log "#{args} failed", color: :red
-    abort
-  end
-end
-
-def log(message, color: :yellow)
-  if color == false
-    puts "[ rake/db ] #{message}".uncolorize
-  else
-    puts "[ rake/db ] #{message}".colorize(color)
   end
 end
 
