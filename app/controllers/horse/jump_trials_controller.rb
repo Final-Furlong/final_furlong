@@ -31,7 +31,7 @@ module Horse
       else
         flash[:error] = t(".failure")
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             @trial = result.trial

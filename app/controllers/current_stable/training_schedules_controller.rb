@@ -26,7 +26,7 @@ module CurrentStable
         redirect_success
       else
         flash[:alert] = schedule_errors
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -35,7 +35,7 @@ module CurrentStable
         redirect_success
       else
         flash[:alert] = schedule_errors
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

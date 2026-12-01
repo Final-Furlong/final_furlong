@@ -26,7 +26,7 @@ module Horse
       else
         flash[:error] = t(".failure")
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("stud-options-form", partial: "horse/stud_options/form", locals: { options: result.options, horse: })
@@ -47,7 +47,7 @@ module Horse
       else
         flash[:error] = t(".failure")
         respond_to do |format|
-          format.html { render :edit, status: :unprocessable_entity }
+          format.html { render :edit, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("stud-options-form", partial: "horse/stud_options/form", locals: { options: result.options, horse: })

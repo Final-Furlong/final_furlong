@@ -38,7 +38,7 @@ module CurrentStable
         flash[:notice] = t(".success", name: schedule_horse.horse.name, schedule: schedule.name)
         redirect_to stable_training_schedules_path
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 

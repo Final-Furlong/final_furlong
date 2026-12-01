@@ -18,8 +18,8 @@ module Auctions
         redirect_to auction_horse_path(auction, auction_horse, tab: :bidding)
       else
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
-          format.turbo_stream { render :new, status: :unprocessable_entity, locals: { auction_horse:, auction:, new_bid: result.bid } }
+          format.html { render :new, status: :unprocessable_content }
+          format.turbo_stream { render :new, status: :unprocessable_content, locals: { auction_horse:, auction:, new_bid: result.bid } }
         end
       end
     end

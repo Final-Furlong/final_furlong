@@ -5,8 +5,7 @@ class Racing::RaceSeriesWinnerCheckJob < ApplicationJob
 
   good_job_concurrency_rule(
     label: -> { arguments.first[:race_id] },
-    total_limit: 1,
-    key: -> { self.class.name }
+    total_limit: 1
   )
 
   def perform(race_id:)
