@@ -41,7 +41,7 @@ en:
         bid_at: Time
         bid_history: Bid History
         bidder: Bidder
-        comment: 'Comment:'
+        comment: "Comment:"
         current_bid: Bid Amount
         no_bids: No Bids
         sells_in: Sells %{time}
@@ -57,6 +57,9 @@ en:
       form:
         comment: Comment
         reserve_price: Reserve Price
+      horse:
+        in_foal: In Foal to %{name}, due %{date}
+        in_foal_abbr: IF
       info:
         view_full_page: Full Details
       show:

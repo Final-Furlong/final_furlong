@@ -24,12 +24,15 @@ tr
           - if horse.foal_record && horse.breed_ranking_string != I18n.t("common.none")
             span.badge.badge-outline.badge-sm class="text-#{horse.foal_record.breed_ranking}" = horse.breed_ranking_string
           - else
-            span.badge.badge-outline.badge-sm.text-neutral-content/50= t("horse.no_breed_ranking")
+            span.badge.badge-outline.badge-sm.text-neutral-content/50= t("common.none")
         - elsif horse.stud?
           - if horse.foal_record && horse.breed_ranking_string != I18n.t("common.none")
             span.badge.badge-outline.badge-sm class="text-#{horse.foal_record.breed_ranking}" = horse.breed_ranking_string
           - else
             span.badge.badge-outline.badge-sm.text-neutral-content/50= t("horse.no_breed_ranking")
+      - if horse.broodmare? && horse.next_foal
+        .tooltip.ml-2.text-lg data-tip=t(".in_foal", date: l(horse.next_foal.due_date), name: horse.next_foal.stud.name)
+          span.badge.badge-outline.badge-sm.text-primary= t(".in_foal_abbr")
   - if @include_reserve
     td
       - if auction_horse.reserve_price && bid && bid.current_bid >= auction_horse.reserve_price
