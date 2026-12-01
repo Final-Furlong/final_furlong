@@ -13,8 +13,7 @@ module Racing
 
     good_job_concurrency_rule(
       label: -> { arguments.first[:date] },
-      total_limit: 2,
-      key: -> { self.class.name }
+      total_limit: 2
     )
 
     def perform(date: Date.current, number: 1)
