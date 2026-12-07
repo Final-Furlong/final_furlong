@@ -32,7 +32,7 @@ module Horse
         redirect_to horse_path(@horse) and return
       else
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("mare-booking-form", partial: "horse/pending_mare_bookings/approval_required", locals: { booking: result.booking, mare: @horse, stud: @stud })

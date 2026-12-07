@@ -19,7 +19,7 @@ module Horse
         else
           flash[:failure] = t(".failure", name: @horse.name, status: status_params[:status].titleize)
           respond_to do |format|
-            format.html { render :edit, status: :unprocessable_entity }
+            format.html { render :edit, status: :unprocessable_content }
             format.turbo_stream do
               render turbo_stream: turbo_stream.replace("status-form", partial:, locals: { horse: @horse })
             end
