@@ -13,7 +13,7 @@ ActiveRecordDoctor.configure do
 
     # Add project-specific tables here.
     /\Aff_/,
-    /\Amotor_/
+    /\Agood_job_/
   ]
 
   global :ignore_models, [
@@ -224,4 +224,3 @@ ActiveRecordDoctor.configure do
       "idx_on_horse_id_first_jockey_id_second_jockey_id_th_b7c0ac41cd"
     ]
 end
-
