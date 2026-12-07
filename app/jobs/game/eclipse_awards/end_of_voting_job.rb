@@ -99,7 +99,7 @@ class Game::EclipseAwards::EndOfVotingJob < ApplicationJob
     winner = contender.awardable
     awardable_type = %w[stable breeder].include?(category) ? "Account::Stable" : "Horses::Horse"
     return if Game::EclipseAward.exists?(awardable_type:, awardable_id: winner.id, category:, year:)
-    
+
     ActiveRecord::Base.transaction do
       ::Notifications::Game::EclipseAwardVotingNotification.param_equals("category", category).param_equals("year", year).delete_all
       Game::EclipseAward.create(
@@ -146,3 +146,4 @@ class Game::EclipseAwards::EndOfVotingJob < ApplicationJob
     end
   end
 end
+
