@@ -12,7 +12,6 @@ unless Rails.env.local?
 
     config.rails.report_rescued_exceptions = true
 
-    config.enable_logs = true
     # Patch Ruby logger to forward logs
     config.enabled_patches = [:logger]
 
@@ -21,4 +20,3 @@ unless Rails.env.local?
     config.send_default_pii = true
   end
 end
-
