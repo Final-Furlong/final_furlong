@@ -27,7 +27,7 @@ module Horse
         redirect_to stable_boardings_path
       else
         respond_to do |format|
-          format.html { render :new, status: :unprocessable_entity }
+          format.html { render :new, status: :unprocessable_content }
 
           format.turbo_stream do
             render turbo_stream: turbo_stream.replace("boarding-form", partial: "horse/boardings/form", locals: { boarding: @boarding, horse: })

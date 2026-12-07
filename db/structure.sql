@@ -11365,10 +11365,10 @@ CREATE INDEX index_eclipse_award_votes_on_voter_id ON public.eclipse_award_votes
 
 
 --
--- Name: index_eclipse_awards_on_year_and_category; Type: INDEX; Schema: public; Owner: -
+-- Name: index_eclipse_awards_on_year_and_category_and_awardable_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_eclipse_awards_on_year_and_category ON public.eclipse_awards USING btree (year, category);
+CREATE UNIQUE INDEX index_eclipse_awards_on_year_and_category_and_awardable_id ON public.eclipse_awards USING btree (year, category, awardable_id);
 
 
 --
@@ -14932,6 +14932,20 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261201123951'),
+('20261201123828'),
+('20261201123827'),
+('20261201123826'),
+('20261201123825'),
+('20261201123824'),
+('20261201123823'),
+('20261201123822'),
+('20261201123821'),
+('20261201123820'),
+('20261201123819'),
+('20261201123818'),
+('20261201123817'),
+('20261201123816'),
 ('20261130100559'),
 ('20261126230922'),
 ('20261126131939'),
