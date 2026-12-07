@@ -36,7 +36,7 @@ class HorsesController < ApplicationController
       redirect_to horse_path(@horse), success: t(".success", name: @horse.name)
     else
       respond_to do |format|
-        format.html { render :edit_name, status: :unprocessable_entity }
+        format.html { render :edit_name, status: :unprocessable_content }
 
         format.turbo_stream do
           render turbo_stream: turbo_stream.update("horse_name", partial: "horses/edit_name_form", locals: { horse: @horse })
