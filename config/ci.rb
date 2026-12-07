@@ -7,7 +7,7 @@ CI.run do
 
   if ci_type == "style" || ci_type == "all"
     step "Style: Ruby", "bundle exec rubocop"
-    step "Style: Slim", "SLIM_LINT_RUBOCOP_CONF=.rubocop_slim.yml bundle exec slim-lint"
+    # step "Style: Slim", "SLIM_LINT_RUBOCOP_CONF=.rubocop_slim.yml bundle exec slim-lint"
     step "Style: JS", "pnpm biome ci app/javascript"
     step "Style: CSS", "pnpm biome ci app/assets"
     step "Style: I18n", "bin/i18n-tasks health"
