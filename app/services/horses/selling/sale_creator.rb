@@ -89,7 +89,7 @@ module Horses::Selling
 
     def update_activity(user, type)
       activity = user.activity || user.build_activity
-      activities = activity.activities
+      activities = activity.activities.symbolize_keys
       activities[type] = Time.current
       activity.update(activities:)
     end
