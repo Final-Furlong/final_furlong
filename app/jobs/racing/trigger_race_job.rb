@@ -34,6 +34,8 @@ module Racing
 
       response = HTTParty.post(url, body: { id: race.id }, headers: { "X_API_KEY" => api_key })
       set_sentry_context(response)
+      Rails.logger.error("Received race data: ")
+      Rails.logger.error(response.parsed_response)
       if response.blank?
         Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number:)
       elsif response.code == 200
@@ -43,7 +45,6 @@ module Racing
           Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number: number + 1)
         end
       else
-        Rails.logger.error("Received invalid race data: " + response.inspect)
         body = JSON.parse(response.parsed_response, symbolize_names: true)
         message = body[:message]
         if message == "cannot write to file" || message.starts_with?("Cannot open ")
