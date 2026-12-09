@@ -16,7 +16,7 @@ class Auction < ApplicationRecord
   validates :broodmare_allowed, :outside_horses_allowed, :racehorse_allowed_2yo,
     :racehorse_allowed_3yo, :racehorse_allowed_older, :reserve_pricing_allowed,
     :stallion_allowed, :weanling_allowed, :yearling_allowed, inclusion: { in: [true, false] }
-  validates :start_time, comparison: { greater_than_or_equal_to: :today_plus_min_duration }
+  validates :start_time, comparison: { greater_than_or_equal_to: :today_plus_min_duration }, on: :create
   validates :end_time, comparison: { greater_than_or_equal_to: :start_time_plus_min_duration }, if: :start_time
   validates :end_time, comparison: { less_than_or_equal_to: :start_time_plus_max_duration }, if: :start_time
   validates :horse_purchase_cap_per_stable, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
@@ -210,4 +210,3 @@ end
 #
 #  fk_rails_...  (auctioneer_id => stables.id) ON DELETE => cascade ON UPDATE => cascade
 #
-

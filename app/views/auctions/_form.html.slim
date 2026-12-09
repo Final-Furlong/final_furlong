@@ -7,7 +7,7 @@
       fieldset.fieldset.bg-base-100.border-base-300.rounded-box.border.p-4
         legend.fieldset-legend= t(".start_time")
         - min_date = auction.today_plus_min_duration
-        = f.date_field :start_time, class: 'input w-auto validator', required: true, value: auction.start_time&.to_date || min_date, min: min_date, max: min_date + Config::Auctions.maximum_duration_days.days
+        = f.date_field :start_time, class: 'input w-auto validator', required: true, value: auction.start_time&.to_date || min_date, min: min_date, max: min_date + Config::Auctions.maximum_duration_days.days, disabled: auction.persisted?
       - if auction.errors[:start_time]
         p.text-error= auction.errors.where(:start_time).map(&:full_message).join(', ')
     div
