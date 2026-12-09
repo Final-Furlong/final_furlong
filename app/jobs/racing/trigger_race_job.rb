@@ -43,6 +43,7 @@ module Racing
           Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number: number + 1)
         end
       else
+        Rails.logger.error("Received invalid race data: " + response.inspect)
         body = JSON.parse(response.parsed_response, symbolize_names: true)
         message = body[:message]
         if message == "cannot write to file" || message.starts_with?("Cannot open ")
@@ -81,4 +82,3 @@ module Racing
     end
   end
 end
-
