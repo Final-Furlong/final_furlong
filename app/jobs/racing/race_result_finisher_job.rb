@@ -6,8 +6,7 @@ module Racing
 
     good_job_concurrency_rule(
       label: -> { arguments.first[:date] },
-      total_limit: 2,
-      perform_throttle: [1, 10.minutes]
+      total_limit: 1
     )
 
     def perform(date:)
@@ -23,4 +22,3 @@ module Racing
     end
   end
 end
-
