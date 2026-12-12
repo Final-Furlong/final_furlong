@@ -37,3 +37,4 @@ module Auctions
     end
   end
 end
+

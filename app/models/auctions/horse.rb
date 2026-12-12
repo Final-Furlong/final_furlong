@@ -119,3 +119,4 @@ end
 #  fk_rails_...  (horse_id => horses.id) ON DELETE => cascade ON UPDATE => cascade
 #  fk_rails_...  (seller_id => stables.id)
 #
+

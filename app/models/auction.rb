@@ -210,3 +210,4 @@ end
 #
 #  fk_rails_...  (auctioneer_id => stables.id) ON DELETE => cascade ON UPDATE => cascade
 #
+

@@ -22,7 +22,9 @@ module Horses::Broodmare
         cancel_lease if horse.manager != horse.owner
         horse.update(state: "retired", manager: horse.owner, leaser: nil)
         notify_retirement(horse:, stable: horse.owner) if horse.changed?
-        ::Horses::Event.create!(horse:, event_type: "retired_breeding", date: Date.current)
+        event = ::Horses::Event.find_or_initialize_by(horse:, event_type: "retired_breeding")
+        event.date ||= Date.current
+        event.save
       end
     end
 
@@ -43,4 +45,3 @@ module Horses::Broodmare
     end
   end
 end
-
