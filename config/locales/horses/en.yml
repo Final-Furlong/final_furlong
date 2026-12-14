@@ -31,6 +31,34 @@ en:
         title: Famous Stud Nominations
       new:
         title: Nominate Famous Stud
+    famous_stud_votes:
+      create:
+        success: Saved famous votes successfully
+      index:
+        highlights: Highlights
+        horses_count:
+          one: 1 Stud
+          other: "%{count} Studs"
+          zero: No Studs
+        info: This page is for voting for famous studs for next year. You can vote for up to 20 studs. The deadline to vote is end of day on December 31.
+        running_surfaces: Surface(s)
+        status: Status
+        title: Famous Stud Voting
+        vote: Vote
+      vote:
+        born_foals_count:
+          one: 1 Foal
+          other: "%{count} Foals"
+          zero: No Foals
+        breed_ranking: "Breed Ranking: "
+        crops_count:
+          one: 1 Crop
+          other: "%{count} Crops"
+          zero: No Crops
+        famous_stud: Current Stud
+        nominated_stud: Nominated Stud
+        sired_by: Sired by
+        voted: Already Voted
     geld:
       success: "%{name} was gelded"
     gelding:
@@ -55,7 +83,7 @@ en:
       breeder: Breeder
       breeding_record: Breeding Record
       color: Color
-      consigned_to_auction: 'Consigned to Auction:'
+      consigned_to_auction: "Consigned to Auction:"
       dam: Dam
       date_of_birth: Date of Birth
       date_of_death: Date of Death
@@ -84,8 +112,8 @@ en:
       next_race_info: "%{date} %{track} #%{number}: %{distance} %{type} for %{age_gender} (%{surface}) (%{days})"
       not_for_sale: Not for Sale
       not_in_foal: Not In Foal
-      offered_for_lease: 'Offered for lease for %{duration} months (Fee: %{fee})'
-      offered_for_sale: 'Offered for sale (Price: %{price})'
+      offered_for_lease: "Offered for lease for %{duration} months (Fee: %{fee})"
+      offered_for_sale: "Offered for sale (Price: %{price})"
       offered_for_sale_private_html: Offered for sale <em>(Private Treaty)</em>
       owner: Owner
       race_qualification: Race Qualification

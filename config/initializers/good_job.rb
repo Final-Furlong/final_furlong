@@ -38,6 +38,16 @@ Rails.application.configure do
         class: "Breeding::FamousStudRetirementJob",
         enabled_by_default: -> { Rails.env.production? }
       },
+      famous_stud_nomination: {
+        cron: "1 3 25 11 *",
+        class: "Breeding::FamousStudNominationJob",
+        enabled_by_default: -> { Rails.env.production? }
+      },
+      famous_stud_voting: {
+        cron: "1 3 17 12 *",
+        class: "Breeding::FamousStudVotingJob",
+        enabled_by_default: -> { Rails.env.production? }
+      },
       horse_energy_fitness: {
         cron: "25 1 * * *",
         class: "Racing::EnergyFitnessUpdaterJob",
