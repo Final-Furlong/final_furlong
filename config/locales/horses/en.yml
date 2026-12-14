@@ -31,6 +31,38 @@ en:
         title: Famous Stud Nominations
       new:
         title: Nominate Famous Stud
+    famous_stud_votes:
+      create:
+        success: Saved famous votes successfully
+      index:
+        highlights: Highlights
+        horses_count:
+          one: 1 Stud
+          other: "%{count} Studs"
+          zero: No Studs
+        info: This page is for voting for famous studs for next year. You can vote for up to 20 studs. The deadline to vote is end of day on December 31.
+        running_surfaces: Surface(s)
+        status: Status
+        title: Famous Stud Voting
+        vote: Vote
+      vote:
+        born_foals_count:
+          one: 1 Foal
+          other: "%{count} Foals"
+          zero: No Foals
+        breed_ranking: 'Breed Ranking: '
+        crops_count:
+          one: 1 Crop
+          other: "%{count} Crops"
+          zero: No Crops
+        due_foals_count:
+          one: 1 Foal Due
+          other: "%{count} Foals Due"
+          zero: No Foals Due
+        famous_stud: Current Stud
+        nominated_stud: Nominated Stud
+        sired_by: Sired by
+        voted: Already Voted
     geld:
       success: "%{name} was gelded"
     gelding:

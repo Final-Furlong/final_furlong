@@ -1,0 +1,31 @@
+- content_for :breadcrumbs do
+  = render Nav::Breadcrumbs::Component.new(title: t(".title"))
+
+p.text-center.font-bold= t(".info")
+= form_with url: horses_famous_stud_votes_path, method: :post, data: { turbo: false } do |f|
+  .table-responsive-md
+    table.table.table-responsive.table-zebra
+      thead
+        tr
+          th.text-center colspan=6
+            = t(".horses_count", count: @horses.count)
+            - if Horses::Stud::FamousStudVotePolicy.new(Current.user, Horses::Stud::FamousStudVote.new).create?
+              .float-right.mr-2
+                = render Ui::SubmitButton::Component.new(form: f, size: :small, text: t(".vote"))
+        tr
+          th= Horses::Horse.human_attribute_name("name")
+          th= Horses::Horse.human_attribute_name("age")
+          th= t(".status")
+          th= t(".running_surfaces")
+          th= t(".highlights")
+          th= t(".vote")
+        tbody.table-group-divider id="horse-list"
+          = form_with url: horses_famous_stud_votes_path, method: :post, data: { turbo: false } do |f|
+            = render partial: "vote", collection: @horses, as: :horse, locals: { form: f }
+        - if Horses::Stud::FamousStudVotePolicy.new(Current.user, Horses::Stud::FamousStudVote.new).create?
+          tfoot
+            tr
+              th colspan=6
+                .float-right.mr-2
+                  = render Ui::SubmitButton::Component.new(form: f, size: :small, text: t(".vote"))
+= render_load_more(@pagy)
