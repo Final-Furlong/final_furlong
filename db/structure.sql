@@ -4967,6 +4967,39 @@ ALTER SEQUENCE public.famous_stud_nominations_id_seq OWNED BY public.famous_stud
 
 
 --
+-- Name: famous_stud_votes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.famous_stud_votes (
+    id bigint NOT NULL,
+    subject_type character varying NOT NULL,
+    subject_id bigint NOT NULL,
+    voter_id bigint NOT NULL,
+    created_at timestamp(6) with time zone NOT NULL,
+    updated_at timestamp(6) with time zone NOT NULL
+);
+
+
+--
+-- Name: famous_stud_votes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.famous_stud_votes_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: famous_stud_votes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.famous_stud_votes_id_seq OWNED BY public.famous_stud_votes.id;
+
+
+--
 -- Name: famous_studs; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -8114,6 +8147,13 @@ ALTER TABLE ONLY public.famous_stud_nominations ALTER COLUMN id SET DEFAULT next
 
 
 --
+-- Name: famous_stud_votes id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.famous_stud_votes ALTER COLUMN id SET DEFAULT nextval('public.famous_stud_votes_id_seq'::regclass);
+
+
+--
 -- Name: famous_studs id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -8709,6 +8749,14 @@ ALTER TABLE ONLY public.eclipse_awards
 
 ALTER TABLE ONLY public.famous_stud_nominations
     ADD CONSTRAINT famous_stud_nominations_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: famous_stud_votes famous_stud_votes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.famous_stud_votes
+    ADD CONSTRAINT famous_stud_votes_pkey PRIMARY KEY (id);
 
 
 --
@@ -9649,6 +9697,13 @@ CREATE INDEX idx_on_stakes_wins_ce3640aaa0 ON public.breeders_series_2yo_fillies
 --
 
 CREATE UNIQUE INDEX idx_on_starting_location_id_ending_location_id_4088f67c10 ON public.shipment_routes USING btree (starting_location_id, ending_location_id);
+
+
+--
+-- Name: idx_on_voter_id_subject_id_subject_type_907cae0f85; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX idx_on_voter_id_subject_id_subject_type_907cae0f85 ON public.famous_stud_votes USING btree (voter_id, subject_id, subject_type);
 
 
 --
@@ -11434,6 +11489,13 @@ CREATE INDEX index_famous_stud_nominations_on_sire_name ON public.famous_stud_no
 --
 
 CREATE INDEX index_famous_stud_nominations_on_submitter_id ON public.famous_stud_nominations USING btree (submitter_id);
+
+
+--
+-- Name: index_famous_stud_votes_on_subject; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_famous_stud_votes_on_subject ON public.famous_stud_votes USING btree (subject_type, subject_id);
 
 
 --
@@ -14771,6 +14833,14 @@ ALTER TABLE ONLY public.breeders_cup_potential_entries
 
 
 --
+-- Name: famous_stud_votes fk_rails_d1bc2b8de1; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.famous_stud_votes
+    ADD CONSTRAINT fk_rails_d1bc2b8de1 FOREIGN KEY (voter_id) REFERENCES public.users(id);
+
+
+--
 -- Name: horses fk_rails_d484f5dff4; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -15025,6 +15095,8 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261216132607'),
+('20261214125953'),
 ('20261207163010'),
 ('20261207163009'),
 ('20261207163008'),
