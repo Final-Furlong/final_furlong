@@ -75,6 +75,8 @@ en:
         mare_not_eligible: Mare is not eligible for this breeding
     famous_stud_nominator:
       already_nominated: There is already a nomination for this stud
+    famous_stud_vote_processor:
+      too_many_studs: You have selected too many studs for voting
     late_breeders_cup_nominator:
       budget_description: 'Late Breeders'' Cup Nomination: %{name} (%{year} Onward)'
       cannot_afford_fee: You cannot afford the fee for nomination

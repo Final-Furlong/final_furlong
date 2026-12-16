@@ -1,5 +1,6 @@
 namespace :horses, module: "horses" do
   resources :famous_stud_nominations, only: %i[index new create destroy]
+  resources :famous_stud_votes, only: %i[index create destroy]
   resources :lease_offers, only: :index
   resources :sale_offers, only: :index
 end
