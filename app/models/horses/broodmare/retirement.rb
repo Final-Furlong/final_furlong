@@ -45,3 +45,4 @@ module Horses::Broodmare
     end
   end
 end
+
