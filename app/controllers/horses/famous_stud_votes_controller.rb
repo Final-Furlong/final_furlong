@@ -13,7 +13,7 @@ class Horses::FamousStudVotesController < AuthenticatedController
   end
 
   def create
-    vote = Horses::Stud::FamousStudNomination.new
+    vote = Horses::Stud::FamousStudVote.new
     authorize vote, :create?
 
     result = Stud::FamousStudVoteProcessor.new.create_votes(stable: Current.stable, params:)
@@ -25,4 +25,3 @@ class Horses::FamousStudVotesController < AuthenticatedController
     redirect_to horses_famous_stud_votes_path
   end
 end
-
