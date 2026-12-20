@@ -25,3 +25,4 @@ class Horses::FamousStudVotesController < AuthenticatedController
     redirect_to horses_famous_stud_votes_path
   end
 end
+

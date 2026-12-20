@@ -15,7 +15,10 @@ ruby:
         span.text-warning
           i.ph.ph-warning.mr-2
           = t(".not_qualified_for_stud")
-          = t(".#{CurrentStable::HorsePolicy.new(Current.user, horse).status_stud_result.failure.to_s.downcase}")
+          - explanation = []
+          - CurrentStable::HorsePolicy.new(Current.user, horse).status_stud_result.failure.split(',').each do |reason|
+            - explanation << t(".#{reason.to_s.downcase}")
+          = explanation.join(', ')
     .float-right
       = render Ui::CloseModalButton::Component.new(style: :outline, extra_classes: "mr-2 sm:hidden", onclick:"dialog.close();")
       = render Ui::SubmitButton::Component.new(form: f, text: t("common.actions.save"))

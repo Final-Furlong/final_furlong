@@ -87,20 +87,25 @@ module CurrentStable
     end
 
     def status_stud_result
-      return Failure(:not_old_enough) if record.age < Config::Breedings.min_age
+      reasons = []
+      reasons << :not_old_enough if record.age < Config::Breedings.min_age
       lrr = record.lifetime_race_record
-      return Failure(:unraced) unless lrr
+      reasons << :unraced unless lrr
 
-      return Failure(:not_enough_races) if lrr.starts.to_i < Config::Racing.min_races_to_retire
-      return Failure(:not_enough_stakes_wins) if lrr.stakes_wins.to_i < Config::Racing.min_stud_stakes_wins
-      stakes_places = lrr.stakes_seconds.to_i + lrr.stakes_thirds
-      stakes_places += (lrr.stakes_wins - Config::Racing.min_stud_stakes_wins)
-      return Failure(:not_enough_stakes_places) if stakes_places < Config::Racing.min_stud_stakes_places
+      if lrr
+        reasons << :not_enough_races if lrr.starts.to_i < Config::Racing.min_races_to_retire
+        reasons << :not_enough_stakes_wins if lrr.stakes_wins.to_i < Config::Racing.min_stud_stakes_wins
+        stakes_places = lrr.stakes_seconds.to_i + lrr.stakes_thirds
+        stakes_places += (lrr.stakes_wins - Config::Racing.min_stud_stakes_wins)
+        reasons << :not_enough_stakes_places if stakes_places < Config::Racing.min_stud_stakes_places
 
-      grade_1_wins = record.race_result_finishes.by_finish(1).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
-      return Failure(:not_enough_grade_1_wins) if grade_1_wins < Config::Racing.min_stud_grade_1_stakes_wins
-      grade_1_places = record.race_result_finishes.by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
-      return Failure(:not_enough_grade_1_places) if grade_1_places < Config::Racing.min_stud_grade_1_stakes_places
+        grade_1_wins = record.race_result_finishes.by_finish(1).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
+        reasons << :not_enough_grade_1_wins if grade_1_wins < Config::Racing.min_stud_grade_1_stakes_wins
+        grade_1_places = record.race_result_finishes.by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
+        reasons << :not_enough_grade_1_places if grade_1_places < Config::Racing.min_stud_grade_1_stakes_places
+      end
+
+      return Failure(reasons.map(&:to_s).join(",")) unless reasons.empty?
 
       Success()
     end
