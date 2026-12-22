@@ -121,7 +121,7 @@ module Auctions
       ActiveRecord::Base.transaction do
         max_bid = previous_max_bid
         minimum_bid_amount = max_bid + increment if max_bid.positive?
-        if money_max.positive? && (minimum_bid_amount.to_i >= money_max || bid[:maximum_bid].to_i >= money_max)
+        if money_max.positive? && minimum_bid_amount.to_i >= money_max && bid[:maximum_bid].to_i >= money_max
           previous_bid&.update(current_bid: money_max, maximum_bid: money_max)
           bid_params[:current_bid] = money_max
           bid_params[:maximum_bid] = money_max
