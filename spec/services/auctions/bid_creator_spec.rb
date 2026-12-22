@@ -325,7 +325,7 @@ describe Auctions::BidCreator do
       described_class.new.create_bid(bid_params.merge(current_bid: 1000, maximum_bid: 100_000))
 
       expect(Auctions::Bid.where(horse:).count).to eq 1
-      expect(Auctions::Bid.where(horse:).first).to have_attributes(bidder: stable, current_bid: 100_000, maximum_bid: 100_000)
+      expect(Auctions::Bid.where(horse:).first).to have_attributes(bidder: stable, current_bid: 1_000, maximum_bid: 100_000)
     end
 
     it "allows multiple stables to bid max amount" do
@@ -338,6 +338,19 @@ describe Auctions::BidCreator do
       expect(Auctions::Bid.where(horse:).count).to eq 2
       expect(Auctions::Bid.where(horse:).order(id: :asc).first).to have_attributes(bidder: stable, current_bid: 100_000, maximum_bid: 100_000)
       expect(Auctions::Bid.where(horse:).order(id: :asc).last).to have_attributes(bidder: other_stable, current_bid: 100_000, maximum_bid: 100_000)
+    end
+
+    it "allows multiple stables to bid less than max amount" do
+      auction.update_columns(spending_cap_per_stable: 100_000)
+      stable.update(available_balance: 200_000, total_balance: 200_000)
+      described_class.new.create_bid(bid_params.merge(current_bid: 1000, maximum_bid: 99_500))
+
+      other_stable = create(:stable, available_balance: 200_000, total_balance: 200_000)
+      described_class.new.create_bid(bid_params.merge(current_bid: 1500, maximum_bid: 8000, bidder_id: other_stable.id))
+      expect(Auctions::Bid.where(horse:).count).to eq 3
+      expect(Auctions::Bid.where(horse:).order(id: :asc).first).to have_attributes(bidder: stable, current_bid: 1_000, maximum_bid: 99_500, current_high_bid: false)
+      expect(Auctions::Bid.where(horse:, current_high_bid: false).order(id: :asc).last).to have_attributes(bidder: other_stable, current_bid: 8_000, maximum_bid: 8_000, current_high_bid: false)
+      expect(Auctions::Bid.where(horse:, current_high_bid: true).first).to have_attributes(bidder: stable, current_bid: 8_500, maximum_bid: 99_500, current_high_bid: true)
     end
   end
 
