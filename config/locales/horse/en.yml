@@ -715,11 +715,21 @@ en:
       edit:
         title: Edit %{name} Status
       form:
-        not_enough_grade_1_places: Needs at least 2 Grade 1 places (or further wins)
-        not_enough_grade_1_wins: Needs at least 1 Grade 1 win
-        not_enough_races: Needs at least 10 races
-        not_enough_stakes_places: Needs at least 3 stakes places (or further wins)
-        not_enough_stakes_wins: Needs at least 7 stakes wins
+        not_enough_grade_1_places_count:
+          one: Needs %{count} Grade 1 top 3 finish
+          other: Needs %{count} Grade 1 top 3 finishes
+        not_enough_grade_1_wins_count:
+          one: Needs %{count} Grade 1 win
+          other: Needs %{count} Grade 1 wins
+        not_enough_races_count:
+          one: Needs %{count} race
+          other: Needs %{count} races
+        not_enough_stakes_places_count:
+          one: Needs %{count} top 3 stakes finish
+          other: Needs %{count} top 3 stakes finishes
+        not_enough_stakes_wins_count:
+          one: Needs %{count} stakes win
+          other: Needs %{count} stakes wins
         not_old_enough: Must be at least 4 years old
         not_qualified_for_stud: 'Not yet stud qualified: '
         status: New Status

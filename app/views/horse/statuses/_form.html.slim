@@ -17,7 +17,32 @@ ruby:
           = t(".not_qualified_for_stud")
           - explanation = []
           - CurrentStable::HorsePolicy.new(Current.user, horse).status_stud_result.failure.split(',').each do |reason|
-            - explanation << t(".#{reason.to_s.downcase}")
+            ruby:
+              if %w[not_enough_races not_enough_stakes_wins not_enough_stakes_places not_enough_grade_1_wins not_enough_grade_1_places].include?(reason)
+                lrr = horse.lifetime_race_record
+                required = case reason
+                when 'not_enough_races'
+                  Config::Racing.min_races_to_retire - lrr.starts.to_i
+                when 'not_enough_stakes_wins'
+                  Config::Racing.min_stud_stakes_wins - lrr.stakes_wins.to_i
+                when 'not_enough_stakes_places'
+                  stakes_places = lrr.stakes_seconds.to_i + lrr.stakes_thirds
+                  stakes_places += (lrr.stakes_wins - Config::Racing.min_stud_stakes_wins)
+                  Config::Racing.min_stud_stakes_places - stakes_places
+                when 'not_enough_grade_1_wins'
+                  grade_1_wins = horse.race_result_finishes.by_finish(1).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
+                  Config::Racing.min_stud_grade_1_stakes_wins - grade_1_wins
+                when 'not_enough_grade_1_places'
+                  grade_1_places = horse.race_result_finishes.by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
+                  Config::Racing.min_stud_grade_1_stakes_places - grade_1_places
+                end
+              end
+
+              explanation << if %w[not_enough_races not_enough_stakes_wins not_enough_stakes_places not_enough_grade_1_wins not_enough_grade_1_places].include?(reason)
+                t(".#{reason.to_s.downcase}_count", count: required)
+              else
+                t(".#{reason.to_s.downcase}")
+              end
           = explanation.join(', ')
     .float-right
       = render Ui::CloseModalButton::Component.new(style: :outline, extra_classes: "mr-2 sm:hidden", onclick:"dialog.close();")
