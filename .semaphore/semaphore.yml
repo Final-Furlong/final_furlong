@@ -91,6 +91,8 @@ blocks:
             - wget -qO- https://get.pnpm.io/install.sh | sh -
             - source /home/semaphore/.bashrc
             - pnpm install
+            - npx playwright install-deps chromium
+            - DEBUG=pw:install,pw:browser npx playwright install chromium
             - bin/ci
             - .semaphore/lcov-to-md.sh
             - artifact push workflow -d .semaphore/REPORT.md COVERAGE.md
