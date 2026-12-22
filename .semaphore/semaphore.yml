@@ -92,7 +92,6 @@ blocks:
             - source /home/semaphore/.bashrc
             - pnpm install
             - sem-version node 24.15.0
-            - node --version
             - npx --yes playwright@1.65.1 install chromium
             - bin/ci
             - .semaphore/lcov-to-md.sh
