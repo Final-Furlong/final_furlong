@@ -30,7 +30,7 @@ CI.run do
     if external_ci
       step "Debug 1", "node --version"
       step "Debug 2", "npm --version"
-      step "Debug 3", 'bundle exec ruby -e \'require "playwright" puts "Expected Playwright: #{Playwright::COMPATIBLE_PLAYWRIGHT_VERSION}"\''
+      step "Debug 3", 'bundle exec ruby -e \'require "playwright"; puts "Expected Playwright: #{Playwright::COMPATIBLE_PLAYWRIGHT_VERSION}"\''
     end
 
     step "Tests: Setup", "npx playwright install --with-deps chromium" if external_ci
