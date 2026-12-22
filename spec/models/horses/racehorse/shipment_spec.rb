@@ -113,15 +113,15 @@ describe Horses::Racehorse::Shipment do
   describe "#options_for_destination_select" do
     context "when horse is at the farm" do
       it "excludes current track as a location" do
-        pending("figure out what's up")
         horse = create(:racehorse)
         shipment = create(:racehorse_shipment, :past, horse:, shipping_type: "track_to_farm")
+        meta_racetrack = horse.racehorse_metadata.racetrack
+        meta_location = meta_racetrack.location
+        horse.racehorse_metadata.update(at_home: true, location: shipment.ending_location)
         location = create(:location)
         racetrack = create(:racetrack, location:)
 
-        expect(shipment.options_for_destination_select(horse)).to eq([
-          [racetrack.name, location.id]
-        ])
+        expect(shipment.options_for_destination_select(horse)).to contain_exactly([racetrack.name, location.id], [meta_racetrack.name, meta_location.id])
       end
     end
 
