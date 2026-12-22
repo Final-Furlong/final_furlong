@@ -3,7 +3,7 @@ nav class="drawer-side is-drawer-close:overflow-visible"
   .flex.min-h-full.flex-col.items-start.bg-base-200 class="is-drawer-close:w-14 is-drawer-open:w-48"
     ul.menu.w-full.grow
       li class="is-drawer-close:hidden"
-        label for="menu-drawer" aria-label=t(".close_menu") class="drawer-overlay"
+        label for="menu-drawer" class="drawer-overlay"
           i.ph.ph-caret-double-left.mr-2
           = t(".close_menu")
       = render "layouts/user_sidenav" if signed_in?
