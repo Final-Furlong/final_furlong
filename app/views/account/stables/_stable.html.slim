@@ -18,7 +18,7 @@
                 = t(".send_pm")
       .card-subtitle.mb-2
         span.text-muted= "@#{stable.user.username}"
-        = render Users::OnlineBadge::Component.new(online: SessionsRepository.online?(resource: stable))
+        = render Users::OnlineBadge::Component.new(online: stable.online?)
       - if stable.description
         .text-truncate-container
           - # rubocop:disable Rails/OutputSafety

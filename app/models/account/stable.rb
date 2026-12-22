@@ -1,6 +1,7 @@
 module Account
   class Stable < ApplicationRecord
     include PublicIdGenerator
+    include Account::Online
     include FriendlyId
     include PgSearch::Model
 
