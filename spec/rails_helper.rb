@@ -8,6 +8,7 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require "rspec/rails"
 # Add additional requires below this line. Rails is not loaded until this point!
 require "view_component/test_helpers"
+require "uri"
 require "capybara/rails"
 require "capybara/rspec"
 require "capybara-screenshot/rspec"
@@ -140,4 +141,3 @@ RSpec.configure do |config|
     ActiveJob::Base.queue_adapter = old_adapter
   end
 end
-
