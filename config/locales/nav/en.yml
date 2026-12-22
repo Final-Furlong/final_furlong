@@ -7,8 +7,6 @@ en:
     new_user: New user
     users: Users
   layouts:
-    application:
-      close_menu: Close Menu
     banner:
       new_version: New version available!
       offline: You are offline - Content may be outdated
@@ -46,6 +44,5 @@ en:
       stables: Stables
     top_nav:
       home: Home
-      open_menu: Open Menu
       search_placeholder: Search horses/stables...
       settings: Settings
