@@ -105,7 +105,7 @@ module CurrentStable
         reasons << :not_enough_grade_1_places if grade_1_places < Config::Racing.min_stud_grade_1_stakes_places
       end
 
-      return Failure(reasons.map(&:to_s).join(",")) unless reasons.empty?
+      return Failure(reasons.join(",")) unless reasons.empty?
 
       Success()
     end
