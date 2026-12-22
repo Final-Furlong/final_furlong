@@ -12,8 +12,8 @@ module Racing
     retry_on RaceRunError
 
     good_job_concurrency_rule(
-      label: -> { arguments.first[:date] },
-      total_limit: 2
+      label: -> { "race-run-#{arguments.first[:date]}-#{arguments.first[:number]}" },
+      total_limit: 1
     )
 
     def perform(date: Date.current, number: 1)
@@ -34,9 +34,7 @@ module Racing
 
       response = HTTParty.post(url, body: { id: race.id }, headers: { "X_API_KEY" => api_key })
       set_sentry_context(response)
-      Rails.logger.error("Received race data: ")
-      Rails.logger.error(response.parsed_response)
-      if response.blank?
+      if response.blank? || response.parsed_response&.blank?
         Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number:)
       elsif response.code == 200
         if max_race?(number:)
@@ -83,4 +81,3 @@ module Racing
     end
   end
 end
-

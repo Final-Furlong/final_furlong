@@ -5,7 +5,7 @@ module Racing
     queue_as :latency_5m
 
     good_job_concurrency_rule(
-      label: -> { arguments.first[:date] },
+      label: -> { "race-finish-#{arguments.first[:date]}" },
       total_limit: 1
     )
 
@@ -22,4 +22,3 @@ module Racing
     end
   end
 end
-
