@@ -1,7 +1,14 @@
-- content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new(title: t(".title"))
+ruby:
 
-p.text-center.font-bold= t(".info")
+  pd Config::Game.famous_stud_count
+  pd Horses::Horse::Stud.where(state: 'active').where.associated(:famous_stud).count
+  count = @tie_breaker ? Config::Game.famous_stud_count - Horses::Horse::Stud.where(state: 'active').where.not(name: @stud_names).where.associated(:famous_stud).count : Config::Game.famous_stud_count
+  date = @tie_breaker ? l(@deadline) : Date.new(Date.current.year, 12, 31)
+
+- content_for :breadcrumbs do
+    = render Nav::Breadcrumbs::Component.new(title: t(".title"))
+
+p.text-center.font-bold= t(".info", count:, date:)
 = form_with url: horses_famous_stud_votes_path, method: :post, data: { turbo: false } do |f|
   .table-responsive-md
     table.table.table-responsive.table-zebra
