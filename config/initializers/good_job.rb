@@ -122,7 +122,7 @@ Rails.application.configure do
         cron: "14 10 * * 3,6", # Wed/Sat AM
         class: "Racing::TriggerRaceJob",
         kwargs: -> { { date: Date.current } },
-        set: -> { { good_job_label: [Date.current] } },
+        set: -> { { good_job_label: ["race-run-#{Date.current}-1"] } },
         enabled_by_default: -> { Rails.env.production? }
       },
       race_future_entry_process: {
@@ -144,4 +144,3 @@ Rails.application.configure do
     dashboard_default_locale: :en
   }
 end
-

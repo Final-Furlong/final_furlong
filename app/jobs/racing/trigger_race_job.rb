@@ -13,7 +13,8 @@ module Racing
 
     good_job_concurrency_rule(
       label: -> { "race-run-#{arguments.first[:date]}-#{arguments.first[:number]}" },
-      total_limit: 1
+      enqueue_limit: 2,
+      perform_limit: 1
     )
 
     def perform(date: Date.current, number: 1)
@@ -21,6 +22,7 @@ module Racing
       return unless race
 
       if Racing::RaceEntry.joins(:race).where(race:).needs_pre_race.exists?
+        User::SendDeveloperNotifications.call(title: "FF Races Need Attention", message: "Races are missing pre-race stuff!")
         raise PreRaceError.new("Race #{race.id} needs pre-race stuff!")
       end
 
@@ -28,19 +30,19 @@ module Racing
         if max_race?(number:)
           return
         else
-          Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number: number + 1)
+          Racing::TriggerRaceJob.set(good_job_labels: ["race-run-#{date}-#{number + 1}"], wait: 10.seconds).perform_later(date:, number: number + 1)
         end
       end
 
       response = HTTParty.post(url, body: { id: race.id }, headers: { "X_API_KEY" => api_key })
       set_sentry_context(response)
       if response.blank? || response.parsed_response&.blank?
-        Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number:)
+        Racing::TriggerRaceJob.set(good_job_labels: ["race-run-#{date}-#{number}"], wait: 10.seconds).perform_later(date:, number:)
       elsif response.code == 200
         if max_race?(number:)
-          Racing::RaceResultFinisherJob.set(good_job_labels: [date], wait: 1.minute).perform_later(date:)
+          Racing::RaceResultFinisherJob.set(good_job_labels: ["race-finish-#{date}"], wait: 1.minute).perform_later(date:)
         else
-          Racing::TriggerRaceJob.set(good_job_labels: [date], wait: 10.seconds).perform_later(date:, number: number + 1)
+          Racing::TriggerRaceJob.set(good_job_labels: ["race-run-#{date}-#{number + 1}"], wait: 10.seconds).perform_later(date:, number: number + 1)
         end
       else
         body = JSON.parse(response.parsed_response, symbolize_names: true)
