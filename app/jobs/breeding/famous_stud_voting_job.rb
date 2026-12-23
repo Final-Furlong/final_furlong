@@ -5,6 +5,7 @@ class Breeding::FamousStudVotingJob < ApplicationJob
     deadline = Date.current + Config::Game.famous_stud_voting_days.days
     delete_nomination_notifications
     send_notifications(deadline)
+    Breeding::FamousStudVoteProcessingJob.set(wait_until: deadline.end_of_day + 5.minutes).perform_later
   end
 
   private
@@ -23,4 +24,3 @@ class Breeding::FamousStudVotingJob < ApplicationJob
     end
   end
 end
-
