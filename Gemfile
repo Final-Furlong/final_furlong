@@ -155,7 +155,7 @@ end
 group :test do
   gem "axe-core-capybara"
   gem "axe-core-rspec"
-  gem "capybara", ">= 2.15"
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87b" # https://deadlinefix.com/fix/capybara-chrome-158-invalid-argument-is-not-a-valid-url-reset
   gem "capybara-playwright-driver"
   gem "capybara-screenshot"
   gem "cuprite"
@@ -186,4 +186,3 @@ end
 group :production do
   gem "thruster"
 end
-
