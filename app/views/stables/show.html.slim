@@ -1,6 +1,6 @@
 - content_for :breadcrumbs do
   ruby:
-    rep = SessionsRepository.online?(resource: @stable)
+    rep = @stable.online?
     actions = Accounts::Stable::ActionsListGenerator.new.call(stable: @stable)
 
   = render Nav::Breadcrumbs::Component.new(links: [{ name: t("stables.index.all"), href: stables_path },

@@ -99,7 +99,7 @@ class ApplicationController < ActionController::Base
   end
 
   def update_stable_online
-    SessionsRepository.update_last_online(stable: Current.stable)
+    Current.stable&.update_last_online
   end
 
   def set_current_user
