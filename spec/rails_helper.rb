@@ -1,4 +1,5 @@
 # This file is copied to spec/ when you run 'rails generate rspec:install'
+require "uri"
 require "spec_helper"
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
@@ -140,4 +141,3 @@ RSpec.configure do |config|
     ActiveJob::Base.queue_adapter = old_adapter
   end
 end
-
