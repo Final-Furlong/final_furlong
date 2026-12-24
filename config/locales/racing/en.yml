@@ -324,6 +324,44 @@ en:
       leading: Leading
       midpack: Midpack
       off_pace: Off the Pace
+    top_annual_stables:
+      index:
+        earnings: Earnings
+        fourth_percent: Fourth %
+        fourths: Fourths
+        info: Currently only displays the current year, filters coming soon!
+        otb_percent: OTB %
+        points: Points
+        second_percent: Second %
+        seconds: Seconds
+        starts: Starts
+        third_percent: Third %
+        thirds: Thirds
+        win_percent: Win %
+        wins: Wins
+        year: Year
+    top_lifetime_stables:
+      index:
+        earnings: Earnings
+        end_year: Last Year
+        fourth_percent: Fourth %
+        fourths: Fourths
+        info: Currently only displays overall records, filters coming soon!
+        otb_percent: OTB %
+        points: Points
+        second_percent: Second %
+        seconds: Seconds
+        start_year: Start Year
+        starts: Starts
+        third_percent: Third %
+        thirds: Thirds
+        win_percent: Win %
+        wins: Wins
+    top_stables:
+      index:
+        by_year: Annual Stats
+        lifetime: Lifetime Stats
+        loading_stables: Loading stables...
     tracks:
       index:
         forecast_explanation: Rain is the chance of rain for tomorrow and the following race day(s)

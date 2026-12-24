@@ -19,7 +19,7 @@ module Racing
     end
 
     def self.ransackable_attributes(_auth_object = nil)
-      %w[earnings fourths points seconds stakes_fourths stakes_seconds stakes_starts stakes_thirds stakes_wins starts thirds wins year]
+      %w[earnings fourths points seconds stakes_fourths stakes_seconds stakes_starts stakes_thirds stakes_wins starts thirds wins year win_percent second_percent third_percent fourth_percent stakes_win_percent stakes_second_percent stakes_third_percent stakes_fourth_percent otb_percent]
     end
 
     def self.ransackable_associations(_auth_object = nil)
