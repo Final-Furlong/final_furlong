@@ -37,7 +37,7 @@ module Racing
         @query = @query.merge(Racing::RaceQualification.send(:qualified_for_exactly, "claiming")) if race.claiming?
         days = (race.date - Date.current).to_i
         @query = @query.merge(::Racing::RacehorseMetadata.shippable_to_location(race.racetrack.location_id, Current.stable.available_balance, days))
-        @query = @query.min_age(min_age).max_age(max_age)
+        @query = @query.min_age(min_age, race.date.year).max_age(max_age, race.date.year)
         @query = @query.female if female_only
         @query = @query.not_female if male_only
         @query = @query.joins(:race_options)
@@ -68,4 +68,3 @@ module Racing
     end
   end
 end
-

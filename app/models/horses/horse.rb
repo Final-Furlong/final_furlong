@@ -67,8 +67,8 @@ module Horses
     scope :male, -> { where.not(gender: Gender::FEMALE_GENDERS) }
     scope :not_female, -> { male }
     scope :gender, ->(value) { send(value) }
-    scope :min_age, ->(age) { where(age: age..) }
-    scope :max_age, ->(age) { where(age: ..age) }
+    scope :min_age, ->(age, year = Date.current.year) { where("DATE_PART('Year', date_of_birth)::int <= ?", year - age) }
+    scope :max_age, ->(age, year = Date.current.year) { where("DATE_PART('Year', date_of_birth)::int >= ?", year - age) }
     scope :with_age, ->(age) { where(age:) }
     scope :with_yob, ->(year) { where("DATE_PART('Year', #{table_name}.date_of_birth) = ?", year) }
     scope :max_yob, ->(year) { where("DATE_PART('Year', #{table_name}.date_of_birth) <= ?", year) }
@@ -301,4 +301,3 @@ end
 #  fk_rails_...  (owner_id => stables.id) ON DELETE => restrict ON UPDATE => cascade
 #  fk_rails_...  (sire_id => horses.id) ON DELETE => nullify ON UPDATE => cascade
 #
-
