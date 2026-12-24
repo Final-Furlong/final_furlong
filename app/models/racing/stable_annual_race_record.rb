@@ -18,6 +18,14 @@ module Racing
       Scenic.database.populated?(table_name)
     end
 
+    def self.ransackable_attributes(_auth_object = nil)
+      %w[earnings fourths points seconds stakes_fourths stakes_seconds stakes_starts stakes_thirds stakes_wins starts thirds wins year]
+    end
+
+    def self.ransackable_associations(_auth_object = nil)
+      %w[stable]
+    end
+
     def win_percentage
       percentage(wins, starts)
     end
@@ -91,4 +99,3 @@ end
 #  index_stable_annual_race_records_on_win_percent            (win_percent)
 #  index_stable_annual_race_records_on_year                   (year)
 #
-

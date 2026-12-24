@@ -62,4 +62,3 @@ end
 #  index_stable_annual_race_records_on_win_percent            (win_percent)
 #  index_stable_annual_race_records_on_year                   (year)
 #
-
