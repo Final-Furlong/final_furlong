@@ -25,13 +25,13 @@ tr
   td
     - if horse.is_a? Horses::Horse::Stud
       - record = horse.foal_record
-      = t(".crops_count", count: record.crops_count.to_i)
+      = t(".crops_count", count: record&.crops_count.to_i)
       = ", "
-      = t(".born_foals_count", count: record.born_foals_count.to_i)
-      - if record.born_foals_count.positive?
+      = t(".born_foals_count", count: record&.born_foals_count.to_i)
+      - if record&.born_foals_count.to_i.positive?
         br/
         = t(".breed_ranking")
-        = record.breed_ranking_string
+        = record&.breed_ranking_string
     - else
       - if horse.sire
         = t(".sired_by")
