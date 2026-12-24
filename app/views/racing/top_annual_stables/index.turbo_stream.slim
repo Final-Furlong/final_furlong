@@ -1,0 +1,4 @@
+= turbo_stream.append "top-annual-stables-list" do
+  = render partial: "racing/top_annual_stables/stable", collection: @stables
+
+= render "shared/loading", pagy: @pagy, tag: "top-annual-stables-load-more"

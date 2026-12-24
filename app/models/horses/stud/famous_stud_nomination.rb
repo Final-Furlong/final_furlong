@@ -6,6 +6,7 @@ module Horses::Stud
     belongs_to :submitter, class_name: "Account::User"
 
     validates :name, :highlights, :height, :date_of_birth, presence: true
+    validates :height, numericality: { greater_than_or_equal_to: 14.0, less_than_or_equal_to: 19.0 }
     validates :ran_on_dirt, :ran_on_turf, :ran_on_jumps, inclusion: { in: [true, false] }
     validates :color, inclusion: { in: Horses::Color::VALUES.keys.map(&:to_s) }
     validates :sire_name, presence: true, if: -> { sire_id.blank? }
