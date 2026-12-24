@@ -1,0 +1,25 @@
+= turbo_frame_tag "top-lifetime-stables" do
+  .mx-auto.overflow-x-auto.rounded-md.w-full
+    p.text-center= t(".info")
+    .table-responsive-md
+      table.table.table-responsive.table-zebra.table-sm
+        thead
+          tr
+            th= sort_link @query, :stable_name, Account::Stable.human_attribute_name("name")
+            th= sort_link @query, :start_year, t(".start_year")
+            th= sort_link @query, :end_year, t(".end_year")
+            th= sort_link @query, :starts, t(".starts")
+            th= sort_link @query, :wins, t(".wins")
+            th= sort_link @query, :win_percent, t(".win_percent")
+            th= sort_link @query, :seconds, t(".seconds")
+            th= sort_link @query, :second_percent, t(".second_percent")
+            th= sort_link @query, :thirds, t(".thirds")
+            th= sort_link @query, :third_percent, t(".third_percent")
+            th= sort_link @query, :fourths, t(".fourths")
+            th= sort_link @query, :fourth_percent, t(".fourth_percent")
+            th= sort_link @query, :otb_percent, t(".otb_percent")
+            th= sort_link @query, :earnings, t(".earnings")
+            th= sort_link @query, :points, t(".points")
+        tbody id="top-lifetime-stables-list"
+          = render partial: "stable", collection: @stables
+  = render_load_more(@pagy, tag: "top-lifetime-stables-load-more")

@@ -6,8 +6,10 @@ en:
       eclipse_awards: Eclipse Awards
       loading_eclipse_awards: Loading awards...
       loading_series_winners: Loading winners...
+      loading_top_stables: Loading stables...
       series_winners: Race Series Winners
       title: Award Winners
+      top_stables: Top Stables
   day: Day
   eclipse_award_contenders:
     contender:
