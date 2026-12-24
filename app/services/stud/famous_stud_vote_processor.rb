@@ -10,7 +10,15 @@ module Stud
         ids << id
       end
 
-      if ids.count + Horses::Stud::FamousStudVote.where(voter: stable.user).count > Config::Game.famous_stud_count
+      needed_studs = if Notifications::Breeding::Stud::FamousStudVotingEndedNotification.exists?
+        studs = Notifications::Breeding::Stud::FamousStudVotingEndedNotification.first
+        @stud_names = studs.params["tied_studs"].split(',')
+        Config::Game.famous_stud_count - Horses::Horse::Stud.where(state: 'active').where.not(name: @stud_names).where.associated(:famous_stud).count
+      else
+        Config::Game.famous_stud_count
+      end
+
+      if ids.count + Horses::Stud::FamousStudVote.where(voter: stable.user).count > needed_studs
         result.error = I18n.t("services.famous_stud_vote_processor.too_many_studs")
         return result
       end
@@ -39,4 +47,3 @@ module Stud
     end
   end
 end
-
