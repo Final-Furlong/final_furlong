@@ -40,7 +40,7 @@ en:
           one: 1 Stud
           other: "%{count} Studs"
           zero: No Studs
-        info: This page is for voting for famous studs for next year. You can vote for up to 20 studs. The deadline to vote is end of day on December 31.
+        info: This page is for voting for famous studs. You can vote for up to %{count} studs. The deadline to vote is end of day on %{date}.
         running_surfaces: Surface(s)
         status: Status
         title: Famous Stud Voting

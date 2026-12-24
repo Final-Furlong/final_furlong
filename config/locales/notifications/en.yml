@@ -24,6 +24,11 @@ en:
       message: You have until %{date} to submit nominations for potential famous studs next year.
       title: Nominate Famous Studs
       view_nominations: View/Submit Nominations
+    famous_stud_voting_ended_notification:
+      message_html: 'Studs Staying On For %{year}: %{kept_studs}<br>New Studs For %{year}: %{new_studs}<br>Retired Studs: %{retired_studs}<br>Non-Voted Studs: %{non_voted_studs}'
+      message_with_ties_html: 'Studs Staying On For %{year}: %{kept_studs}<br>New Studs For %{year}: %{new_studs}<br>Retired Studs: %{retired_studs}<br>Non-Voted Studs: %{non_voted_studs}<br>Tie-breaker Needed To Pick From: %{tied_studs}'
+      title: Famous Stud Voting
+      view_voting: Vote on Tie Breaker
     famous_stud_voting_notification:
       message: You have until %{date} to vote for famous studs next year.
       title: Vote for Famous Studs
