@@ -37,6 +37,31 @@ module Racing
           Racing::RaceSchedule.where(date: ..max_date, day_number: 2).find_each do |schedule|
             schedule.update(date: next_date)
           end
+        elsif day_number == 105
+          not_found = true
+          year = Date.current.year
+          while not_found
+            race_days = 0
+
+            current_date = Date.new(year, 1)
+            end_of_year = Date.new(year + 1, 1)
+
+            while current_date < end_of_year
+              day_of_week = current_date.wday
+              race_days += 1 if [3, 6].include?(day_of_week)
+              next_race_date = current_date if race_days == 105
+              current_date = current_date.next_day
+            end
+            if race_days > 104
+              not_found = true
+              break
+            else
+              year += 1
+            end
+          end
+          Racing::RaceSchedule.where(date: ..max_date, day_number: 105).find_each do |schedule|
+            schedule.update(date: next_race_date)
+          end
         else
           last_date = Racing::RaceSchedule.where(day_number: day_number - 2).pick(:date)
           next_date = last_date + 7.days
@@ -86,4 +111,3 @@ module Racing
     end
   end
 end
-
