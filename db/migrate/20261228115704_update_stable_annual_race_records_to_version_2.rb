@@ -18,3 +18,4 @@ class UpdateStableAnnualRaceRecordsToVersion2 < ActiveRecord::Migration[8.1]
     add_index :stable_annual_race_records, :stakes_otb_percent, if_not_exists: true
   end
 end
+

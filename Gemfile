@@ -169,7 +169,7 @@ group :test do
   gem "rspec-rails"
   gem "selenium-webdriver"
   gem "shoulda-matchers"
-  gem "simplecov", "1.0.0.rc2"
+  gem "simplecov"
   gem "simplecov-cobertura", require: false
   gem "simplecov-lcov", require: false
   gem "stackprof", ">= 0.2.9", require: false

@@ -49,3 +49,4 @@ class Workouts::StrideLengthCalculator
     rand(0.89..0.99)
   end
 end
+

@@ -171,7 +171,7 @@ describe Racing::RaceScheduleUpdater do
   end
 
   context "when carrying over from a year with 105 race days" do
-    it "does not update the final race day" do
+    it "updates the final race day to the next date with 105 days" do
       create(:race_schedule, day_number: 102, date: "2025-12-24", number: 1)
       create(:race_schedule, day_number: 103, date: "2025-12-27", number: 1)
       schedule1 = create(:race_schedule, day_number: 104, date: "2024-12-25", number: 1)
@@ -185,12 +185,12 @@ describe Racing::RaceScheduleUpdater do
       end
 
       expect(schedule1.reload.date).to eq Date.parse("2025-12-31")
-      expect(schedule2.reload.date).to eq Date.parse("2024-12-28")
+      expect(schedule2.reload.date).to eq Date.parse("2028-12-31")
     end
   end
 
   context "when carrying over to a year with 105 race days" do
-    it "updates not update the final race day" do
+    it "updates the final race day" do
       create(:race_schedule, day_number: 102, date: "2024-12-18", number: 1)
       create(:race_schedule, day_number: 103, date: "2024-12-21", number: 1)
       schedule1 = create(:race_schedule, day_number: 104, date: "2023-12-25", number: 1)
@@ -203,7 +203,7 @@ describe Racing::RaceScheduleUpdater do
       end
 
       expect(schedule1.reload.date).to eq Date.parse("2024-12-25")
-      expect(schedule2.reload.date).to eq Date.parse("2024-12-28")
+      expect(schedule2.reload.date).to eq Date.parse("2025-12-31")
     end
   end
 

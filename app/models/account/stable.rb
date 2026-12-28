@@ -122,3 +122,4 @@ end
 #  fk_rails_...  (racetrack_id => racetracks.id) ON DELETE => nullify ON UPDATE => cascade
 #  fk_rails_...  (user_id => users.id) ON DELETE => restrict ON UPDATE => cascade
 #
+

@@ -52,7 +52,7 @@ module Racing
               next_race_date = current_date if race_days == 105
               current_date = current_date.next_day
             end
-            if race_days > 104
+            if race_days > 104 && !Racing::RaceSchedule.exists?(date: next_race_date)
               not_found = true
               break
             else
@@ -111,3 +111,4 @@ module Racing
     end
   end
 end
+

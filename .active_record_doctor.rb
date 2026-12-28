@@ -123,6 +123,7 @@ ActiveRecordDoctor.configure do
       "Racing::LifetimeRaceRecord(horse_id)", # group by horse_id view
       "Racing::RaceQualification(horse_id)", # group by horse_id view
       "Racing::TrackSeasonInfo(location_id, season)", # enum that doesn't need lower
+      "Racing::StableLifetimeRaceRecord(stable_id)", # group by stable_id view
       "Racing::Qualifications::BreedersCupJuvenile(horse_id)", # view
       "Racing::Qualifications::BreedersCupJuvenileTurf(horse_id)", # view
       "Racing::Qualifications::BreedersCupJuvenileFilly(horse_id)", # view
@@ -168,6 +169,7 @@ ActiveRecordDoctor.configure do
       "Racing::RaceTypeRaceRecord.horse",
       "Racing::SurfaceRaceRecord.horse",
       "Racing::StableAnnualRaceRecord.stable",
+      "Racing::StableLifetimeRaceRecord.stable",
       "Racing::StableRaceRecord.stable",
       "Racing::Qualifications::BreedersCupJuvenile.horse",
       "Racing::Qualifications::BreedersCupJuvenileTurf.horse",

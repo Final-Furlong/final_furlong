@@ -22,3 +22,4 @@ class Workouts::AutoWorkoutJob < ApplicationJob
     store_job_info(outcome: { queued: })
   end
 end
+

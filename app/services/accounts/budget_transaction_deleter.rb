@@ -5,7 +5,7 @@ module Accounts
       return unless transaction
 
       ActiveRecord::Base.transaction do
-        Account::Budget.where(stable:).where('id > ?', transaction.id).update_all("balance = (balance + #{amount * -1})")
+        Account::Budget.where(stable:).where("id > ?", transaction.id).update_all("balance = (balance + #{amount * -1})")
         transaction.destroy
         stable.total_balance += amount * -1
         stable.available_balance += amount * -1
@@ -14,3 +14,4 @@ module Accounts
     end
   end
 end
+
