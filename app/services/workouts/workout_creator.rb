@@ -60,8 +60,14 @@ module Workouts
         workout.time_in_seconds = 0
         workout.activities = []
         activities.each do |workout_activity|
-          workout.activities << do_activity(workout_activity, event_activity == workout_activity.activity_index)
+          next if workout_activity.blank?
+          result = do_activity(workout_activity, event_activity == workout_activity.activity_index)
+          next if result.blank?
+
+          workout.activities << result
         end
+        return if workout.activites.empty?
+
         calculate_energy_loss
         calculate_fitness_gain
         workout.comment = pick_comment
@@ -234,7 +240,10 @@ module Workouts
         activity_time
       else
         activity_time = activity.distance * 660 * 12 # get distance in inches
-        activity_time = activity_time.fdiv(stride_length(activity.activity))
+        length = stride_length(activity.activity)
+        return if length.blank? || length.zero?
+
+        activity_time = activity_time.fdiv(length)
         workout.energy_loss += activity_time * pick_energy_loss(activity.activity)
         workout.fitness_gain += activity_time + pick_fitness_gain(activity.activity)
         activity_time /= strides_per_second(activity.activity)
@@ -624,4 +633,3 @@ module Workouts
     end
   end
 end
-
