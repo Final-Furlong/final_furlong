@@ -19,47 +19,33 @@ end
 
 # == Schema Information
 #
-# Table name: stable_annual_race_records
+# Table name: stable_lifetime_race_records
 # Database name: primary
 #
 #  earnings              :bigint
-#  fourth_percent        :float            indexed
-#  fourths               :bigint
-#  otb_percent           :float            indexed
+#  end_year              :integer
+#  fourth_percent        :float
+#  fourths               :integer
+#  otb_percent           :float
 #  points                :bigint
-#  second_percent        :float            indexed
+#  second_percent        :float
 #  seconds               :bigint
-#  stakes_fourth_percent :float            indexed
-#  stakes_fourths        :bigint
-#  stakes_otb_percent    :float            indexed
-#  stakes_second_percent :float            indexed
-#  stakes_seconds        :bigint
+#  stakes_fourth_percent :float
+#  stakes_fourths        :integer
+#  stakes_otb_percent    :float
+#  stakes_second_percent :float
+#  stakes_seconds        :integer
 #  stakes_starts         :bigint
-#  stakes_third_percent  :float            indexed
-#  stakes_thirds         :bigint
-#  stakes_win_percent    :float            indexed
+#  stakes_third_percent  :float
+#  stakes_thirds         :integer
+#  stakes_win_percent    :float
 #  stakes_wins           :bigint
+#  start_year            :integer
 #  starts                :bigint
-#  third_percent         :float            indexed
-#  thirds                :bigint
-#  win_percent           :float            indexed
+#  third_percent         :float
+#  thirds                :integer
+#  win_percent           :float
 #  wins                  :bigint
-#  year                  :integer          primary key, uniquely indexed => [stable_id], indexed
-#  stable_id             :bigint           primary key, uniquely indexed => [year]
-#
-# Indexes
-#
-#  index_stable_annual_race_records_on_fourth_percent         (fourth_percent)
-#  index_stable_annual_race_records_on_otb_percent            (otb_percent)
-#  index_stable_annual_race_records_on_second_percent         (second_percent)
-#  index_stable_annual_race_records_on_stable_id_and_year     (stable_id,year) UNIQUE
-#  index_stable_annual_race_records_on_stakes_fourth_percent  (stakes_fourth_percent)
-#  index_stable_annual_race_records_on_stakes_otb_percent     (stakes_otb_percent)
-#  index_stable_annual_race_records_on_stakes_second_percent  (stakes_second_percent)
-#  index_stable_annual_race_records_on_stakes_third_percent   (stakes_third_percent)
-#  index_stable_annual_race_records_on_stakes_win_percent     (stakes_win_percent)
-#  index_stable_annual_race_records_on_third_percent          (third_percent)
-#  index_stable_annual_race_records_on_win_percent            (win_percent)
-#  index_stable_annual_race_records_on_year                   (year)
+#  stable_id             :bigint           primary key
 #
 
