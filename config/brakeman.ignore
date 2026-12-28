@@ -162,6 +162,29 @@
       "note": ""
     },
     {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "77716ed9869ed8fc2c89366ccece75d2cc22122298e3b09e83e23f2412d59d4f",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/accounts/budget_transaction_deleter.rb",
+      "line": 9,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Account::Budget.where(:stable => stable).where(\"id > ?\", Account::Budget.where(:stable => stable, :description => description, :amount => amount).order(:id => :desc).first.id).update_all(\"balance = (balance + #{(amount * -1)})\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Accounts::BudgetTransactionDeleter",
+        "method": "delete_transaction"
+      },
+      "user_input": "(amount * -1)",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": ""
+    },
+    {
       "warning_type": "File Access",
       "warning_code": 16,
       "fingerprint": "9eaa72231454a57305995ab6275f173df5e5175c04d488af5d65927c5d6eda71",
@@ -219,5 +242,5 @@
       "note": ""
     }
   ],
-  "brakeman_version": "8.1.0"
+  "brakeman_version": "8.1.1"
 }
