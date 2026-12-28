@@ -110,6 +110,7 @@ module Horses
     scope :runs_on_turf, -> { runs_on("turf") }
     scope :runs_on_steeplechase, -> { runs_on("sc") }
     scope :min_days_since_last_race, ->(days = 0, date = Date.current) {
+      date = Date.parse(date) if date.is_a?(String)
       joins(:racehorse_metadata).where("last_raced_at IS NULL OR last_raced_at < ?", date - days.to_i.days)
     }
     scope :min_rest_days_since_last_race, ->(value) { joins(:racehorse_metadata).where(racehorse_metadata: { rest_days_since_last_race: value.to_i.. }) }
