@@ -1,4 +1,5 @@
 /# locals: (records:)
+- lifetime = Current.stable.lifetime_race_record
 .card.card-border.bg-base-100.w-full.px-2.rounded-none
   .card-body.p-0.rounded-none
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
@@ -6,7 +7,6 @@
       .collapse-title.font-semibold.text-center
         span= t("current_stable.race_results.index.by_year")
       .collapse-content.text-sm
-        p.text-center.mt-2= t(".click_year")
         table.mx-auto.table.table-zebra.w-1/2
           thead
             tr
@@ -26,55 +26,43 @@
               th= t("current_stable.race_results.index.percent")
               th= t("current_stable.race_results.index.otb_percentage")
           tbody
-            ruby:
-              starts = wins = seconds = thirds = fourths = earnings = points = 0
-              records.each do |record|
-                starts += record.starts
-                wins += record.wins
-                seconds += record.seconds
-                thirds += record.thirds
-                fourths += record.fourths
-                earnings += record.earnings
-                points += record.points
-              end
             - records.each do |record|
               tr
                 td= record.year
-                td= record.starts
-                td= record.wins
-                td data-sort=record.win_percentage = t("current_stable.race_results.index.percentage", percent: record.win_percentage)
-                td= record.seconds
-                td data-sort=record.second_percentage = t("current_stable.race_results.index.percentage", percent: record.second_percentage)
-                td= record.thirds
-                td data-sort=record.third_percentage = t("current_stable.race_results.index.percentage", percent: record.third_percentage)
-                td= record.fourths
-                td data-sort=record.fourth_percentage = t("current_stable.race_results.index.percentage", percent: record.fourth_percentage)
-                td data-sort=record.earnings = Game::MoneyFormatter.new(record.earnings)
-                - earnings_pct = record.percentage(record.earnings, earnings)
-                td data-sort=earnings_pct = t("current_stable.race_results.index.percentage", percent: earnings_pct)
-                td data-sort=record.points.to_i = number_with_delimiter(record.points.to_i)
-                - points_pct = record.percentage(record.points, points)
-                td data-sort=points_pct = t("current_stable.race_results.index.percentage", percent: points_pct)
+                td= number_with_delimiter(record.starts)
+                td= number_with_delimiter(record.wins)
+                td= t("current_stable.race_results.index.percentage", percent: record.win_percent.round)
+                td= number_with_delimiter(record.seconds)
+                td= t("current_stable.race_results.index.percentage", percent: record.second_percent.round)
+                td= number_with_delimiter(record.thirds)
+                td= t("current_stable.race_results.index.percentage", percent: record.third_percent.round)
+                td= number_with_delimiter(record.fourths)
+                td= t("current_stable.race_results.index.percentage", percent: record.fourth_percent.round)
+                td= Game::MoneyFormatter.new(record.earnings)
+                - earnings_pct = record.percentage(record.earnings, lifetime.earnings)
+                td= t("current_stable.race_results.index.percentage", percent: earnings_pct)
+                td= number_with_delimiter(record.points.to_i)
+                - points_pct = record.percentage(record.points, lifetime.points)
+                td= t("current_stable.race_results.index.percentage", percent: points_pct)
                 - otb_pct = record.otb_percentage
                 td data-sort=otb_pct = t("current_stable.race_results.index.percentage", percent: otb_pct)
           tfoot
-            - record = records.last
             tr
               th= t("current_stable.race_results.index.total")
-              th= number_with_delimiter(starts)
-              th= number_with_delimiter(wins)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(wins, starts))
-              th= number_with_delimiter(seconds)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(seconds, starts))
-              th= number_with_delimiter(thirds)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(thirds, starts))
-              th= number_with_delimiter(fourths)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(fourths, starts))
-              th= Game::MoneyFormatter.new(earnings)
+              th= number_with_delimiter(lifetime.starts)
+              th= number_with_delimiter(lifetime.wins)
+              th= t("current_stable.race_results.index.percentage", percent: lifetime.win_percent.round)
+              th= number_with_delimiter(lifetime.seconds)
+              th= t("current_stable.race_results.index.percentage", percent: lifetime.second_percent.round)
+              th= number_with_delimiter(lifetime.thirds)
+              th= t("current_stable.race_results.index.percentage", percent: lifetime.third_percent.round)
+              th= number_with_delimiter(lifetime.fourths)
+              th= t("current_stable.race_results.index.percentage", percent: lifetime.fourth_percent.round)
+              th= Game::MoneyFormatter.new(lifetime.earnings)
               th= t("current_stable.race_results.index.percentage", percent: 100)
-              th= number_with_delimiter(points)
+              th= number_with_delimiter(lifetime.points)
               th= t("current_stable.race_results.index.percentage", percent: 100)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(wins + seconds + thirds, starts))
+              th= t("current_stable.race_results.index.percentage", percent: lifetime.otb_percent.round)
 .card.card-border.bg-base-100.w-full.px-2.rounded-none
   .card-body.p-0.rounded-none
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none

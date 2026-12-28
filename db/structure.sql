@@ -7193,20 +7193,125 @@ CREATE MATERIALIZED VIEW public.stable_race_records AS
 CREATE MATERIALIZED VIEW public.stable_annual_race_records AS
  SELECT stable_id,
     year,
-    (sum(starts))::integer AS starts,
-    (sum(stakes_starts))::integer AS stakes_starts,
-    (sum(wins))::integer AS wins,
-    (sum(stakes_wins))::integer AS stakes_wins,
-    (sum(seconds))::integer AS seconds,
-    (sum(stakes_seconds))::integer AS stakes_seconds,
-    (sum(thirds))::integer AS thirds,
-    (sum(stakes_thirds))::integer AS stakes_thirds,
-    (sum(fourths))::integer AS fourths,
-    (sum(stakes_fourths))::integer AS stakes_fourths,
+    sum(starts) AS starts,
+    sum(stakes_starts) AS stakes_starts,
+    sum(wins) AS wins,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(wins))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS win_percent,
+    sum(stakes_wins) AS stakes_wins,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_wins))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_win_percent,
+    sum(seconds) AS seconds,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(seconds))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS second_percent,
+    sum(stakes_seconds) AS stakes_seconds,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_seconds))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_second_percent,
+    sum(thirds) AS thirds,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(thirds))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS third_percent,
+    sum(stakes_thirds) AS stakes_thirds,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_thirds))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_third_percent,
+    sum(fourths) AS fourths,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(fourths))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS fourth_percent,
+    sum(stakes_fourths) AS stakes_fourths,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_fourths))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_fourth_percent,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((((sum(wins) + sum(seconds)) + sum(thirds)))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS otb_percent,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((((sum(stakes_wins) + sum(stakes_seconds)) + sum(stakes_thirds)))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_otb_percent,
     (sum(points))::bigint AS points,
     (sum(earnings))::bigint AS earnings
    FROM public.stable_race_records
   GROUP BY stable_id, year
+  WITH NO DATA;
+
+
+--
+-- Name: stable_lifetime_race_records; Type: MATERIALIZED VIEW; Schema: public; Owner: -
+--
+
+CREATE MATERIALIZED VIEW public.stable_lifetime_race_records AS
+ SELECT stable_id,
+    min(year) AS start_year,
+    max(year) AS end_year,
+    sum(starts) AS starts,
+    sum(stakes_starts) AS stakes_starts,
+    sum(wins) AS wins,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(wins))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS win_percent,
+    (sum(stakes_wins))::integer AS stakes_wins,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_wins))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_win_percent,
+    (sum(seconds))::integer AS seconds,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(seconds))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS second_percent,
+    (sum(stakes_seconds))::integer AS stakes_seconds,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_seconds))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_second_percent,
+    (sum(thirds))::integer AS thirds,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(thirds))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS third_percent,
+    (sum(stakes_thirds))::integer AS stakes_thirds,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_thirds))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_third_percent,
+    (sum(fourths))::integer AS fourths,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((sum(fourths))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS fourth_percent,
+    (sum(stakes_fourths))::integer AS stakes_fourths,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((sum(stakes_fourths))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_fourth_percent,
+        CASE
+            WHEN (sum(starts) > 0) THEN (((((sum(wins) + sum(seconds)) + sum(thirds)))::double precision / (sum(starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS otb_percent,
+        CASE
+            WHEN (sum(stakes_starts) > 0) THEN (((((sum(stakes_wins) + sum(stakes_seconds)) + sum(stakes_thirds)))::double precision / (sum(stakes_starts))::double precision) * (100)::double precision)
+            ELSE (0.0)::double precision
+        END AS stakes_otb_percent,
+    (sum(points))::bigint AS points,
+    (sum(earnings))::bigint AS earnings
+   FROM public.stable_race_records
+  GROUP BY stable_id
   WITH NO DATA;
 
 
@@ -13340,10 +13445,171 @@ CREATE INDEX index_shipment_routes_on_road_days ON public.shipment_routes USING 
 
 
 --
+-- Name: index_stable_annual_race_records_on_fourth_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_fourth_percent ON public.stable_annual_race_records USING btree (fourth_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_otb_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_otb_percent ON public.stable_annual_race_records USING btree (otb_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_second_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_second_percent ON public.stable_annual_race_records USING btree (second_percent);
+
+
+--
 -- Name: index_stable_annual_race_records_on_stable_id_and_year; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE UNIQUE INDEX index_stable_annual_race_records_on_stable_id_and_year ON public.stable_annual_race_records USING btree (stable_id, year);
+
+
+--
+-- Name: index_stable_annual_race_records_on_stakes_fourth_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_stakes_fourth_percent ON public.stable_annual_race_records USING btree (stakes_fourth_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_stakes_otb_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_stakes_otb_percent ON public.stable_annual_race_records USING btree (stakes_otb_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_stakes_second_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_stakes_second_percent ON public.stable_annual_race_records USING btree (stakes_second_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_stakes_third_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_stakes_third_percent ON public.stable_annual_race_records USING btree (stakes_third_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_stakes_win_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_stakes_win_percent ON public.stable_annual_race_records USING btree (stakes_win_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_third_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_third_percent ON public.stable_annual_race_records USING btree (third_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_win_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_win_percent ON public.stable_annual_race_records USING btree (win_percent);
+
+
+--
+-- Name: index_stable_annual_race_records_on_year; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_annual_race_records_on_year ON public.stable_annual_race_records USING btree (year);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_end_year; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_end_year ON public.stable_lifetime_race_records USING btree (end_year);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_fourth_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_fourth_percent ON public.stable_lifetime_race_records USING btree (fourth_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_otb_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_otb_percent ON public.stable_lifetime_race_records USING btree (otb_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_second_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_second_percent ON public.stable_lifetime_race_records USING btree (second_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_stakes_fourth_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_stakes_fourth_percent ON public.stable_lifetime_race_records USING btree (stakes_fourth_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_stakes_otb_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_stakes_otb_percent ON public.stable_lifetime_race_records USING btree (stakes_otb_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_stakes_second_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_stakes_second_percent ON public.stable_lifetime_race_records USING btree (stakes_second_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_stakes_third_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_stakes_third_percent ON public.stable_lifetime_race_records USING btree (stakes_third_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_stakes_win_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_stakes_win_percent ON public.stable_lifetime_race_records USING btree (stakes_win_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_start_year; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_start_year ON public.stable_lifetime_race_records USING btree (start_year);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_third_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_third_percent ON public.stable_lifetime_race_records USING btree (third_percent);
+
+
+--
+-- Name: index_stable_lifetime_race_records_on_win_percent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_stable_lifetime_race_records_on_win_percent ON public.stable_lifetime_race_records USING btree (win_percent);
 
 
 --
@@ -15095,6 +15361,8 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228115704'),
+('20261225152300'),
 ('20261216132607'),
 ('20261214125953'),
 ('20261207163010'),

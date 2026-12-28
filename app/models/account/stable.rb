@@ -46,6 +46,7 @@ module Account
     has_many :breeders_series_nominations, class_name: "Racing::BreedersSeriesNomination", inverse_of: :stable, dependent: :delete_all
     # rubocop:disable Rails/HasManyOrHasOneDependent
     has_many :annual_race_records, class_name: "Racing::StableAnnualRaceRecord", inverse_of: :stable
+    has_one :lifetime_race_record, class_name: "Racing::StableLifetimeRaceRecord", inverse_of: :stable
     has_many :race_records, class_name: "Racing::StableRaceRecord", inverse_of: :stable
     # rubocop:enable Rails/HasManyOrHasOneDependent
 
@@ -121,4 +122,3 @@ end
 #  fk_rails_...  (racetrack_id => racetracks.id) ON DELETE => nullify ON UPDATE => cascade
 #  fk_rails_...  (user_id => users.id) ON DELETE => restrict ON UPDATE => cascade
 #
-

@@ -1,4 +1,5 @@
 /# locals: (records:)
+- lifetime = Current.stable.lifetime_race_record
 .card.card-border.bg-base-100.w-full.px-2.rounded-none
   .card-body.p-0.rounded-none
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
@@ -6,79 +7,59 @@
       .collapse-title.font-semibold.text-center
         span= t("current_stable.race_results.index.by_year")
       .collapse-content.text-sm
-        ruby:
-          starts = wins = seconds = thirds = fourths = earnings = points = 0
-          records.each do |record|
-            starts += record.starts
-            wins += record.wins
-            seconds += record.seconds
-            thirds += record.thirds
-            fourths += record.fourths
-            earnings += record.earnings
-            points += record.points
-          end
         .card.card-border.bg-base-100.w-full.px-2.rounded-none
           .card-body.p-0.rounded-none
             .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
               input type="checkbox"
               .collapse-title.font-semibold.text-center
-                - record = records.last
-                - otb_pct = record.percentage(wins + seconds + thirds, starts)
-                span= t(".total_with_otb", percent: otb_pct)
+                span= t(".total_with_otb", percent: lifetime.otb_percent.round)
               .collapse-content.text-sm
                 p
                   span= t("horse.races.index.starts")
-                  span.float-right= number_with_delimiter(starts)
+                  span.float-right= number_with_delimiter(lifetime.starts)
                 p
                   span= t("horse.races.index.wins")
                   span.float-right
-                    = number_with_delimiter(wins)
+                    = number_with_delimiter(lifetime.wins)
                     = " ("
-                    = t("current_stable.race_results.index.percentage", percent: record.percentage(wins, starts))
+                    = t("current_stable.race_results.index.percentage", percent: lifetime.win_percent.round)
                     = ")"
                 p
                   span= t("horse.races.index.seconds")
                   span.float-right
-                    = number_with_delimiter(seconds)
+                    = number_with_delimiter(lifetime.seconds)
                     = " ("
-                    = t("current_stable.race_results.index.percentage", percent: record.percentage(seconds, starts))
+                    = t("current_stable.race_results.index.percentage", percent: lifetime.second_percent.round)
                     = ")"
                 p
                   span= t("horse.races.index.thirds")
                   span.float-right
-                    = number_with_delimiter(thirds)
+                    = number_with_delimiter(lifetime.thirds)
                     = " ("
-                    = t("current_stable.race_results.index.percentage", percent: record.percentage(thirds, starts))
+                    = t("current_stable.race_results.index.percentage", percent: lifetime.thir_percent.round)
                     = ")"
                 p
                   span= t("horse.races.index.fourths")
                   span.float-right
-                    = number_with_delimiter(fourths)
+                    = number_with_delimiter(lifetime.fourths)
                     = " ("
-                    = t("current_stable.race_results.index.percentage", percent: record.percentage(fourths, starts))
+                    = t("current_stable.race_results.index.percentage", percent: lifetime.fourth_percent)
                     = ")"
                 p
                   span= t("horse.races.index.earnings")
                   span.float-right
-                    = Game::MoneyFormatter.new(earnings)
-                    = " ("
-                    = t("current_stable.race_results.index.percentage", percent: 100)
-                    = ")"
+                    = Game::MoneyFormatter.new(lifetime.earnings)
                 p
                   span= t("horse.races.index.points")
                   span.float-right
-                    = number_with_delimiter(points)
-                    = " ("
-                    = t("current_stable.race_results.index.percentage", percent: 100)
-                    = ")"
+                    = number_with_delimiter(lifetime.points)
         - records.each do |record|
           .card.card-border.bg-base-100.w-full.px-2.rounded-none
             .card-body.p-0.rounded-none
               .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
                 input type="checkbox"
                 .collapse-title.font-semibold.text-center
-                  - otb_pct = record.otb_percentage
-                  span= t(".year_with_otb", year: record.year, percent: otb_pct)
+                  span= t(".year_with_otb", year: record.year, percent: record.otb_percent.round)
                 .collapse-content.text-sm
                   p
                     span= t("horse.races.index.starts")
@@ -86,37 +67,37 @@
                   p
                     span= t("horse.races.index.wins")
                     span.float-right
-                      = record.wins
+                      = number_with_delimiter(record.wins)
                       = " ("
-                      = t("current_stable.race_results.index.percentage", percent: record.win_percentage)
+                      = t("current_stable.race_results.index.percentage", percent: record.win_percent.round)
                       = ")"
                   p
                     span= t("horse.races.index.seconds")
                     span.float-right
-                      = record.seconds
+                      = number_with_delimiter(record.seconds)
                       = " ("
-                      = t("current_stable.race_results.index.percentage", percent: record.second_percentage)
+                      = t("current_stable.race_results.index.percentage", percent: record.second_percent.round)
                       = ")"
                   p
                     span= t("horse.races.index.thirds")
                     span.float-right
-                      = record.thirds
+                      = number_with_delimiter(record.thirds)
                       = " ("
-                      = t("current_stable.race_results.index.percentage", percent: record.third_percentage)
+                      = t("current_stable.race_results.index.percentage", percent: record.third_percent.round)
                       = ")"
                   p
                     span= t("horse.races.index.fourths")
                     span.float-right
-                      = record.fourths
+                      = number_with_delimiter(record.fourths)
                       = " ("
-                      = t("current_stable.race_results.index.percentage", percent: record.fourth_percentage)
+                      = t("current_stable.race_results.index.percentage", percent: record.fourth_percent.round)
                       = ")"
                   p
                     span= t("horse.races.index.earnings")
                     span.float-right
                       = Game::MoneyFormatter.new(record.earnings)
                       = " ("
-                      - earnings_pct = record.percentage(record.earnings, earnings)
+                      - earnings_pct = record.percentage(record.earnings, lifetime.earnings)
                       = t("current_stable.race_results.index.percentage", percent: earnings_pct)
                       = ")"
                   p
@@ -124,17 +105,8 @@
                     span.float-right
                       = number_with_delimiter(record.points.to_i)
                       = " ("
-                      = t("current_stable.race_results.index.percentage", percent: record.percentage(record.points, points))
+                      = t("current_stable.race_results.index.percentage", percent: record.percentage(record.points, lifetime.points))
                       = ")"
-ruby:
-  starts = wins = seconds = thirds = fourths = 0
-  records.each do |record|
-    starts += record.stakes_starts
-    wins += record.stakes_wins
-    seconds += record.stakes_seconds
-    thirds += record.stakes_thirds
-    fourths += record.stakes_fourths
-  end
 .card.card-border.bg-base-100.w-full.px-2.rounded-none
   .card-body.p-0.rounded-none
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
@@ -150,39 +122,39 @@ ruby:
             .collapse-content.text-sm
               p
                 span= t("horse.races.index.starts")
-                span.float-right= number_with_delimiter(starts)
+                span.float-right= number_with_delimiter(lifetime.stakes_starts)
               p
                 span= t("horse.races.index.wins")
                 span.float-right
-                  = number_with_delimiter(wins)
+                  = number_with_delimiter(lifetime.stakes_wins)
                   = " ("
-                  = t("current_stable.race_results.index.percentage", percent: record.percentage(wins, starts))
+                  = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_win_percent.round)
                   = ")"
               p
                 span= t("horse.races.index.seconds")
                 span.float-right
-                  = number_with_delimiter(seconds)
+                  = number_with_delimiter(lifetime.seconds)
                   = " ("
-                  = t("current_stable.race_results.index.percentage", percent: record.percentage(seconds, starts))
+                  = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_second_percent.round)
                   = ")"
               p
                 span= t("horse.races.index.thirds")
                 span.float-right
-                  = number_with_delimiter(thirds)
+                  = number_with_delimiter(lifetime.stakes_thirds)
                   = " ("
-                  = t("current_stable.race_results.index.percentage", percent: record.percentage(thirds, starts))
+                  = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_third_percent.round)
                   = ")"
               p
                 span= t("horse.races.index.fourths")
                 span.float-right
-                  = number_with_delimiter(fourths)
+                  = number_with_delimiter(lifetime.stakes_fourths)
                   = " ("
-                  = t("current_stable.race_results.index.percentage", percent: record.percentage(fourths, starts))
+                  = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_fourth_percent.round)
                   = ")"
               p
                 span= t("current_stable.race_results.index.otb_percentage")
                 span.float-right
-                  = t("current_stable.race_results.index.percentage", percent: record.percentage(wins + seconds + thirds, starts))
+                  = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_otb_percent.round)
           - records.each do |record|
             .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
               input type="checkbox"
@@ -197,7 +169,7 @@ ruby:
                   span.float-right
                     = number_with_delimiter(record.stakes_wins)
                     = " ("
-                    - win_pct = record.percentage(record.stakes_wins, record.stakes_starts)
+                    - win_pct = record.stakes_win_percent.round
                     = t("current_stable.race_results.index.percentage", percent: win_pct)
                     = ")"
                 p
@@ -205,7 +177,7 @@ ruby:
                   span.float-right
                     = number_with_delimiter(record.stakes_seconds)
                     = " ("
-                    - place_pct = record.percentage(record.stakes_seconds, record.stakes_starts)
+                    - place_pct = record.stakes_second_percent.round
                     = t("current_stable.race_results.index.percentage", percent: place_pct)
                     = ")"
                 p
@@ -213,7 +185,7 @@ ruby:
                   span.float-right
                     = number_with_delimiter(record.stakes_thirds)
                     = " ("
-                    - show_pct = record.percentage(record.stakes_thirds, record.stakes_starts)
+                    - show_pct = record.stakes_third_percent.round
                     = t("current_stable.race_results.index.percentage", percent: show_pct)
                     = ")"
                 p
@@ -221,15 +193,15 @@ ruby:
                   span.float-right
                     = number_with_delimiter(record.stakes_fourths)
                     = " ("
-                    - fourth_pct = record.percentage(record.stakes_fourths, record.stakes_starts)
+                    - fourth_pct = record.stakes_fourth_percent.round
                     = t("current_stable.race_results.index.percentage", percent: fourth_pct)
                     = ")"
                 p
                   span= t("current_stable.race_results.index.otb_percentage")
                   span.float-right
-                    - otb_pct = record.percentage(record.stakes_wins + record.stakes_seconds + record.stakes_thirds, record.stakes_starts)
+                    - otb_pct = record.stakes_otb_percent.round
                     = t("current_stable.race_results.index.percentage", percent: otb_pct)
-- if wins.positive? || places.positive? || thirds.positive?
+- if lifetime.stakes_wins.positive? || lifetime.stakes_places.positive? || lifetime.stakes_thirds.positive?
   .card.card-border.bg-base-100.w-full.px-2.rounded-none
     .card-body.p-0.rounded-none
       .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
