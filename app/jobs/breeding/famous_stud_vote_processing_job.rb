@@ -15,13 +15,11 @@ class Breeding::FamousStudVoteProcessingJob < ApplicationJob
     min_vote = top_studs.last.last
     count = results.count { |item| item[1] >= min_vote }
     delete_notifications
-    if count > Config::Game.famous_stud_count
+    ties = if count > Config::Game.famous_stud_count
       # do tie-breaker vote
-      Date.current
-      Config::Game.famous_stud_voting_days.days
-      ties = top_studs.select { |item| item[1] == min_vote }
+      top_studs.select { |item| item[1] == min_vote }
     else
-      ties = []
+      []
     end
     kept_studs = []
     new_studs = []

@@ -21,6 +21,7 @@ shared:
   upcoming_breeding_warning_days: 7
   mare_inexperienced_foal_count: 3
   mare_old_breeding_age: 12
+  max_breeding_month: 8
   slots:
     [
       { month: 2, start: 15, end: 22 },
