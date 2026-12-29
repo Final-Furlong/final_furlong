@@ -22,6 +22,11 @@ module Racing
       return false unless logged_in?
       return false if record.date < Date.current
       race = record.race
+      return false if Date.current > race.entry_deadline
+      return false if Date.current < race.entry_open_date
+      max_owned_horses = race.entry_limit
+      return false if race.entries.where(horse: Horses::Horse::Racehorse.managed_by(stable)).count >= max_owned_horses
+      return false if race.entries.count >= Config::Racing.entry_limit_overall
 
       if race.requires_qualification?
         Racing::RaceQualificationQuery.new(race:).qualified.exists?
@@ -34,8 +39,8 @@ module Racing
       return false unless logged_in?
       return false if record.date < Date.current
       race = record.race
-      # return false if Date.current > race.entry_deadline
-      # return false if Date.current < race.entry_open_date
+      return false if Date.current > race.entry_deadline
+      return false if Date.current < race.entry_open_date
       max_owned_horses = race.entry_limit
       return false if race.entries.where(horse: Horses::Horse::Racehorse.managed_by(stable)).count >= max_owned_horses
       return false if race.entries.count >= Config::Racing.entry_limit_overall
@@ -94,4 +99,3 @@ module Racing
     end
   end
 end
-
