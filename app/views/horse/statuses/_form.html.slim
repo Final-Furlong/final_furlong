@@ -10,7 +10,7 @@ ruby:
       label.label
         input.radio type="radio" value=status name="horses_horse[status]" id="horses_horse_status_#{status.downcase}"
         = I18n.t("horses.statuses.#{status.downcase}")
-    - if horse.racehorse? && !horse.female? && !statuses.include?("stud")
+    - if horse.racehorse? && !horse.female? && !horse.gelding? && !statuses.include?("stud")
       p
         span.text-warning
           i.ph.ph-warning.mr-2
