@@ -2,6 +2,12 @@ namespace :racing do
   resources :breeders_cup_qualifiers, only: %i[index show]
   resources :breeders_series_qualifiers, only: %i[index show]
   resources :breeders_series_winners, only: %i[index show]
+  resources :top_broodmare_sires, :index
+  resources :top_horses, :index
+  resources :top_sires, :index
+  resources :top_stables, :index
+  resources :top_annual_stables, :index
+  resources :top_lifetime_stables, :index
   resources :racehorses, only: :index
   resources :entries, only: :index do
     resources :claims, only: %i[new create destroy]
