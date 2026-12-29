@@ -22,3 +22,10 @@
       .w-full.text-center
         p.mx-auto= t(".loading_series_winners")
         .mt-2.mx-auto.skeleton.w-full
+
+  input.tab type="radio" name="awards" aria-label=t(".top_stables") id="top-stables"
+  .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
+    = turbo_frame_tag "top-stables", src: racing_top_stables_path, loading: "lazy" do
+      .w-full.text-center
+        p.mx-auto= t(".loading_top_stables")
+        .mt-2.mx-auto.skeleton.w-full

@@ -14,6 +14,14 @@ module Racing
     def self.populated?
       Scenic.database.populated?(table_name)
     end
+
+    def self.ransackable_associations(_auth_object = nil)
+      %w[stable]
+    end
+
+    def self.ransackable_attributes(_auth_object = nil)
+      %w[earnings end_year fourth_percent fourths otb_percent points second_percent seconds stable_id stakes_fourth_percent stakes_fourths stakes_otb_percent stakes_second_percent stakes_seconds stakes_starts stakes_third_percent stakes_thirds stakes_win_percent stakes_wins start_year starts third_percent thirds win_percent wins]
+    end
   end
 end
 
