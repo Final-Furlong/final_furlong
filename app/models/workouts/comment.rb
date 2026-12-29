@@ -17,6 +17,10 @@ module Workouts
         I18n.t("racing.workout_comments.#{comment_i18n_key}", name:, gender:)
       end
     end
+
+    def self.ransackable_attributes(auth_object = nil)
+      %w[comment_i18n_key stat stat_value]
+    end
   end
 end
 

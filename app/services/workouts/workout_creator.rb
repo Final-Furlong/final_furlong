@@ -66,7 +66,7 @@ module Workouts
 
           workout.activities << result
         end
-        return if workout.activites.empty?
+        return if workout.activities.empty?
 
         calculate_energy_loss
         calculate_fitness_gain

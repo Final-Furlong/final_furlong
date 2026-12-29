@@ -38,7 +38,7 @@ class Game::EclipseAwards::EndOfVotingJob < ApplicationJob
             contender.voting_ends_at = voting_ends_at
             new_contenders << contender
           end
-          Game::EclipseAwardVote.where(year:, category:).delete_all
+          Game::EclipseAwardVote.where(contender: Game::EclipseAwardContender.voting_ended.where(year:, category:)).delete_all
           Game::EclipseAwardContender.voting_ended.where(year:, category:).delete_all
           new_contenders.map(&:save)
           if new_contenders.size.positive?
