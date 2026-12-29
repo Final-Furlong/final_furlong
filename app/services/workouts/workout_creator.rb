@@ -61,10 +61,10 @@ module Workouts
         workout.activities = []
         activities.each do |workout_activity|
           next if workout_activity.blank?
-          result = do_activity(workout_activity, event_activity == workout_activity.activity_index)
-          next if result.blank?
+          activity_result = do_activity(workout_activity, event_activity == workout_activity.activity_index)
+          next if activity_result.blank?
 
-          workout.activities << result
+          workout.activities << activity_result
         end
         return if workout.activities.empty?
 
@@ -633,4 +633,3 @@ module Workouts
     end
   end
 end
-
