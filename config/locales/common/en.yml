@@ -64,6 +64,7 @@ en:
       'no': 'No'
       'true': 'Yes'
       'yes': 'Yes'
+    time_ago: "%{time} ago"
     today: Today
     year: Year
     year_count:

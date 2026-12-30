@@ -17,14 +17,14 @@
               = render Ui::ButtonizedLink::Component.new(url: "#{forum_url}#{pm_url}", style: :outline, size: :small, data: { turbo_frame: "_top" }) do
                 = t(".send_pm")
       .card-subtitle.mb-2
-        span.text-muted= "@#{stable.user.username}"
+        span.text-muted = "@#{stable.user.username}"
         = render Users::OnlineBadge::Component.new(online: stable.online?)
       - if stable.description
         .text-truncate-container
           - # rubocop:disable Rails/OutputSafety
-          p.card-text.text-break= stable.description.html_safe
+          p.card-text.text-break = stable.description.html_safe
           - # rubocop:enable Rails/OutputSafety
       - else
-        p.card-text.text-muted.fs-6.fw-light.fst-italic= t(".no_description")
+        p.card-text.text-muted.fs-6.fw-light.fst-italic = t(".no_description")
       - if stable.last_online_at
-        p.text-end.text-muted.mt-2.mb-0= t(".last_online", date: l(stable.last_online_at, format: :short))
+        p.text-end.text-muted.mt-2.mb-0 = t(".last_online", date: l(stable.last_online_at, format: :short))

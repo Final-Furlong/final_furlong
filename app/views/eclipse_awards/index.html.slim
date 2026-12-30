@@ -7,9 +7,9 @@
     table.table-responsive.table.bordered.table-zebra.w-full
       thead
         tr
-          th.text-sm.text-center= sort_link @query, :category, [:category, :year], t(".category")
-          th.text-sm.text-center= sort_link @query, :year, [:year, :category], t(".year")
-          th.text-sm.text-center= t(".winner")
+          th.text-sm.text-center = sort_link @query, :category, [:category, :year], t(".category")
+          th.text-sm.text-center = sort_link @query, :year, [:year, :category], t(".year")
+          th.text-sm.text-center = t(".winner")
       tbody id="award-list"
         = render partial: "award", collection: @awards, as: :award
     = render_load_more(@pagy)

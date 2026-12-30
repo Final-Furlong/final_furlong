@@ -11,16 +11,16 @@ ruby:
         .collapse-content.text-sm
           - if current_auctions.positive?
             p
-              span= t(".current_auction_count", count: current_auctions)
+              span = t(".current_auction_count", count: current_auctions)
             - AuctionPolicy::Scope.new(Current.user, Auction.current.order(end_time: :asc)).resolve.each do |auction|
               p
                 = link_to auction.title, auction_path(auction), class: "link", target: "_top"
                 = t(".ends_at", time: auction.end_time, relative: relative_time_in_words(auction.end_time))
           - if Auctions::Horse.associated_with_stable(Current.stable).unsold.exists?
-            p= link_to t(".auction_watch_page"), stable_auctions_path, class: "link", target: "_top"
+            p = link_to t(".auction_watch_page"), stable_auctions_path, class: "link", target: "_top"
           - if future_auctions.positive?
             p
-              span= t(".future_auction_count", count: future_auctions)
+              span = t(".future_auction_count", count: future_auctions)
             - AuctionPolicy::Scope.new(Current.user, Auction.upcoming_soon.order(start_time: :asc)).resolve.each do |auction|
               p
                 = link_to auction.title, auction_path(auction), class: "link", target: "_top"

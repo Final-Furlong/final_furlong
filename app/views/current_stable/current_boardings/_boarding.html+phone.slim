@@ -15,20 +15,20 @@
           = ")"
       .collapse-content.text-sm
         p
-          span= t("horse.events.boardings.start_date")
-          span.float-right= l(boarding.start_date)
+          span = t("horse.events.boardings.start_date")
+          span.float-right = l(boarding.start_date)
         p
-          span= t("horse.events.boardings.days")
-          span.float-right= (Date.current - boarding.start_date).to_i
+          span = t("horse.events.boardings.days")
+          span.float-right = (Date.current - boarding.start_date).to_i
         p
-          span= t("horse.events.boardings.location")
-          span.float-right= boarding.location.racetrack.name
+          span = t("horse.events.boardings.location")
+          span.float-right = boarding.location.racetrack.name
         p
-          span= t("current_stable.training_summaries.show.energy")
-          span.float-right= data&.energy_grade
+          span = t("current_stable.training_summaries.show.energy")
+          span.float-right = data&.energy_grade
         p
-          span= t("current_stable.training_summaries.show.fitness")
-          span.float-right= data&.fitness_grade
+          span = t("current_stable.training_summaries.show.fitness")
+          span.float-right = data&.fitness_grade
         p.text-center
-          = render Ui::ButtonizedLink::Component.new(color: :error, style: :outline, url: stable_boarding_path(boarding), data: { turbo_method: 'put', turbo_frame: "_top" }) do
+          = render Ui::ButtonizedLink::Component.new(color: :error, style: :outline, url: stable_boarding_path(boarding), data: { turbo_method: "put", turbo_frame: "_top" }) do
             = t("current_stable.boardings.index.stop_boarding")

@@ -1,5 +1,5 @@
 - content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new( links: [{ name: Current.stable.name, href: current_stable_path },
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
           { name: t(".title"), href: "#", title: true }]) do
     = render Nav::Breadcrumbs::Actions::Component.new(actions: [:create_boarding], path: "/horses/actions/", object: nil)
 
@@ -7,19 +7,19 @@
   .tabs.tabs-border.dark:border-neutral-400 role="tablist"
     - if policy(%i[current_stable boarding]).list_current?
       - count = Horses::Horse::Racehorse.managed_by(Current.stable).where.associated(:current_boarding).count
-      input.tab type="radio" name="stable-boardings" aria-label=t(".current_count", count: count) id="stable-current-boardings" disabled=count.zero?
+      input.tab type="radio" name="stable-boardings" aria-label=t(".current_count", count:) id="stable-current-boardings" disabled=count.zero?
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{Current.stable.slug}-current-boardings", src: stable_current_boardings_path, loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_current_boardings")
+            p.mx-auto = t(".loading_current_boardings")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy(%i[current_stable boarding]).list_historical?
       - count = Horses::Racehorse::Boarding.ended.where(horse: Horses::Horse::Racehorse.managed_by(Current.stable)).count
       - count = number_with_delimiter(count) unless count < 2
-      input.tab type="radio" name="stable-boardings" aria-label=t(".historical_count", count: count) id="stable-historical-boardings" disabled=count.to_i.zero?
+      input.tab type="radio" name="stable-boardings" aria-label=t(".historical_count", count:) id="stable-historical-boardings" disabled=count.to_i.zero?
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{Current.stable.slug}-boarding-history", src: stable_historical_boardings_path, loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_historical_boardings")
+            p.mx-auto = t(".loading_historical_boardings")
             .mt-2.mx-auto.skeleton.w-full

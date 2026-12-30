@@ -1,5 +1,5 @@
 ruby:
-  frame_name = @race.name.gsub("'",'').gsub(' ', '_').gsub('&', 'and').downcase
+  frame_name = @race.name.delete("'").tr(" ", "_").tr("&", "and").downcase
   key = "#{frame_name}_qualification"
   class_info = Config::Racing.qualification_classes.find { |info| info[:key] == key }
   klass = class_info[:class].constantize
@@ -11,10 +11,10 @@ ruby:
     table.table.table-zebra
       thead
         tr
-          th= t("horses.info.name")
-          th= t("racing.race.age")
-          th= t(".record")
-          th= t(".rank")
+          th = t("horses.info.name")
+          th = t("racing.race.age")
+          th = t(".record")
+          th = t(".rank")
       tbody
         - horses = klass.nominated.joins(:horse).includes(:horse).ordered.limit(20)
         - horses += klass.nominated.joins(:horse).includes(:horse).merge(Horses::Horse.not_game_owned).where.not(horse_id: horses.map(&:horse_id)).ordered

@@ -7,14 +7,14 @@
 
 .float-right
   - if (count = CurrentStable::SaleOfferPolicy::Scope.new(Current.user, Horses::SaleOffer).resolve.count).positive?
-    = render Ui::Button::Component.new(color: :neutral, url: stable_sale_offers_path, http_method: :get, extra_classes: 'mx-2') do
-      = t(".sale_offers", count: count)
+    = render Ui::Button::Component.new(color: :neutral, url: stable_sale_offers_path, http_method: :get, extra_classes: "mx-2") do
+      = t(".sale_offers", count:)
   - if (count = CurrentStable::LeaseOfferPolicy::Scope.new(Current.user, Horses::LeaseOffer).resolve.count).positive?
-    = render Ui::Button::Component.new(color: :neutral, url: stable_lease_offers_path, http_method: :get, extra_classes: 'mx-2') do
-      = t(".lease_offers", count: count)
+    = render Ui::Button::Component.new(color: :neutral, url: stable_lease_offers_path, http_method: :get, extra_classes: "mx-2") do
+      = t(".lease_offers", count:)
   - if (count = Horses::LeasePolicy::Scope.new(Current.user, Horses::Lease).resolve.count).positive?
-    = render Ui::Button::Component.new(color: :neutral, url: stable_leases_path, http_method: :get, extra_classes: 'mx-2') do
-      = t(".leases", count: count)
+    = render Ui::Button::Component.new(color: :neutral, url: stable_leases_path, http_method: :get, extra_classes: "mx-2") do
+      = t(".leases", count:)
 .clear-both
 
 .card.card-border.mt-2.p-2.shadow-md.dark:border-1.dark:border-neutral-100

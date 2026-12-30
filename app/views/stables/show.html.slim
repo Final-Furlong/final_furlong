@@ -1,5 +1,5 @@
 - content_for :title do
-  = t('game_title') + ': ' + @stable.name
+  = "#{t("game_title")}: #{@stable.name}"
 - content_for :breadcrumbs do
   ruby:
     rep = @stable.online?
@@ -8,7 +8,7 @@
   = render Nav::Breadcrumbs::Component.new(links: [{ name: t("stables.index.all"), href: stables_path },
                                                    { name: @stable.name, href: "#" }],
                                            badge: Users::OnlineBadge::Component.new(online: rep)) do
-    = render Nav::Breadcrumbs::Actions::Component.new(actions: actions, path: "/stables/actions/", object: @stable)
+    = render Nav::Breadcrumbs::Actions::Component.new(actions:, path: "/stables/actions/", object: @stable)
 
 = turbo_frame_tag @stable do
   = render "stable", stable: @stable

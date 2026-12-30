@@ -3,51 +3,51 @@
   table.table
     tbody
       tr
-        th= t(".view_full_page")
+        th = t(".view_full_page")
         td
-          = link_to horse_path(horse), data: { turbo_frame: "_top" }, target: "_blank" do
+          = link_to horse_path(horse), data: { turbo_frame: "_top" }, target: "_blank", rel: "noopener" do
             = horse.name_with_title
             i.ph.ph-arrow-square-up-right.ml-2
       tr
-        th= t("horses.info.date_of_birth")
+        th = t("horses.info.date_of_birth")
         td
           = l(horse.date_of_birth)
           - unless horse.dead?
             = "&nbsp;".html_safe
             = "(#{horse.age}yo)"
       tr
-        th= t("horses.info.gender")
-        td= horse.gender.titleize
+        th = t("horses.info.gender")
+        td = horse.gender.titleize
       tr
-        th= t("horses.info.status")
-        td= horse.status.titleize
+        th = t("horses.info.status")
+        td = horse.status.titleize
       tr
-        th= t("horses.info.owner")
-        td= horse.owner.name
+        th = t("horses.info.owner")
+        td = horse.owner.name
       tr
-        th= t("horses.info.color")
-        td= horse.appearance.color.titleize
+        th = t("horses.info.color")
+        td = horse.appearance.color.titleize
       tr
-        th= t("horses.info.markings")
-        td= horse.appearance.markings_description
+        th = t("horses.info.markings")
+        td = horse.appearance.markings_description
       tr
-        th= t("horses.info.height")
-        td= horse.appearance.height_display
+        th = t("horses.info.height")
+        td = horse.appearance.height_display
       tr
-        th= t("horses.info.track_record")
-        td= horse.lifetime_race_record || t("horse.unraced")
+        th = t("horses.info.track_record")
+        td = horse.lifetime_race_record || t("horse.unraced")
       - if horse.broodmare? || horse.stud?
         tr
-          th= t("horses.info.breeding_record")
+          th = t("horses.info.breeding_record")
           td
             = horse.breed_ranking_string || t("common.none")
       - if horse.broodmare?
         - if horse.foals.born.present?
           tr
-            th= t("horses.info.last_foal")
+            th = t("horses.info.last_foal")
             td
               - if horse.foals.born.present?
-                - last_dob = horse.foals.born.order(date_of_birth: :desc).pluck(:date_of_birth).first
+                - last_dob = horse.foals.born.order(date_of_birth: :desc).pick(:date_of_birth)
                 - horse.foals.born.where(date_of_birth: last_dob).includes(:sire).find_each do |foal|
                   - pedigree = Horses::PedigreeDisplayService.new(foal)
                   span class="text-#{foal.gender}" = link_to foal.budget_name, horse_path(foal), data: { turbo_frame: "_top" }
@@ -56,7 +56,7 @@
         - if horse.next_foal.present?
           - stud = horse.next_foal.stud
           tr
-            th= t("horses.info.next_foal")
+            th = t("horses.info.next_foal")
             td
               span
                 = t("horses.info.in_foal", stud: link_to(stud.name, horse_path(stud), data: { turbo_frame: "_top" })).html_safe

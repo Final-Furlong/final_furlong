@@ -1,7 +1,7 @@
 /# locals: (award:)
 tr
-  td.text-center= t(".category_#{award.category}")
-  td.text-center= award.year
+  td.text-center = t(".category_#{award.category}")
+  td.text-center = award.year
   td.text-center
     - if award.awardable_type == "Horses::Horse"
       - horse = award.awardable

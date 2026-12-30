@@ -152,10 +152,15 @@ en:
       maximum_allowed_text: You have the maximum number of schedules for your stable
   searches:
     search_results:
+      no_results: No results found for "%{query}"
+      search_result: Found %{count} results for "%{query}"
+      see_all_stables: See all %{count} stables
       see_horses_count:
         one: See 1 horse
         other: See all %{count} horses
         zero: No more horses
+      stables_count: Stables (%{count})
+      suggestion: Try different keywords or check your spelling.
     show:
       search: Search for "%{query}"
       title: Horse / Stable Search

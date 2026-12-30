@@ -4,7 +4,7 @@
     .flex
       .flex-none
         .flex.space-x-2.mr-2
-          h1.card-title= training_schedule.name
+          h1.card-title = training_schedule.name
           ruby:
             query = Horses::Horse::Racehorse.joins(:training_schedule).where(training_schedules: { id: training_schedule })
             horses_count = Racing::TrainingScheduleHorsePolicy::Scope.new(Current.user, query).resolve.count
