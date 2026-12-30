@@ -5,7 +5,7 @@ tr
       = link_to horse.name, horse_path(horse), class: "link"
     - else
       = horse.name
-  td= Date.current.year - horse.date_of_birth.year
+  td = Date.current.year - horse.date_of_birth.year
   td
     - if horse.is_a? Horses::Horse::Stud
       = t(".famous_stud")
@@ -41,7 +41,7 @@ tr
       = horse.highlights
   td
     - if Horses::Stud::FamousStudVote.exists?(voter: Current.user, subject: horse)
-      p= t(".voted")
+      p = t(".voted")
     - else
       - value = "#{horse.class.name}-#{horse.id}"
-      = form.checkbox "ids[]", { class: 'checkbox' }, value, "0"
+      = form.checkbox "ids[]", { class: "checkbox" }, value, "0"

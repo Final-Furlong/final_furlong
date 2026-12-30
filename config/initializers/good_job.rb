@@ -5,6 +5,7 @@ Rails.application.configure do
     on_thread_error: ->(exception) { Sentry.capture_exception(exception) },
     queues: "latency_30s:2; latency_2m,latency_30s:2; *:2",
     max_threads: 5,
+    dequeue_query_sort: :scheduled_at,
     enable_cron: true,
     cron_graceful_restart_period: 10.minutes,
     cron: {

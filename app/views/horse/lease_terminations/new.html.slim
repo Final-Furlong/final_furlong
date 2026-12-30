@@ -7,10 +7,10 @@ ruby:
           { name: t(".title"), href: "#" }])
 
 .text-center.mb-4
-  h1.text-2xl= t(".confirm")
+  h1.text-2xl = t(".confirm")
 
 .mx-auto.sm:w-3/5.lg:w-2/3
   .alert.alert-info
-    p= t(".end_date", date: l(@current_lease.end_date, format: :text), fee: Game::MoneyFormatter.new(@current_lease.fee).to_s)
+    p = t(".end_date", date: l(@current_lease.end_date, format: :text), fee: Game::MoneyFormatter.new(@current_lease.fee).to_s)
 
   = render "form", termination_request: @termination_request, current_lease: @current_lease

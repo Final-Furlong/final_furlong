@@ -2,46 +2,46 @@
 = turbo_search_form_for query, url: stable_training_summary_path, method: :get, turbo_frame: "#{Current.stable.slug}-training-summary" do |f|
   .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1
     input type="checkbox"
-    .collapse-title.font-semibold.font-medium= t("common.filters")
+    .collapse-title.font-semibold.font-medium = t("common.filters")
     .collapse-content.text-sm.border-t-1.border-base-content/40
       .grid.grid-cols-1.sm:grid-cols-4.lg:grid-cols-6.mb-2.gap-4
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".name")
-            = f.text_field :name_i_cont, class: 'input', type: 'text'
+            legend.fieldset-legend = t(".name")
+            = f.text_field :name_i_cont, class: "input", type: "text"
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".energy")
+            legend.fieldset-legend = t(".energy")
             .flex
-              = f.collection_select :max_energy, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: 'select d-inline w-[60] mr-2' }
-              = f.collection_select :min_energy, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: 'select d-inline w-[60] mr-2' }
+              = f.collection_select :max_energy, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: "select d-inline w-[60] mr-2" }
+              = f.collection_select :min_energy, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: "select d-inline w-[60] mr-2" }
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".fitness")
+            legend.fieldset-legend = t(".fitness")
             .flex
-              = f.collection_select :max_fitness, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: 'select d-inline w-[60] mr-2' }
-              = f.collection_select :min_fitness, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: 'select d-inline w-[60] mr-2' }
+              = f.collection_select :max_fitness, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: "select d-inline w-[60] mr-2" }
+              = f.collection_select :min_fitness, Config::Racing.letter_grades.map(&:upcase), :to_s, :to_s, { include_blank: true }, { class: "select d-inline w-[60] mr-2" }
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".age")
+            legend.fieldset-legend = t(".age")
             .join
               - Config::Racing.filter_ages.each do |age|
                 label.label.join-item.mr-2
-                  - plain_age = age.gsub('yo', '')
-                  = checkbox_tag 'q[age_in][]', plain_age, checked: params.dig(:q, :age_in).to_a.include?(plain_age), class: "checkbox"
+                  - plain_age = age.gsub("yo", "")
+                  = checkbox_tag "q[age_in][]", plain_age, checked: params.dig(:q, :age_in).to_a.include?(plain_age), class: "checkbox"
                   = age
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".gender")
+            legend.fieldset-legend = t(".gender")
             .join
               - Config::Horses.filter_genders.each do |gender|
                 label.label.join-item.mr-2
                   - check_gender = gender == "male" ? "colt" : "filly"
-                  = radio_button_tag 'q[gender_in]', gender, checked: params.dig(:q, :gender_in).to_a.include?(check_gender), class: "radio"
+                  = radio_button_tag "q[gender_in]", gender, checked: params.dig(:q, :gender_in).to_a.include?(check_gender), class: "radio"
                   = gender.capitalize
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".runs_on")
+            legend.fieldset-legend = t(".runs_on")
             .join
               - Config::Racing.surfaces.each do |surface|
                 label.label.join-item.mr-2
@@ -49,68 +49,68 @@
                   = t("racing.race.surface_#{surface}")
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".location")
+            legend.fieldset-legend = t(".location")
             label.label
-              = f.collection_select :location, Racing::RacehorseMetadata.joins(:horse).merge(Horses::Horse.managed_by(Current.stable)).order(location_string: :asc).select(:location_string).distinct, :location_string, :location_string, { include_blank: true }, { class: 'select' }
+              = f.collection_select :location, Racing::RacehorseMetadata.joins(:horse).merge(Horses::Horse.managed_by(Current.stable)).order(location_string: :asc).select(:location_string).distinct, :location_string, :location_string, { include_blank: true }, { class: "select" }
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".entered_to_race")
+            legend.fieldset-legend = t(".entered_to_race")
             label.label
               - entry_options = Config::Racing.filter_entries.map do |entry|
                 - [entry, I18n.t("horse.entry_state.#{entry}")]
-              = f.collection_select :entry_status, entry_options, :first, :last, { include_blank: true }, { class: 'select d-inline' }
+              = f.collection_select :entry_status, entry_options, :first, :last, { include_blank: true }, { class: "select d-inline" }
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".injury")
+            legend.fieldset-legend = t(".injury")
             label.label
               - injury_options = Config::Racing.filter_injuries.map do |injury|
                 - [injury, I18n.t("horse.injury_state.#{injury}")]
-              = f.collection_select :injury_status, injury_options, :first, :last, { include_blank: true }, { class: 'select d-inline' }
+              = f.collection_select :injury_status, injury_options, :first, :last, { include_blank: true }, { class: "select d-inline" }
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".rest_days_since_last_race")
+            legend.fieldset-legend = t(".rest_days_since_last_race")
             .flex
-              = f.text_field :min_rest_days_since_last_race, class: 'input mr-2', type: 'text', placeholder: t(".min")
-              = f.text_field :max_rest_days_since_last_race, class: 'input', type: 'text', placeholder: t(".max")
+              = f.text_field :min_rest_days_since_last_race, class: "input mr-2", type: "text", placeholder: t(".min")
+              = f.text_field :max_rest_days_since_last_race, class: "input", type: "text", placeholder: t(".max")
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".days_since_last_shipment")
+            legend.fieldset-legend = t(".days_since_last_shipment")
             .flex
-              = f.text_field :min_days_since_last_shipment, class: 'input mr-2', type: 'text', placeholder: t(".min")
-              = f.text_field :max_days_since_last_shipment, class: 'input', type: 'text', placeholder: t(".max")
+              = f.text_field :min_days_since_last_shipment, class: "input mr-2", type: "text", placeholder: t(".min")
+              = f.text_field :max_days_since_last_shipment, class: "input", type: "text", placeholder: t(".max")
         div
           fieldset.fieldset
-            legend.fieldset-legend= t(".workouts_since_last_race")
+            legend.fieldset-legend = t(".workouts_since_last_race")
             .flex
-              = f.text_field :min_workouts_since_last_race, class: 'input mr-2', type: 'text', placeholder: t(".min")
-              = f.text_field :max_workouts_since_last_race, class: 'input', type: 'text', placeholder: t(".max")
+              = f.text_field :min_workouts_since_last_race, class: "input mr-2", type: "text", placeholder: t(".min")
+              = f.text_field :max_workouts_since_last_race, class: "input", type: "text", placeholder: t(".max")
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.where.missing(:training_schedule).exists?
           div
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.where.missing(:training_schedule).count
             fieldset.fieldset
               label.label.mr-2
-                = checkbox_tag 'q[missing_training_schedule]', true, checked: params.dig(:q, :missing_training_schedule), class: "checkbox"
+                = checkbox_tag "q[missing_training_schedule]", true, checked: params.dig(:q, :missing_training_schedule), class: "checkbox"
                 = t(".missing_training_schedule_count", count:)
-        - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where(race_options: { first_jockey_id: nil }).exists?
+        - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).exists?(race_options: { first_jockey_id: nil })
           div
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where(race_options: { first_jockey_id: nil }).count
             fieldset.fieldset
               label.label.mr-2
-                = checkbox_tag 'q[missing_jockey_choices]', true, checked: params.dig(:q, :missing_jockey_choices), class: "checkbox"
+                = checkbox_tag "q[missing_jockey_choices]", true, checked: params.dig(:q, :missing_jockey_choices), class: "checkbox"
                 = t(".missing_jockeys_count", count:)
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_racing: nil }).exists?
           div
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_racing: nil }).count
             fieldset.fieldset
               label.label.mr-2
-                = checkbox_tag 'q[resting_from_racing]', true, checked: params.dig(:q, :resting_from_racing), class: "checkbox"
+                = checkbox_tag "q[resting_from_racing]", true, checked: params.dig(:q, :resting_from_racing), class: "checkbox"
                 = t(".resting_from_racing", count:)
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_workouts: nil }).exists?
           div
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_workouts: nil }).count
             fieldset.fieldset
               label.label.mr-2
-                = checkbox_tag 'q[resting_from_workouts]', true, checked: params.dig(:q, :resting_from_workouts), class: "checkbox"
+                = checkbox_tag "q[resting_from_workouts]", true, checked: params.dig(:q, :resting_from_workouts), class: "checkbox"
                 = t(".resting_from_workouts", count:)
 
       .float-right.mt-2

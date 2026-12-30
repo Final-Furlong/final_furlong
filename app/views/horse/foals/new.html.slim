@@ -10,12 +10,12 @@ ruby:
     min_breed_date = last_foal_date + Config::Breedings.min_days_delay_from_previous_foal if foaled_this_year
     min_date = min_breed_date if min_breed_date && slot.month == min_breed_date.month && slot.start_date < min_breed_date
   end
-p.mb-2.text-center.font-bold.text-lg= t(".breed", stud: stud.name_with_title)
+p.mb-2.text-center.font-bold.text-lg = t(".breed", stud: stud.name_with_title)
 - if min_date != max_date
-  p= t(".date_range", min: l(min_date), max: l(max_date))
+  p = t(".date_range", min: l(min_date), max: l(max_date))
 - else
-  p= t(".date_single", date: l(max_date))
+  p = t(".date_single", date: l(max_date))
 
-p.my-2= t(".fee", fee: Game::MoneyFormatter.new(@breeding.fee))
+p.my-2 = t(".fee", fee: Game::MoneyFormatter.new(@breeding.fee))
 
 = render "form", mare: @breeding.mare, breeding: @breeding, min_date:, max_date:

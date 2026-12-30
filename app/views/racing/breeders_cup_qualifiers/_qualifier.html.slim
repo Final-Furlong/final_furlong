@@ -28,7 +28,7 @@ tr
     span
       = t("horse.race_nominations.index.allowance_wins_count", count: qualifier.allowance_wins)
       = " - "
-    span= t("horse.race_nominations.index.points_count", count: qualifier.points)
+    span = t("horse.race_nominations.index.points_count", count: qualifier.points)
   td
     = rank.ordinalize
     - if tied.positive?

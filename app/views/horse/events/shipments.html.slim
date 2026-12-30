@@ -1,7 +1,7 @@
 = turbo_frame_tag "#{@dashboard.horse.slug}-shipments-history" do
   - horse = @dashboard.horse
   - if @dashboard.shipments.empty?
-    p= t(".no_shipments")
+    p = t(".no_shipments")
   - else
     - if @dashboard.current_shipment
       .text-center.border-neutral.p-2
@@ -15,22 +15,22 @@
             .collapse.bg-base-100.border-base-content/50.border.border-1.rounded-none
               input type="checkbox"
               .collapse-title.font-semibold.font-medium
-                span= l(shipment[:start_date])
+                span = l(shipment[:start_date])
                 span.float-right
                   - if shipment[:start_date] <= Date.current
                     = l(shipment[:end_date])
                   - else
-                    span.badge.bg-warning.text-warning-content= t(".scheduled")
+                    span.badge.bg-warning.text-warning-content = t(".scheduled")
               .collapse-content.text-sm
                 p
-                  span= t(".starting_location")
-                  span.float-right= shipment[:start_location]
+                  span = t(".starting_location")
+                  span.float-right = shipment[:start_location]
                 p
-                  span= t(".ending_location")
-                  span.float-right= shipment[:end_location]
+                  span = t(".ending_location")
+                  span.float-right = shipment[:end_location]
                 p
-                  span= t(".mode")
-                  span.float-right= t(".mode_#{shipment[:mode]}")
+                  span = t(".mode")
+                  span.float-right = t(".mode_#{shipment[:mode]}")
                 - if shipment[:start_date] > Date.current
                   p.text-center
                     = render Ui::Button::Component.new(url: shipment_horse_path(horse, shipment[:id]), color: :error, style: :outline, size: :small,
@@ -40,11 +40,11 @@
       table.table.table-zebra.sortable
         thead
           tr.border-b-1.border-gray-400.dark:border-neutral-600
-            th= t(".departure_date")
-            th= t(".arrival_date")
-            th= t(".starting_location")
-            th= t(".ending_location")
-            th= t(".mode")
+            th = t(".departure_date")
+            th = t(".arrival_date")
+            th = t(".starting_location")
+            th = t(".ending_location")
+            th = t(".mode")
         tbody
           - @dashboard.shipments.each do |shipment|
             tr
@@ -53,10 +53,10 @@
                 - if shipment[:start_date] <= Date.current
                   = l(shipment[:end_date])
                 - else
-                  span.badge.bg-warning.text-warning-content= t(".scheduled")
+                  span.badge.bg-warning.text-warning-content = t(".scheduled")
                   = render Ui::Button::Component.new(url: shipment_horse_path(horse, shipment[:id]), color: :error, style: :outline, size: :small,
-                          form_class: 'inline', http_method: :delete, data: { turbo_confirm: t("horse.events.shipments.confirm_delete"), turbo_frame: "_top" }) do
+                          form_class: "inline", http_method: :delete, data: { turbo_confirm: t("horse.events.shipments.confirm_delete"), turbo_frame: "_top" }) do
                     i.ml-1.ph-fill.ph-trash.text-error.text-xl
-              td= shipment[:start_location]
-              td= shipment[:end_location]
-              td= t(".mode_#{shipment[:mode]}")
+              td = shipment[:start_location]
+              td = shipment[:end_location]
+              td = t(".mode_#{shipment[:mode]}")

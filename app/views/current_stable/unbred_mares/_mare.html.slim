@@ -7,7 +7,7 @@ li
       i.ph-fill.ph-truck.ml-2
   - approved_bookings = Horses::Breeding.current_year.approved.where(mare:).count
   - if approved_bookings.positive?
-    span.ml-2.text-success= t(".approved_booking_count", count: approved_bookings)
+    span.ml-2.text-success = t(".approved_booking_count", count: approved_bookings)
   - pending_bookings = Horses::Breeding.current_year.pending.where(mare:).count
   - if pending_bookings.positive?
-    span.ml-2.text-warning= t(".pending_booking_count", count: pending_bookings)
+    span.ml-2.text-warning = t(".pending_booking_count", count: pending_bookings)
