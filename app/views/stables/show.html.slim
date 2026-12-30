@@ -1,3 +1,5 @@
+- content_for :title do
+  = t('game_title') + ': ' + @stable.name
 - content_for :breadcrumbs do
   ruby:
     rep = @stable.online?

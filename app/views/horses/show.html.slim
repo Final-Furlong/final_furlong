@@ -1,4 +1,6 @@
 - horse_policy = CurrentStable::HorsePolicy.new(Current.user, horse)
+- content_for :title do
+  = t('game_title') + ': ' + @horse.name_with_title
 - content_for :breadcrumbs do
   = render "breadcrumbs", horse: @horse
 
