@@ -2,12 +2,12 @@ ruby:
   total_money = Game::MoneyFormatter.new(Current.stable.total_balance).to_s
   available_money = Game::MoneyFormatter.new(Current.stable.available_balance).to_s
   title = if Current.stable.total_balance > Current.stable.available_balance
-            t(".title_with_available", available: available_money, total: total_money)
-          else
-            t(".title_with_total", total: total_money)
-          end
+    t(".title_with_available", available: available_money, total: total_money)
+  else
+    t(".title_with_total", total: total_money)
+  end
 - content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new( links: [{ name: Current.stable.name, href: current_stable_path },
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
                                                     { name: title, href: "#", title: true }])
 
 = turbo_frame_tag "stable-budget-search" do

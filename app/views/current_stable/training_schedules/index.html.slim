@@ -3,6 +3,6 @@
                                                    { name: t(".title"), href: "#" }])
 
 = turbo_frame_tag "#{Current.stable.slug}-training-schedules" do
-  #create-training-schedule= render partial: "create_training_schedule"
+  #create-training-schedule = render partial: "create_training_schedule"
 
   = render partial: "training_schedule", collection: @schedules

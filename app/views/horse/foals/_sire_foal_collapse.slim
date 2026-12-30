@@ -6,38 +6,38 @@
       input type="checkbox"
       .collapse-title.font-semibold.font-medium
         - if unborn
-          span= foal.mare.name_with_title
-          span.float-right= foal.year + 1
+          span = foal.mare.name_with_title
+          span.float-right = foal.year + 1
         - else
           span class="text-#{foal.gender.downcase}"
             = foal.name_with_title
-          span.float-right= foal.date_of_birth.year
+          span.float-right = foal.date_of_birth.year
       .collapse-content.text-sm.border-t-1.border-base-content/40
         - unless unborn
           p
-            span= t("horse.foals.sire_foal_list.gender")
-            span.float-right= foal.gender.titleize
+            span = t("horse.foals.sire_foal_list.gender")
+            span.float-right = foal.gender.titleize
         p
-          span= t("horse.foals.sire_foal_list.dam")
-          span.float-right= pedigree.dam_display(tag: true, target: '_top')
+          span = t("horse.foals.sire_foal_list.dam")
+          span.float-right = pedigree.dam_display(tag: true, target: "_top")
         - if unborn
           p
-            span= t("horse.foals.dam_foal_list.due_date")
-            span.float-right= l(foal.due_date)
+            span = t("horse.foals.dam_foal_list.due_date")
+            span.float-right = l(foal.due_date)
           p.text-center
             - mare = unborn ? foal.mare : foal.dam
             = render Ui::ButtonizedLink::Component.new(url: horse_path(mare), color: :neutal, data: { turbo_frame: "_top" }) do
               = mare.name
         - else
           p
-            span= t("horse.foals.sire_foal_list.status")
-            span.float-right= foal.status.titleize
+            span = t("horse.foals.sire_foal_list.status")
+            span.float-right = foal.status.titleize
           - unless foal.weanling? || foal.yearling?
             p
-              span= t("horse.foals.sire_foal_list.record")
+              span = t("horse.foals.sire_foal_list.record")
               span.float-right
           - if foal.stillborn?
-            em= t("horse.type.stillborn").titleize
+            em = t("horse.type.stillborn").titleize
           - else
             = foal.track_record
           - unless foal.stillborn?

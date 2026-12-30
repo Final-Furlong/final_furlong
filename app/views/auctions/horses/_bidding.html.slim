@@ -6,8 +6,8 @@
     - if auction_horse.comment
       .ml-2.mb-2
         p
-          span.mr-2= t(".comment")
-          span= auction_horse.comment
+          span.mr-2 = t(".comment")
+          span = auction_horse.comment
     table.table.table-zebra
       thead
         tr
@@ -31,9 +31,9 @@
 
         - unless bids.empty?
           tr
-            th= t(".bidder")
-            th= t(".current_bid")
-            th= t(".bid_at")
+            th = t(".bidder")
+            th = t(".current_bid")
+            th = t(".bid_at")
       tbody
         - if bids.empty?
           tr
@@ -41,10 +41,10 @@
         - else
           - bids.includes(:bidder).order(bid_at: :desc).each do |bid|
             tr
-              td= bid.bidder.name
-              td= Game::MoneyFormatter.new(bid.current_bid).to_s
-              td= l(bid.bid_at, format: :long)
-  div.px-2
+              td = bid.bidder.name
+              td = Game::MoneyFormatter.new(bid.current_bid).to_s
+              td = l(bid.bid_at, format: :long)
+  .px-2
     - if policy(auction_horse).bid?
       = turbo_frame_tag "bid-form" do
         - high_bid = bids.order(bid_at: :desc).first

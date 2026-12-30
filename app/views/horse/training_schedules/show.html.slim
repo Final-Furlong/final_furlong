@@ -3,10 +3,10 @@ ruby:
   content_for :title, title
 
 .text-center
-  h1.text-xl.font-bold= title
+  h1.text-xl.font-bold = title
 
 .my-2
-  .font-bold.text-lg.inline= t(".schedule", name: @schedule.name)
+  .font-bold.text-lg.inline = t(".schedule", name: @schedule.name)
   ruby:
     confirm_message = t("current_stable.training_schedules.horse.confirm", name: @horse.name)
     data = { turbo_confirm: confirm_message, turbo_method: :delete, turbo_frame: "_top" }
@@ -21,6 +21,6 @@ ruby:
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
       input type="checkbox"
       .collapse-title.font-semibold.font-medium
-        span= t(".schedule_details")
+        span = t(".schedule_details")
       .collapse-content.text-sm.border-t-1.border-base-content/40
         = render partial: "current_stable/training_schedules/training_schedule_details", locals: { training_schedule: @schedule }

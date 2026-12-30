@@ -3,10 +3,10 @@ ruby:
   content_for :title, t(".title")
 
 .text-center
-  h1.text-xl.font-bold= t(".title")
+  h1.text-xl.font-bold = t(".title")
   .alert.alert-info
     div
-      .text-sm= t(".duration.#{horse.type_string}")
-      .text-sm= t(".rules.#{horse.type_string}")
+      .text-sm = t(".duration.#{horse.type_string}")
+      .text-sm = t(".rules.#{horse.type_string}")
 
-= render "form", lease_offer: @lease_offer, horse: horse
+= render "form", lease_offer: @lease_offer, horse:

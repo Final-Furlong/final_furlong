@@ -6,11 +6,11 @@
                                                    { name: t(".title", count: count[:count]), href: "#" }])
 
 h3.font-bold.text-xl = t(".today_activities")
-p= daily_activities.activity_with_distance(1)
+p = daily_activities.activity_with_distance(1)
 - if daily_activities.activity_with_distance(2) != I18n.t("common.none")
-  p= daily_activities.activity_with_distance(2)
+  p = daily_activities.activity_with_distance(2)
 - if daily_activities.activity_with_distance(3) != I18n.t("common.none")
-  p= daily_activities.activity_with_distance(3)
+  p = daily_activities.activity_with_distance(3)
 
 hr.my-2
 
@@ -19,11 +19,11 @@ hr.my-2
     table.table.table-responsive.table-zebra.table-sm.sortable.n-last
       thead
         tr
-          td= t(".horse")
-          td= t(".age_gender")
-          td= t(".energy")
-          td= t(".fitness")
-          td= t("common.actions.title")
+          td = t(".horse")
+          td = t(".age_gender")
+          td = t(".energy")
+          td = t(".fitness")
+          td = t("common.actions.title")
       tbody id="workout-list"
         = render partial: "workout_horse", collection: horses, as: :horse
   = render_load_more(@pagy)

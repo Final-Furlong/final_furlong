@@ -15,8 +15,8 @@
           = record.born_foals_count.to_i
           - if record.stillborn_foals_count.to_i.positive?
             = "&nbsp;".html_safe
-            em= "(#{record.stillborn_foals_count} Stillborn)"
-        td= record.breed_ranking_string
+            em = "(#{record.stillborn_foals_count} Stillborn)"
+        td = record.breed_ranking_string
       tr
         th.uppercase.text-center
           = t(".racers")

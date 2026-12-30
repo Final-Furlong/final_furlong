@@ -122,7 +122,6 @@ en:
           sold_horse: Sold Horses
           sold_or_bought: Sold/Bought/Leased
         no_transactions: Could not find any transactions.
-        title: Budget
         title_with_available: 'Budget: (%{total}, %{available} available)'
         title_with_total: 'Budget: %{total}'
       table:
@@ -512,6 +511,10 @@ en:
       joined: Joined on %{date}
       last_online: "(Last Seen on %{date})"
     stable:
+      broodmares_count:
+        one: 1 Broodmare
+        other: "%{count} Broodmares"
+        zero: No Broodmares
       foals_due_count:
         one: 1 Foal Due This Year
         other: "%{count} Foals Due This Year"
@@ -529,5 +532,24 @@ en:
         other: "%{count} Foals Due Next Year"
         zero: No Foals Due Next Year
       owner: Owned by %{name}
+      racehorses_count:
+        one: 1 Racehorse
+        other: "%{count} Racehorses"
+        zero: No Racehorses
+      retired_count:
+        one: 1 Retired
+        other: "%{count} Retired"
+      studs_count:
+        one: 1 Stud
+        other: "%{count} Studs"
+        zero: No Studs
+      weanlings_count:
+        one: 1 Weanling
+        other: "%{count} Weanlings"
+        zero: No Weanlings
+      yearlings_count:
+        one: 1 Yearling
+        other: "%{count} Yearlings"
+        zero: No Yearlings
     update:
       success: Stable successfully updated

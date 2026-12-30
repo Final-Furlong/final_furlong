@@ -1,6 +1,6 @@
 - horse_policy = CurrentStable::HorsePolicy.new(Current.user, horse)
 - content_for :title do
-  = t('game_title') + ': ' + @horse.name_with_title
+  = "#{t("game_title")}: #{@horse.name_with_title}"
 - content_for :breadcrumbs do
   = render "breadcrumbs", horse: @horse
 
@@ -14,7 +14,7 @@
   .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
     = turbo_frame_tag "#{@horse.slug}-pedigree", src: horse_pedigree_path(@horse), loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading_pedigree")
+        p.mx-auto = t(".loading_pedigree")
         .mt-2.mx-auto.skeleton.w-full
 
   - if horse.racehorse? && CurrentStable::RacehorsePolicy.new(Current.user, horse).enter_race?
@@ -22,10 +22,10 @@
     - label = entries_count.zero? ? t(".no_entries") : t(".entries", count: entries_count)
     input.tab[ type="radio" name="horse" aria-label=label id="entries" ]
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
-        - url = turbo_frame_request_id == "modal" ? horse_entries_path(@horse, modal: turbo_frame_request_id == "modal") : horse_entries_path(@horse)
+        - url = (turbo_frame_request_id == "modal") ? horse_entries_path(@horse, modal: turbo_frame_request_id == "modal") : horse_entries_path(@horse)
         = turbo_frame_tag "#{@horse.slug}-entries", src: url, loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_entries")
+            p.mx-auto = t(".loading_entries")
             .mt-2.mx-auto.skeleton.w-full
 
   - unless horse.foal?
@@ -35,7 +35,7 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-races", src: horse_races_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_races")
+          p.mx-auto = t(".loading_races")
           .mt-2.mx-auto.skeleton.h-32.w-32.sm:w-3/4
 
   - if horse.eclipse_awards.exists? || horse.race_series_wins.exists? || horse.lifetime_race_record&.stakes_performance?
@@ -43,7 +43,7 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-highlights", src: horse_highlights_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_highlights")
+          p.mx-auto = t(".loading_highlights")
           .mt-2.mx-auto.skeleton.h-32.w-32.sm:w-3/4
 
   - if horse.racehorse? && CurrentStable::RacehorsePolicy.new(Current.user, horse).view_nominations?
@@ -51,17 +51,19 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-nominations", src: horse_race_nominations_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_nominations")
+          p.mx-auto = t(".loading_nominations")
           .mt-2.mx-auto.skeleton.w-full
 
   - if horse.respond_to?(:foals) || horse.respond_to?(:next_foal)
+    - # rubocop:disable Style/RedundantParentheses
     input.tab[ type="radio" name="horse" aria-label=t(".foals") id="foals"
       disabled=(horse.foals.empty? && (!horse.female? || horse.next_foal.blank?) && (!horse.male? || horse.breedings.empty?))
     ]
+    - # rubocop:enable Style/RedundantParentheses
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-foals", src: horse_foals_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_foals")
+          p.mx-auto = t(".loading_foals")
           .mt-2.mx-auto.skeleton.w-full
 
   - if horse.broodmare? && CurrentStable::BroodmarePolicy.new(Current.user, horse).breed?
@@ -69,7 +71,7 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-mare-bookings", src: horse_mare_bookings_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_mare_bookings")
+          p.mx-auto = t(".loading_mare_bookings")
           .mt-2.mx-auto.skeleton.w-full
 
   - if horse.stud? && CurrentStable::StallionPolicy.new(Current.user, horse).manage_bookings?
@@ -77,7 +79,7 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-stud-bookings", src: horse_stud_bookings_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_stud_bookings")
+          p.mx-auto = t(".loading_stud_bookings")
           .mt-2.mx-auto.skeleton.w-full
 
   - if horse.stud? && CurrentStable::StallionPolicy.new(Current.user, horse).view_nominations?
@@ -85,7 +87,7 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-nominations", src: horse_stud_nominations_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_nominations")
+          p.mx-auto = t(".loading_nominations")
           .mt-2.mx-auto.skeleton.w-full
 
   - if horse_policy.view_events?
@@ -93,7 +95,7 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-history", src: horse_events_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_history")
+          p.mx-auto = t(".loading_history")
           .mt-2.mx-auto.skeleton.w-full
 
   - if horse_policy.view_stats?
@@ -101,14 +103,14 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-stats", src: horse_stats_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_stats")
+          p.mx-auto = t(".loading_stats")
           .mt-2.mx-auto.skeleton.w-full
 
   input.tab[ type="radio" name="horse" aria-label=t(".photos") id="photos" ]
   .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
     = turbo_frame_tag "#{@horse.slug}-images", src: horse_images_path(@horse), loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading_images")
+        p.mx-auto = t(".loading_images")
         .mt-2.mx-auto.skeleton.w-full
 
   - if horse_policy.view_comments? || horse_policy.create_comment?
@@ -117,5 +119,5 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "#{@horse.slug}-comments", src: horse_comments_path(@horse), loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_comments")
+          p.mx-auto = t(".loading_comments")
           .mt-2.mx-auto.skeleton.w-full

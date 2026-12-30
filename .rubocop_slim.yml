@@ -1,8 +1,16 @@
-inherit_from:
-  - .rubocop.yml
-
-Layout/LineLength:
-  Enabled: false
+AllCops:
+  DisplayCopNames: true
+  Exclude:
+    - bin/**/*
+    - db/**/schema.rb
+    - db/migrate/20220722173334_remove_new_tables.rb
+    - db/migrate/20220814180246_add_counter_culture_columns.rb
+    - node_modules/**/*
+    - tmp/**/*
+    - vendor/**/*
+    - .git/**/*
+    - .simplecov
+    - app/models/legacy_*.rb
 
 Layout/SpaceInsideParens:
   Enabled: false

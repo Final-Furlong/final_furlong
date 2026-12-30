@@ -7,30 +7,30 @@ ruby:
   - if Current.stable == current_lease.owner
     fieldset.fieldset.bg-base-100.border-base-300.rounded-box.border.p-4
       label.label
-        = f.checkbox :owner_accepted_end, class: 'toggle validator', required: true
+        = f.checkbox :owner_accepted_end, class: "toggle validator", required: true
         = t(".accept_termination")
       - if termination_request.errors[:owner_accepted_end]
-        p.text-error= termination_request.errors.where(:owner_accepted_end).map(&:full_message).join(', ')
+        p.text-error = termination_request.errors.where(:owner_accepted_end).map(&:full_message).join(", ")
     - if refund_fee.positive?
       fieldset.fieldset.bg-base-100.border-base-300.rounded-box.border.p-4
         label.label
-          = f.checkbox :owner_accepted_refund, class: 'toggle validator', required: true
+          = f.checkbox :owner_accepted_refund, class: "toggle validator", required: true
           = t(".offer_refund", amount: Game::MoneyFormatter.new(refund_fee).to_s)
         - if termination_request.errors[:owner_accepted_refund]
-          p.text-error= termination_request.errors.where(:owner_accepted_refund).map(&:full_message).join(', ')
+          p.text-error = termination_request.errors.where(:owner_accepted_refund).map(&:full_message).join(", ")
   - else
     fieldset.fieldset.bg-base-100.border-base-300.rounded-box.border.p-4
       label.label
-        = f.checkbox :leaser_accepted_end, class: 'toggle validator'
+        = f.checkbox :leaser_accepted_end, class: "toggle validator"
         = t(".accept_termination")
       - if termination_request.errors[:leaser_accepted_end]
-        p.text-error= termination_request.errors.where(:leaser_accepted_end).map(&:full_message).join(', ')
+        p.text-error = termination_request.errors.where(:leaser_accepted_end).map(&:full_message).join(", ")
     - if refund_fee.positive?
       fieldset.fieldset.bg-base-100.border-base-300.rounded-box.border.p-4
         label.label
-          = f.checkbox :leaser_accepted_refund, class: 'toggle validator', required: true
+          = f.checkbox :leaser_accepted_refund, class: "toggle validator", required: true
           - refund_key = termination_request.owner_accepted_refund? ? ".accept_refund" : ".request_refund"
           = t(refund_key, amount: Game::MoneyFormatter.new(refund_fee).to_s)
         - if termination_request.errors[:leaser_accepted_refund]
-          p.text-error= termination_request.errors.where(:leaser_accepted_refund).map(&:full_message).join(', ')
+          p.text-error = termination_request.errors.where(:leaser_accepted_refund).map(&:full_message).join(", ")
   = render Ui::SubmitButton::Component.new(form: f, text: t("common.actions.save"))

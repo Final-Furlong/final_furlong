@@ -4,12 +4,12 @@
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "top-lifetime-stables", src: racing_top_lifetime_stables_path, loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_stables")
+          p.mx-auto = t(".loading_stables")
           .mt-2.mx-auto.skeleton.w-full
 
     input.tab type="radio" name="stables" aria-label=t(".by_year") id="annual"
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = turbo_frame_tag "top-annual-stables", src: racing_top_annual_stables_path, loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading_stables")
+          p.mx-auto = t(".loading_stables")
           .mt-2.mx-auto.skeleton.w-full

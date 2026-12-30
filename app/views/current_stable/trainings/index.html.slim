@@ -1,5 +1,5 @@
 - content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new( links: [{ name: Current.stable.name, href: current_stable_path },
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
           { name: t(".title"), href: "#", title: true }])
 
 = turbo_frame_tag "#{Current.stable.slug}-trainings" do
@@ -9,7 +9,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{Current.stable.slug}-training-summary", src: stable_training_summary_path do
           .w-full.text-center
-            p.mx-auto= t(".loading_training_summary")
+            p.mx-auto = t(".loading_training_summary")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy(Racing::TrainingSchedule).index?
@@ -18,7 +18,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{Current.stable.slug}-training-schedules", src: stable_training_schedules_path, loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_schedules")
+            p.mx-auto = t(".loading_schedules")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy(Workouts::Workout).index?
@@ -28,7 +28,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{Current.stable.slug}-training-workouts", src: stable_workouts_path, loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_workouts")
+            p.mx-auto = t(".loading_workouts")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy(Workouts::JumpTrial).index?
@@ -38,5 +38,5 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{Current.stable.slug}-training-jump-trials", src: stable_jump_trials_path, loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_jump_trials")
+            p.mx-auto = t(".loading_jump_trials")
             .mt-2.mx-auto.skeleton.w-full

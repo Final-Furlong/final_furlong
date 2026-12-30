@@ -18,48 +18,46 @@ ruby:
           span class="text-#{horse.gender}"
             = render Ui::Link::Component.new(url: horse_path(horse)) do
               = horse.name
-          span.float-right= finisher.speed_factor
+          span.float-right = finisher.speed_factor
         .collapse-content.text-sm
           p
-            span= t("racing.race.jockey")
-            span.float-right= finisher.jockey&.full_name
+            span = t("racing.race.jockey")
+            span.float-right = finisher.jockey&.full_name
           p
-            span= t("racing.race.odds")
-            span.float-right= finisher.odd.display
+            span = t("racing.race.odds")
+            span.float-right = finisher.odd.display
           p
-            span= t("racing.results.weight")
-            span.float-right= finisher.weight
+            span = t("racing.results.weight")
+            span.float-right = finisher.weight
           p
-            span= t("racing.race.post_position_expanded")
-            span.float-right= finisher.post_parade
+            span = t("racing.race.post_position_expanded")
+            span.float-right = finisher.post_parade
           - if finisher.equipment.positive?
             p
-              span= t("racing.race.equipment")
-              span.float-right= race.equipment_string(finisher)
+              span = t("racing.race.equipment")
+              span.float-right = race.equipment_string(finisher)
           p
-            span= t("racing.results.speed_factor")
-            span.float-right= finisher.speed_factor
+            span = t("racing.results.speed_factor")
+            span.float-right = finisher.speed_factor
           p &nbsp;
           - show_final = (race.distance.to_f.round == race.distance.to_i) && race.distance.to_i.even?
-          - if race.split == '2F'
-            - positions = finisher.positions.split('|')
-            - margins = finisher.margins.split('|')
-            - distance_values = (race.distance / 2).floor
+          - if race.split == "2F"
+            - positions = finisher.positions.split("|")
+            - margins = finisher.margins.split("|")
             table.w-full
               tr
-                - count = 1
                 - if positions.count <= 4
                   - (0..positions.count - 1).each do |index|
                     - if index == positions.count - 2 && show_final
-                      th.text-left= t("racing.race.final_furlong")
+                      th.text-left = t("racing.race.final_furlong")
                     - elsif index == positions.count - 1
-                      th.text-left= t("racing.race.finish")
+                      th.text-left = t("racing.race.finish")
                     - else
                       - distance = (index + 1) * 2
-                      th.text-left= t("racing.race.mobile.furlongs", number: distance).upcase
+                      th.text-left = t("racing.race.mobile.furlongs", number: distance).upcase
                   tr
                     - (0..positions.count - 1).each do |index|
-                      td= "#{positions[index]}) #{margins[index]}"
+                      td = "#{positions[index]}) #{margins[index]}"
                 - else
                   - loop = 0
                   - display_index = 0
@@ -68,15 +66,15 @@ ruby:
                       - position_list.each_with_index do |position, index|
                         - distance = (index + 1 + loop * 4) * 2
                         - if distance < race.distance.floor
-                          th.text-left= t("racing.race.mobile.furlongs", number: distance).upcase
+                          th.text-left = t("racing.race.mobile.furlongs", number: distance).upcase
                         - elsif display_index == positions.count - 2
-                          th.text-left= show_final ? t("racing.race.final_furlong") : t("racing.race.mobile.furlongs", number: distance).upcase
+                          th.text-left = show_final ? t("racing.race.final_furlong") : t("racing.race.mobile.furlongs", number: distance).upcase
                         - elsif display_index == positions.count - 1
-                          th.text-left= t("racing.race.finish")
+                          th.text-left = t("racing.race.finish")
                         - display_index += 1
                       tr
                         - position_list.each_with_index do |position, index|
-                          td= "#{position}) #{margins[index + (loop * 4)]}"
+                          td = "#{position}) #{margins[index + (loop * 4)]}"
                     - loop += 1
           p.text-center.mt-2
             = render Ui::ButtonizedLink::Component.new(color: :neutral, url: horse_path(horse), data: { turbo_frame: "_top" }) do
@@ -85,15 +83,21 @@ ruby:
       .collapse.bg-base-100.border-base-content/50.border.border-1.rounded-none
         input type="checkbox"
         .collapse-title.font-semibold.font-medium
-          span= t("racing.results.fractions")
+          span = t("racing.results.fractions")
         .collapse-content.text-sm
-          - winner.fractions.split('|').each do |fraction|
-            p= fraction
+          - winner.fractions.split("|").each do |fraction|
+            p = fraction
     .collapse.bg-base-100.border-base-content/50.border.border-1.rounded-none
       input type="checkbox"
       .collapse-title.font-semibold.font-medium
-        span= t("racing.results.injuries")
-        span.float-right= "Not Yet Added"
+        span = t("racing.results.injuries")
+        - injuries.each do |injury|
+          span.float-right.text-sm
+            = injury.horse.name
+            = " - "
+            = t("horse.injuries.#{injury.injury_type.downcase.underscore}")
+            - if injury.leg
+              = " (#{injury.leg})"
 .hidden.mx-auto.overflow-x-auto.rounded-md.w-full.sm:block
   .table-responsive-md
     table.table.table-responsive.table-zebra.table-sm.sortable.asc.n-last
@@ -104,16 +108,16 @@ ruby:
             = " - "
             = track_description
         tr
-          th= t("racing.results.horse_title")
-          th= t("racing.results.weight")
-          th= t("racing.race.odds")
-          th= t("racing.race.post_position")
-          - if race.split == '2F'
+          th = t("racing.results.horse_title")
+          th = t("racing.results.weight")
+          th = t("racing.race.odds")
+          th = t("racing.race.post_position")
+          - if race.split == "2F"
             - (race.distance / 2).floor.times do |n|
-              th= t("racing.race.mobile.furlongs", number: (n + 1) * 2).upcase
-            th= t("racing.race.finish")
-          th= t("racing.race.equipment")
-          th= t("racing.results.speed_factor")
+              th = t("racing.race.mobile.furlongs", number: (n + 1) * 2).upcase
+            th = t("racing.race.finish")
+          th = t("racing.race.equipment")
+          th = t("racing.results.speed_factor")
         tbody
           - race.horses.includes(:horse, :jockey, :odd).order(finish_position: :asc).each do |finisher|
             - horse = finisher.horse
@@ -125,20 +129,20 @@ ruby:
                 = " ("
                 = finisher.jockey&.full_name
                 = ")"
-              td= finisher.weight
+              td = finisher.weight
               td data-sort=finisher.odd&.value = finisher.odd&.display
-              td= finisher.post_parade
-              - if race.split == '2F'
-                - positions = finisher.positions.split('|')
-                - margins = finisher.margins.split('|')
+              td = finisher.post_parade
+              - if race.split == "2F"
+                - positions = finisher.positions.split("|")
+                - margins = finisher.margins.split("|")
                 - (race.distance / 2).floor.times do |n|
                   td data-sort=positions[n] = "#{positions[n]}) #{margins[n]}"
                 td data-sort=finisher.finish_position = "#{finisher.finish_position}) #{margins.last}"
-              td= race.equipment_string(finisher)
-              td= finisher.speed_factor
+              td = race.equipment_string(finisher)
+              td = finisher.speed_factor
   p.text-center.text-sm.mt-2
     = t("racing.results.fractions")
-    - winner.fractions.split('|').each do |fraction|
+    - winner.fractions.split("|").each do |fraction|
       = " | "
       = fraction
   - if (injuries = Horses::HistoricalInjury.where(date: race.date, horse: race.horses.select(:horse_id))).present?
@@ -148,7 +152,7 @@ ruby:
     - injuries.each do |injury|
       p.text-sm
         = injury.horse.name
-        = ' - '
+        = " - "
         = t("horse.injuries.#{injury.injury_type.downcase.underscore}")
         - if injury.leg
           = " (#{injury.leg})"

@@ -1,20 +1,21 @@
 - content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new( links: [{ name: Current.stable.name, href: current_stable_path },
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
           { name: t(".title"), href: "#", title: true }])
 
 .tabs.tabs-border.dark:border-neutral-400 role="tablist"
   - @dashboard.auctions.each do |auction|
-    - data = @dashboard.horse_counts(auction)
-    - count = data[:selling].count + data[:buying].count
-    - label = "#{auction.title} (#{count})"
+    ruby:
+      data = @dashboard.horse_counts(auction)
+      count = data[:selling].count + data[:buying].count
+      label = "#{auction.title} (#{count})"
     input.tab type="radio" name="auction" aria-label=label id=auction.title
     .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
       = render Ui::ButtonizedLink::Component.new(url: auction_path(auction), style: :outline,
-              extra_classes: 'btn-xs lg:btn-sm ml-2') do
+              extra_classes: "btn-xs lg:btn-sm ml-2") do
         = t(".view_auction")
       - if policy(auction).edit?
         = render Ui::ButtonizedLink::Component.new(url: edit_auction_path(auction), style: :outline,
-                extra_classes: 'btn-xs lg:btn-sm ml-2', data: { turbo_frame: "modal" }) do
+                extra_classes: "btn-xs lg:btn-sm ml-2", data: { turbo_frame: "modal" }) do
           = t("common.actions.edit")
       - if data[:selling].count.positive?
         - label = t(".selling", count: data[:selling].count)
@@ -25,11 +26,11 @@
             table.table-zebra.sortable.n-last.w-4/5
               thead
                 tr
-                  th= t(".horse")
-                  th= t(".current_bid")
-                  th= t(".bidder")
-                  th= t(".time_left")
-                  th= t(".view_bidding")
+                  th = t(".horse")
+                  th = t(".current_bid")
+                  th = t(".bidder")
+                  th = t(".time_left")
+                  th = t(".view_bidding")
               tbody
                 - data[:selling].each do |row|
                   - horse_info = row.last
@@ -42,11 +43,7 @@
                         = Game::MoneyFormatter.new(horse_info[:current_bid]).to_s
                       - else
                         = t("common.dash")
-                    td
-                      - if horse_info[:current_bidder]
-                        = horse_info[:current_bidder]
-                      - else
-                        = t("common.dash")
+                    td = horse_info[:current_bidder] || t("common.dash")
                     td data-sort=horse_info[:bid_at]
                       - if horse_info[:state] == :sold
                         = t(".sold")
@@ -69,11 +66,11 @@
             table.table-zebra.sortable.n-last.w-4/5
               thead
                 tr
-                  th= t(".horse")
-                  th= t(".current_bid_yours")
-                  th= t(".bidder")
-                  th= t(".time_left")
-                  th= t(".view_bidding")
+                  th = t(".horse")
+                  th = t(".current_bid_yours")
+                  th = t(".bidder")
+                  th = t(".time_left")
+                  th = t(".view_bidding")
               tbody
                 - data[:buying].each do |row|
                   - horse_info = row.last
@@ -92,7 +89,7 @@
                           = " ("
                           = Game::MoneyFormatter.new(horse_info[:your_max]).to_s
                           = ")"
-                    td= horse_info[:current_bidder]
+                    td = horse_info[:current_bidder]
                     td data-sort=horse_info[:bid_at]
                       - if horse_info[:state] == :sold
                         = t(".sold")
