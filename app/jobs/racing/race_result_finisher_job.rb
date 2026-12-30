@@ -15,8 +15,8 @@ module Racing
       Racing::LifetimeRaceRecord.refresh
 
       batch = GoodJob::Batch.new
-      batch.add(UpdateRaceResultHorseAbbreviationsJob.perform_later(date:))
-      batch.add(Racing::RaceDayUpdaterJob.perform_later(date:))
+      batch.add(UpdateRaceResultHorseAbbreviationsJob.set(good_job_labels: ["horse-abbr-#{date}"]).perform_later(date:))
+      batch.add(Racing::RaceDayUpdaterJob.set(good_job_labels: ["race-day-#{date}"]).perform_later(date:))
       batch.add(Daily::ProcessFutureShipmentsJob.perform_later(date:))
       batch.enqueue(on_finish: Racing::NotifyFinishedJob, date:)
     end

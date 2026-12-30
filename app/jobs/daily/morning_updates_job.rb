@@ -10,7 +10,7 @@ class Daily::MorningUpdatesJob < ApplicationJob
       job_class.perform_later
     end
     date = Date.current
-    Daily::ProcessFutureShipmentsJob.set(good_job_labels: [date]).perform_later(date:)
+    Daily::ProcessFutureShipmentsJob.set(good_job_labels: ["future-shipments-#{date}"]).perform_later(date:)
     classes << "Daily::ProcessFutureShipmentsJob"
 
     store_job_info(outcome: { classes: classes.count })

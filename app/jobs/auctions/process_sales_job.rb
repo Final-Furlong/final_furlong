@@ -4,7 +4,7 @@ class Auctions::ProcessSalesJob < ApplicationJob
   queue_as :latency_2m
 
   good_job_concurrency_rule(
-    label: -> { arguments.first[:id] },
+    label: -> { "auction-sales-#{arguments.first[:id]}" },
     total_limit: 2,
     perform_throttle: [1, 5.minutes]
   )
@@ -69,7 +69,7 @@ class Auctions::ProcessSalesJob < ApplicationJob
     else
       next_updated_at + auction.hours_until_sold.hours
     end
-    Auctions::ProcessSalesJob.set(good_job_labels: [auction.id], wait_until: next_updated_at).perform_later(id: auction.id) unless Time.current > next_updated_at
+    Auctions::ProcessSalesJob.set(good_job_labels: ["auction-sales-#{auction.id}"], wait_until: next_updated_at).perform_later(id: auction.id) unless Time.current > next_updated_at
   end
 end
 

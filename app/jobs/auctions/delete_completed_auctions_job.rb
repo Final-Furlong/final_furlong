@@ -4,7 +4,7 @@ class Auctions::DeleteCompletedAuctionsJob < ApplicationJob
   queue_as :latency_30s
 
   good_job_concurrency_rule(
-    label: -> { arguments.first[:id] },
+    label: -> { "delete-auction-#{arguments.first[:id]}" },
     enqueue_limit: 1,
     perform_limit: 1
   )

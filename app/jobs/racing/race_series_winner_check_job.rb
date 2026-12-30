@@ -4,7 +4,7 @@ class Racing::RaceSeriesWinnerCheckJob < ApplicationJob
   queue_as :latency_30s
 
   good_job_concurrency_rule(
-    label: -> { arguments.first[:race_id] },
+    label: -> { "series-winner-#{arguments.first[:race_id]}" },
     total_limit: 1
   )
 

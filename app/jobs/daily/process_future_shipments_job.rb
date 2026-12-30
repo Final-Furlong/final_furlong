@@ -4,7 +4,7 @@ class Daily::ProcessFutureShipmentsJob < ApplicationJob
   queue_as :latency_2m
 
   good_job_concurrency_rule(
-    label: -> { arguments.first[:date] },
+    label: -> { "future-shipments-#{arguments.first[:date]}" },
     total_limit: 2,
     perform_throttle: [1, 5.minutes]
   )

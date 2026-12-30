@@ -19,13 +19,13 @@ class Auctions::TriggerSalesProcessingJob < ApplicationJob
     return unless auction.ended?
     return if auction.pending_sales_count.positive?
 
-    Auctions::DeleteCompletedAuctionsJob.set(good_job_labels: [auction.id], wait: 30.seconds).perform_later(id: auction.id)
+    Auctions::DeleteCompletedAuctionsJob.set(good_job_labels: ["delete-auction-#{auction.id}"], wait: 30.seconds).perform_later(id: auction.id)
   end
 
   def run_sales_job(auction:)
     return unless auction.pending_sales_count.positive?
 
-    Auctions::ProcessSalesJob.set(good_job_labels: [auction.id], wait: 5.seconds).perform_later(id: auction.id)
+    Auctions::ProcessSalesJob.set(good_job_labels: ["auction-sales-#{auction.id}"], wait: 5.seconds).perform_later(id: auction.id)
   end
 
   def schedule_next_sales_job(auction:)
@@ -44,7 +44,7 @@ class Auctions::TriggerSalesProcessingJob < ApplicationJob
     end
     return if next_updated_at < 5.minutes.from_now
 
-    Auctions::ProcessSalesJob.set(good_job_labels: [auction.id], wait_until: next_updated_at).perform_later(id: auction.id) unless Time.current > next_updated_at
+    Auctions::ProcessSalesJob.set(good_job_labels: ["auction-sales-#{auction.id}"], wait_until: next_updated_at).perform_later(id: auction.id) unless Time.current > next_updated_at
   end
 end
 

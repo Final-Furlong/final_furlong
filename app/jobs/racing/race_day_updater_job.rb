@@ -4,7 +4,7 @@ class Racing::RaceDayUpdaterJob < ApplicationJob
   queue_as :latency_5m
 
   good_job_concurrency_rule(
-    label: -> { arguments.first[:date] },
+    label: -> { "race-day-#{arguments.first[:date]}" },
     total_limit: 2,
     perform_throttle: [1, 10.minutes]
   )
