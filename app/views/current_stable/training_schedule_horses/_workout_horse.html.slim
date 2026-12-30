@@ -1,6 +1,5 @@
 /# locals: (horse:)
 - data = horse.racehorse_metadata
-- options = horse.race_options
 tr
   td class="text-#{horse.gender.downcase}"
     = render Ui::Link::Component.new(url: horse_path(horse), data: { turbo_frame: "_top" }) do
@@ -9,10 +8,10 @@ tr
     = horse.age
     = "yo "
     = t("horses.genders.#{horse.gender}")
-  td= data&.energy_grade || t("common.dash")
-  td= data&.fitness_grade || t("common.dash")
+  td = data&.energy_grade || t("common.dash")
+  td = data&.fitness_grade || t("common.dash")
   td
-    - if Workouts::Workout.where(horse:, date: Date.current).exists?
+    - if Workouts::Workout.exists?(horse:, date: Date.current)
       = render Ui::Badge::Component.new(color: :warning, style: :outline) do
         = t(".worked_out_today")
     - elsif data&.in_transit

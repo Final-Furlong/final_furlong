@@ -8,11 +8,11 @@
   - qualification = Racing::BreedersSeriesPotentialEntry.max_rank.joins(:horse).by_race(race.id).find_by(horse: @horse)
   - return if qualification.blank?
 tr
-  td= l(race.date)
-  td= race.racetrack.name
+  td = l(race.date)
+  td = race.racetrack.name
   td
     = race.race_description_string(show_number: false)
-  td= race.track_surface.surface_short
+  td = race.track_surface.surface_short
   td
     - if @dashboard.min_days.positive? && @dashboard.existing_schedules.any? { |es| (race.date - es).to_i.abs < @dashboard.min_days }
       span.text-warning
@@ -26,47 +26,46 @@ tr
     - if policy(race).enter?
       - if policy(race).add_entry?
         - if policy(Racing::RaceEntry.new(race:, horse: @horse, date: race.date)).create?
-          = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_path(race, q: { name_i_cont: @horse.name }), size: :small, style: :outline, extra_classes: 'inline', data: { turbo_frame: "_top" }) do
+          = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_path(race, q: { name_i_cont: @horse.name }), size: :small, style: :outline, extra_classes: "inline", data: { turbo_frame: "_top" }) do
             i.ph-fill.ph-arrow
             = t(".enter")
         - else
-          = render Ui::ButtonizedLink::Component.new(url: '#', size: :small, style: :outline, disabled: true, extra_classes: 'inline') do
+          = render Ui::ButtonizedLink::Component.new(url: "#", size: :small, style: :outline, disabled: true, extra_classes: "inline") do
             i.ph-fill.ph-arrow
             = t(".enter")
       - elsif policy(race).schedule?
-        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), size: :small, style: :outline, extra_classes: 'inline', data: { turbo_frame: "modal" }) do
+        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), size: :small, style: :outline, extra_classes: "inline", data: { turbo_frame: "modal" }) do
           i.ph-fill.ph-calendar
           = t(".schedule")
         - if policy(race).add_entry_result.failure == :max_stable_entries
           - entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:race_entries).where(race_entries: { race: }).count
-          = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_path(race), size: :small, style: :outline, extra_classes: 'ml-2 inline', data: { turbo_frame: "modal" }) do
+          = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_path(race), size: :small, style: :outline, extra_classes: "ml-2 inline", data: { turbo_frame: "modal" }) do
             i.ph-fill.ph-eye
             = t(".view_entries", count: entry_count)
-      - else
-        - if policy(race).add_entry_result.failure == :max_stable_entries
-          - entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:race_entries).where(race_entries: { race: }).count
-          = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_path(race), size: :small, style: :outline, extra_classes: 'inline', data: { turbo_frame: "modal" }) do
+      - elsif policy(race).add_entry_result.failure == :max_stable_entries
+        - entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:race_entries).where(race_entries: { race: }).count
+        = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_path(race), size: :small, style: :outline, extra_classes: "inline", data: { turbo_frame: "modal" }) do
+          i.ph-fill.ph-eye
+          = t(".view_entries", count: entry_count)
+        - scheduled_entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:future_race_entries).where(future_race_entries: { race: }).count
+        - if scheduled_entry_count.positive?
+          = render Ui::ButtonizedLink::Component.new(url: racing_race_scheduled_entries_path(race, horse_id: @horse.id), size: :small, style: :outline, extra_classes: "ml-2 inline", data: { turbo_frame: "modal" }) do
             i.ph-fill.ph-eye
-            = t(".view_entries", count: entry_count)
-          - scheduled_entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:future_race_entries).where(future_race_entries: { race: }).count
-          - if scheduled_entry_count.positive?
-            = render Ui::ButtonizedLink::Component.new(url: racing_race_scheduled_entries_path(race, horse_id: @horse.id), size: :small, style: :outline, extra_classes: 'ml-2 inline', data: { turbo_frame: "modal" }) do
-              i.ph-fill.ph-eye
-              = t(".view_scheduled_entries", count: scheduled_entry_count)
+            = t(".view_scheduled_entries", count: scheduled_entry_count)
     - elsif policy(race).schedule?
       - if policy(race).add_scheduled_entry?
-        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), size: :small, style: :outline, extra_classes: 'inline', data: { turbo_frame: "modal" }) do
+        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), size: :small, style: :outline, extra_classes: "inline", data: { turbo_frame: "modal" }) do
           i.ph-fill.ph-calendar
           = t(".schedule")
         - entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:future_race_entries).where(future_race_entries: { race: }).count
         - if entry_count.positive?
-          = render Ui::ButtonizedLink::Component.new(url: racing_race_scheduled_entries_path(race, horse_id: @horse.id), size: :small, style: :outline, extra_classes: 'ml-2 inline', data: { turbo_frame: "modal" }) do
+          = render Ui::ButtonizedLink::Component.new(url: racing_race_scheduled_entries_path(race, horse_id: @horse.id), size: :small, style: :outline, extra_classes: "ml-2 inline", data: { turbo_frame: "modal" }) do
             i.ph-fill.ph-eye
             = t(".view_scheduled_entries", count: entry_count)
       - elsif policy(race).add_scheduled_entry_result.failure == :requires_qualification
         .tooltip.mr-2.text-lg data-tip=t(".wait_for_deadline", date: race.entry_open_date)
           i.ph.ph-clock.text-warning
-        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), disabled: true, size: :small, style: :outline, extra_classes: 'inline', data: { turbo_frame: "modal" }) do
+        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), disabled: true, size: :small, style: :outline, extra_classes: "inline", data: { turbo_frame: "modal" }) do
           i.ph-fill.ph-calendar
           = t(".enter")
         - if race.breeders_cup?
@@ -82,13 +81,13 @@ tr
               = " (#{t("racing.breeders_cup_qualifiers.qualifier.tied_count", count: tied)})"
         - elsif race.breeders_series?
           - qualification = Racing::BreedersSeriesPotentialEntry.max_rank.joins(:horse).by_race(race.id).find_by(horse: @horse)
-          span.badge.badge-info.badge-outline.ml-2= t(".rank", rank: qualification.rank)
+          span.badge.badge-info.badge-outline.ml-2 = t(".rank", rank: qualification.rank)
       - else
-        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), disabled: true, size: :small, style: :outline, extra_classes: 'inline', data: { turbo_frame: "modal" }) do
+        = render Ui::ButtonizedLink::Component.new(url: horse_new_future_race_path(@horse, race), disabled: true, size: :small, style: :outline, extra_classes: "inline", data: { turbo_frame: "modal" }) do
           i.ph-fill.ph-calendar
           = t(".schedule")
         - if policy(race).add_scheduled_entry_result.failure == :max_stable_entries
           - entry_count = Horses::Horse::Racehorse.managed_by(Current.stable).joins(:future_race_entries).where(future_race_entries: { race: }).count
-          = render Ui::ButtonizedLink::Component.new(url: racing_race_scheduled_entries_path(race, horse_id: @horse.id), size: :small, style: :outline, extra_classes: 'ml-2 inline', data: { turbo_frame: "modal" }) do
+          = render Ui::ButtonizedLink::Component.new(url: racing_race_scheduled_entries_path(race, horse_id: @horse.id), size: :small, style: :outline, extra_classes: "ml-2 inline", data: { turbo_frame: "modal" }) do
             i.ph-fill.ph-eye
             = t(".view_scheduled_entries", count: entry_count)

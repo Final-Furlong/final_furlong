@@ -1,6 +1,5 @@
 /# locals: (stable:)
 ruby:
-  records = stable.annual_race_records.order(year: :desc)
   this_year = stable.annual_race_records.find_by(year: Date.current.year)
   lifetime = stable.lifetime_race_record
 .mt-4.w-full.overflow-x-auto.rounded-md.mx-auto.border.border-primary[
@@ -13,83 +12,83 @@ ruby:
           = t(".title")
       tr
         td
-        th= Date.current.year
-        th= t(".overall")
+        th = Date.current.year
+        th = t(".overall")
     tbody
       tr
-        th= t(".races")
+        th = t(".races")
         td
           = number_with_delimiter(this_year&.starts.to_i)
           - if this_year&.starts.to_i.positive?
-            = " (#{((this_year.starts.fdiv(lifetime&.starts.to_i)) * 100).round}%)"
-        td= number_with_delimiter(lifetime&.starts.to_i)
+            = " (#{(this_year.starts.fdiv(lifetime&.starts.to_i) * 100).round}%)"
+        td = number_with_delimiter(lifetime&.starts.to_i)
       tr
-        th= t(".wins")
+        th = t(".wins")
         td
           = number_with_delimiter(this_year&.wins.to_i)
           = " (#{this_year&.win_percent.to_f.round}%)"
           - if this_year&.starts.to_i.positive?
-            span.ml-2 class="text-#{this_year.win_percent > lifetime.win_percent.to_f ? "success" : "error"}"
-              i.ph.ph-fill class="#{this_year.win_percent > lifetime.win_percent.to_f ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
+            span.ml-2 class="text-#{(this_year.win_percent > lifetime.win_percent.to_f) ? "success" : "error"}"
+              i.ph.ph-fill class="#{(this_year.win_percent > lifetime.win_percent.to_f) ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
         td
           = number_with_delimiter(lifetime&.wins.to_i)
           = " (#{lifetime&.win_percent.to_f.round}%)"
       tr
-        th= t(".places")
+        th = t(".places")
         td
           = number_with_delimiter(this_year&.seconds.to_i)
           = " (#{this_year&.second_percent.to_f.round}%)"
           - if this_year&.starts.to_i.positive?
-            span.ml-2 class="text-#{this_year.second_percent > lifetime.second_percent ? "success" : "error"}"
-              i.ph.ph-fill class="#{this_year.second_percent > lifetime.second_percent ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
+            span.ml-2 class="text-#{(this_year.second_percent > lifetime.second_percent) ? "success" : "error"}"
+              i.ph.ph-fill class="#{(this_year.second_percent > lifetime.second_percent) ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
         td
           = number_with_delimiter(lifetime.seconds.to_i)
           = " (#{lifetime&.second_percent.to_f.round}%)"
       tr
-        th= t(".shows")
+        th = t(".shows")
         td
           = number_with_delimiter(this_year&.thirds.to_i)
           = " (#{this_year&.third_percent.to_f.round}%)"
           - if this_year&.starts.to_i.positive?
-            span.ml-2 class="text-#{this_year.third_percent > lifetime.third_percent ? "success" : "error"}"
-              i.ph.ph-fill class="#{this_year.third_percent > lifetime.third_percent ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
+            span.ml-2 class="text-#{(this_year.third_percent > lifetime.third_percent) ? "success" : "error"}"
+              i.ph.ph-fill class="#{(this_year.third_percent > lifetime.third_percent) ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
         td
           = number_with_delimiter(lifetime&.thirds.to_i)
           = " (#{lifetime&.third_percent.to_f.round}%)"
       tr
-        th= t(".fourths")
+        th = t(".fourths")
         td
           = number_with_delimiter(this_year&.fourths.to_i)
           = " (#{this_year&.fourth_percent.to_f.round}%)"
           - if this_year&.starts.to_i.positive?
-            span.ml-2 class="text-#{this_year.fourth_percent > lifetime.fourth_percent ? "success" : "error"}"
-              i.ph.ph-fill class="#{this_year.fourth_percent > lifetime.fourth_percent ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
+            span.ml-2 class="text-#{(this_year.fourth_percent > lifetime.fourth_percent) ? "success" : "error"}"
+              i.ph.ph-fill class="#{(this_year.fourth_percent > lifetime.fourth_percent) ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
         td
           = number_with_delimiter(lifetime&.fourths.to_i)
           = " (#{lifetime&.fourth_percent.to_f.round}%)"
       tr
-        th= t(".on_the_board")
+        th = t(".on_the_board")
         td
           = "#{number_with_delimiter(this_year&.wins.to_i + this_year&.seconds.to_i + this_year&.thirds.to_i)} (#{this_year&.otb_percent.to_f.round}%)"
           - if this_year&.starts.to_i.positive?
-            span.ml-2 class="text-#{this_year.otb_percent > lifetime.otb_percent ? "success" : "error"}"
-              i.ph.ph-fill class="#{this_year.otb_percent > lifetime.otb_percent ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
+            span.ml-2 class="text-#{(this_year.otb_percent > lifetime.otb_percent) ? "success" : "error"}"
+              i.ph.ph-fill class="#{(this_year.otb_percent > lifetime.otb_percent) ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
         td
           = number_with_delimiter(lifetime&.wins.to_i + lifetime&.seconds.to_i + lifetime&.thirds.to_i)
           = " (#{lifetime&.otb_percent.to_f.round}%)"
       tr
-        th= t(".earnings")
+        th = t(".earnings")
         td
           = Game::MoneyFormatter.new(this_year&.earnings.to_i)
           - earnings_percent = lifetime&.earnings.to_i.positive? ? (this_year&.earnings.to_i.fdiv(lifetime&.earnings.to_i) * 100).round : 0
           = " (#{earnings_percent.round}%)"
-        td= Game::MoneyFormatter.new(lifetime.earnings.to_i)
+        td = Game::MoneyFormatter.new(lifetime.earnings.to_i)
       tr
-        th= t(".points")
+        th = t(".points")
         td
           = number_with_delimiter(this_year&.points.to_i)
           - if this_year&.points.to_i.positive?
-            = " (#{((this_year.points.fdiv(lifetime.points)) * 100).round}%)"
+            = " (#{(this_year.points.fdiv(lifetime.points) * 100).round}%)"
           - else
             = " (0%)"
         td

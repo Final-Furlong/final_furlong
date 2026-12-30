@@ -10,12 +10,12 @@
             .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
               span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
         td.stallion.border-1 rowspan=2
-          = pedigree.sire_display(tag: true, include_title: true, target: '_top')
+          = pedigree.sire_display(tag: true, include_title: true, target: "_top")
           - horse.sire&.lifetime_race_record&.surface_icons&.map do |icon|
             .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
               span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
         td.stallion.border-1
-          = pedigree.sire_sire_display(tag: true, include_title: true, target: '_top')
+          = pedigree.sire_sire_display(tag: true, include_title: true, target: "_top")
           - horse.sire&.sire&.lifetime_race_record&.surface_icons&.map do |icon|
             .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
               span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]

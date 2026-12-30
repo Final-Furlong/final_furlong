@@ -1,6 +1,5 @@
 /# locals: (horse:)
 - data = horse.racehorse_metadata
-- options = horse.race_options
 .card.bg-base-100.w-full.px-2.rounded-none
   .card-body.p-0.rounded-none
     .collapse.bg-base-100.border-base-content/50.border.border-1.rounded-none
@@ -9,26 +8,26 @@
         span class="text-#{horse.gender.downcase}"
           = horse.name
         span.float-right
-          - if data&.energy_grade && data&.fitness_grade
+          - if data.energy_grade && data.fitness_grade
             span.float-right
               = data.energy_grade
               = "/"
               = data.fitness_grade
       .collapse-content.text-sm
         p
-          span= t(".age_gender")
+          span = t(".age_gender")
           span.float-right
             = horse.age
             = "yo "
             = t("horses.genders.#{horse.gender}")
         p
-          span= t(".energy")
-          span.float-right= data&.energy_grade || t("common.dash")
+          span = t(".energy")
+          span.float-right = data&.energy_grade || t("common.dash")
         p
-          span= t(".fitness")
-          span.float-right= data&.fitness_grade || t("common.dash")
+          span = t(".fitness")
+          span.float-right = data&.fitness_grade || t("common.dash")
         p.text-center
-          - if Workouts::Workout.where(horse:, date: Date.current).exists?
+          - if Workouts::Workout.exists?(horse:, date: Date.current)
             = render Ui::Badge::Component.new(color: :warning, style: :outline) do
               = t(".worked_out_today")
           - elsif data&.in_transit

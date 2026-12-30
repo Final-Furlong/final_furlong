@@ -1,6 +1,6 @@
 /# locals: (foal:)
 ruby:
-  name = foal.name.blank? ? t("horse.unnamed") : foal.name
+  name = foal.name.presence || t("horse.unnamed")
   full_sibs = []
   Horses::Horse.full_sibs(foal).joins(:lifetime_race_record).merge(Racing::LifetimeRaceRecord.stakes_level).each do |sib|
     sib_string = "[url=#{horse_url(sib)}][color=#{forum_gender_color_hex(sib.gender)}]#{sib.name_with_title} (#{sib.date_of_birth.year})[/color][/url]"
@@ -44,12 +44,12 @@ ruby:
 
   - if full_sibs.present?
     = t(".sibling_#{foal.female? ? "female" : "male"}", type: t(".full_sib"))
-    = full_sibs.join(', ')
+    = full_sibs.join(", ")
     = "\n"
 
   - if half_sibs.present?
     = t(".sibling_#{foal.female? ? "female" : "male"}", type: t(".half_sib"))
-    = half_sibs.join(', ')
+    = half_sibs.join(", ")
     = "\n"
 
 = "\n"

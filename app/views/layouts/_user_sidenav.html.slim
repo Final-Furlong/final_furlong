@@ -27,7 +27,7 @@ li
     a.transition.duration-75 href=stable_shipments_path aria-label=t("layouts.sidenav.stable.shipping")
       i.ph.ph-fill.ph-truck
       span.flex-1.ms-3.whitespace-nowrap class="is-drawer-close:hidden" = t("layouts.sidenav.stable.shipping")
-- if Auctions::Bid.where(bidder: Current.stable).exists? || Auctions::Horse.joins(:auction).where(seller: Current.stable).merge(Auction.current).exists?
+- if Auctions::Bid.exists?(bidder: Current.stable) || Auctions::Horse.joins(:auction).merge(Auction.current).exists?(seller: Current.stable)
   li
     button.is-drawer-close:tooltip.is-drawer-close:tooltip-right[
       data-tip=t("layouts.sidenav.stable.auctions") aria-label=t("layouts.sidenav.stable.auctions")

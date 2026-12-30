@@ -16,14 +16,14 @@ aside class=css_classes.render(:alert, type:, style:)
       - if notification
         .flex.items-center.gap-2.5
           - notification.actions.each do |action|
-            - if helpers.lookup_context.exists?(action.underscore, ['notifications/shared'], true)
+            - if helpers.lookup_context.exists?(action.underscore, ["notifications/shared"], true)
               = render "notifications/shared/#{action.underscore}", notification:
             - else
               = render "notifications/#{notification.class.name.underscore}/#{action}", notification:
 
   .flex.mt-4
     = form_with model: notification, scope: :notification, url: notification_path(notification), method: :put, data: { turbo: false } do |f|
-      = f.hidden_field :read, value: notification.read? ? false : true
+      = f.hidden_field :read, value: !notification.read?
       = f.submit notification.read? ? t(".mark_as_unread") : t(".mark_as_read"), class: mark_as_read_classes
 
     = form_with model: notification, scope: :notification, url: notification_path(notification), method: :delete do |f|

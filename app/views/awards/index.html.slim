@@ -6,26 +6,26 @@
   .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
     = turbo_frame_tag "eclipse-awards", src: eclipse_awards_path, loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading_eclipse_awards")
+        p.mx-auto = t(".loading_eclipse_awards")
         .mt-2.mx-auto.skeleton.w-full
 
   input.tab type="radio" name="awards" aria-label=t(".series_winners") id="series-winners"
   .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
     = turbo_frame_tag "series-winners", src: racing_series_winners_path, loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading_series_winners")
+        p.mx-auto = t(".loading_series_winners")
         .mt-2.mx-auto.skeleton.w-full
 
   input.tab type="radio" name="awards" aria-label=t(".breeders_series") id="breeders-series"
   .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
     = turbo_frame_tag "breeders-series", src: racing_breeders_series_winners_path, loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading_series_winners")
+        p.mx-auto = t(".loading_series_winners")
         .mt-2.mx-auto.skeleton.w-full
 
   input.tab type="radio" name="awards" aria-label=t(".top_stables") id="top-stables"
   .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
     = turbo_frame_tag "top-stables", src: racing_top_stables_path, loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading_top_stables")
+        p.mx-auto = t(".loading_top_stables")
         .mt-2.mx-auto.skeleton.w-full
