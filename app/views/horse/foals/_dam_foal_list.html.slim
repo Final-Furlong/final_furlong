@@ -5,12 +5,12 @@
   table.table.table-sm
     thead
       tr
-        th.uppercase= t(".name")
-        th.uppercase= t(".year_of_birth")
-        th.uppercase= t(".gender")
-        th.uppercase= t(".sire")
-        th.uppercase= t(".status")
-        th.uppercase= t(".record")
+        th.uppercase = t(".name")
+        th.uppercase = t(".year_of_birth")
+        th.uppercase = t(".gender")
+        th.uppercase = t(".sire")
+        th.uppercase = t(".status")
+        th.uppercase = t(".record")
     tbody
       - dashboard.born_foals.each do |foal|
         - pedigree = Horses::PedigreeDisplayService.new(foal)
@@ -19,20 +19,20 @@
           td class="text-#{foal.gender}"
             = render Ui::Link::Component.new(color: :none, url: horse_path(foal), data: { turbo_frame: "_top" }) do
               = foal.name_with_title
-          td= foal.date_of_birth.year
-          td= foal.gender.titleize
-          td= pedigree.sire_display(tag: true, include_title: true, target: '_top')
-          td= foal.status.titleize
+          td = foal.date_of_birth.year
+          td = foal.gender.titleize
+          td = pedigree.sire_display(tag: true, include_title: true, target: "_top")
+          td = foal.status.titleize
           td
             - if foal.stillborn?
-              em= t("horse.type.stillborn").titleize
+              em = t("horse.type.stillborn").titleize
             - elsif foal.age >= 2
               = foal.lifetime_race_record&.description || t("horse.races.index.unraced")
       - if (unborn_foal = dashboard.unborn_foal)
         tr
-          td= t("horse.in_foal").titleize
-          td= unborn_foal.due_date.year
-          td= t("common.dash")
+          td = t("horse.in_foal").titleize
+          td = unborn_foal.due_date.year
+          td = t("common.dash")
           td
             = render Ui::Link::Component.new(color: :none, url: horse_path(unborn_foal.stud), data: { turbo_frame: "_top" }) do
               = unborn_foal.stud.name_with_title

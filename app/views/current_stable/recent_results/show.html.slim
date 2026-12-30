@@ -1,16 +1,16 @@
 ruby:
   title = t(".title", date: l(@date, format: :long))
   prev_date = Racing::RaceResult.joins(:horses).where(date: ...@date).merge(Racing::RaceResultHorse.by_stable(Current.stable)).maximum(:date)
-  next_date = Racing::RaceResult.joins(:horses).where('date > ?', @date).merge(Racing::RaceResultHorse.by_stable(Current.stable)).minimum(:date)
+  next_date = Racing::RaceResult.joins(:horses).where("date > ?", @date).merge(Racing::RaceResultHorse.by_stable(Current.stable)).minimum(:date)
 - content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new( links: [{ name: Current.stable.name, href: current_stable_path },
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
           { name: title, href: "#", title: true }])
 
 = render "prev_next_dates", prev_date:, next_date:
 
 - if @results.empty?
   h4.text-muted.text-center.my-2
-    small= t("current_stable.race_results.index.no_results_found")
+    small = t("current_stable.race_results.index.no_results_found")
 - else
   ruby:
     dashboard = Dashboard::Stable::RecentResults.new(results: @results, stable: Current.stable, date: @date)
@@ -26,20 +26,20 @@ ruby:
     table.table-responsive.table.bordered.table-zebra.sortable.n-last
       thead
         tr
-          th= t("racing.race.number")
-          th= t("racing.race.race")
-          th= t("racing.race.track")
-          th= t("racing.race.horse")
-          th= t("racing.race.equipment")
-          th= t("racing.race.finish")
-          th= t("racing.race.speed_factor")
+          th = t("racing.race.number")
+          th = t("racing.race.race")
+          th = t("racing.race.track")
+          th = t("racing.race.horse")
+          th = t("racing.race.equipment")
+          th = t("racing.race.finish")
+          th = t("racing.race.speed_factor")
           th
       tbody
         - @results.each do |result|
           - race = result.race
           - horse = result.horse
           tr
-            td= race.number
+            td = race.number
             td data-sort=race.race_type
               = [race.race_short_furlongs_string, race.race_type_string, race.race_age_description, race.race_gender_string].compact_blank.join(" ")
               = ", #{race.race_purse_string}"
@@ -48,18 +48,19 @@ ruby:
             td
               = [race.race_surface_string, race.condition.titleize].join(" - ")
             td data-sort=horse.name class="text-#{horse.gender}" = link_to horse.name_with_title, horse_path(horse), data: { turbo_frame: "_top" }
-            td= result.equipment_string(blank: "")
+            td = result.equipment_string(blank: "")
             td data-sort= result.finish_position = result.finish_position.ordinalize
-            td= result.speed_factor
+            td = result.speed_factor
             td
               = render Ui::ButtonizedLink::Component.new(url: racing_result_path(race.date, race.number), color: :neutral, extra_classes: "mt-2", data: { turbo_frame: "modal" }) do
                 i.ph.ph-fill.ph-eye
         - if dashboard.claim_result
-          - result = dashboard.claim_result
-          - race = result.race
-          - horse = result.horse
+          ruby:
+            result = dashboard.claim_result
+            race = result.race
+            horse = result.horse
           tr
-            td= race.number
+            td = race.number
             td data-sort=race.race_type
               = [race.race_short_furlongs_string, race.race_type_string, race.race_age_description, race.race_gender_string].compact_blank.join(" ")
               = ", #{race.race_purse_string}"
@@ -67,9 +68,9 @@ ruby:
             td
               = [race.race_surface_string, race.condition.titleize].join(" - ")
             td data-sort=horse.name class="text-#{horse.gender}" = link_to horse.name_with_title, horse_path(horse), data: { turbo_frame: "_top" }
-            td= result.equipment_string(blank: "")
+            td = result.equipment_string(blank: "")
             td data-sort= result.finish_position = result.finish_position.ordinalize
-            td= result.speed_factor
+            td = result.speed_factor
             td
               = render Ui::ButtonizedLink::Component.new(url: racing_result_path(race.date, race.number), color: :neutral, extra_classes: "mt-2", data: { turbo_frame: "modal" }) do
                 i.ph.ph-fill.ph-eye

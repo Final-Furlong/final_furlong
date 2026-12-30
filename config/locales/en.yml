@@ -140,11 +140,11 @@ en:
           zero: today
         horses_count: " with %{count} %{horses}"
         next_races_count:
-          one: '1 race will be run '
+          one: "1 race will be run "
           other: "%{count} races will be run "
         races_count: "%{number} %{races} have been run"
         recent_races_count:
-          one: '1 race was run '
+          one: "1 race was run "
           other: "%{count} races were run "
   racing:
     training_schedules:
@@ -152,6 +152,11 @@ en:
       maximum_allowed_text: You have the maximum number of schedules for your stable
   searches:
     search_results:
+      no_results: 'No results found for "%{query}"'
+      suggestion: Try different keywords or check your spelling.
+      search_result: 'Found %{count} results for "%{query}"'
+      stables_count: Stables (%{count})
+      see_all_stables: See all %{count} stables
       see_horses_count:
         one: See 1 horse
         other: See all %{count} horses
@@ -181,7 +186,7 @@ en:
     create:
       success: User was successfully created.
     form:
-      currently_waiting_confirmation_for_email: 'Currently waiting confirmation for: %{email}'
+      currently_waiting_confirmation_for_email: "Currently waiting confirmation for: %{email}"
       send_confirmation: Send confirmation email
       update: Update
     index:

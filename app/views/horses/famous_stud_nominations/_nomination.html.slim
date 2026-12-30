@@ -1,10 +1,10 @@
 /# locals: (nomination:)
 tr
-  td= nomination.name
-  td= Date.current.year - nomination.date_of_birth.year
+  td = nomination.name
+  td = Date.current.year - nomination.date_of_birth.year
   td
     - if nomination.sire
-      = link_to nomination.sire.name, horse_path(nomination.sire), class: 'link', target: "_blank"
+      = link_to nomination.sire.name, horse_path(nomination.sire), class: "link", target: "_blank", rel: "noopener"
     - else
       = nomination.sire_name
   td
@@ -17,4 +17,4 @@ tr
     - if nomination.ran_on_jumps
       .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: "jumps")
         span.badge.badge-outline.badge-sm.ml-1 class="badge-secondary" = "SC"
-  td= nomination.highlights
+  td = nomination.highlights

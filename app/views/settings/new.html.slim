@@ -7,7 +7,7 @@
   .tab-content.border-base-300.bg-base-100.p-10
     = turbo_frame_tag "settings-profile", src: edit_user_path(@current_user), loading: "lazy" do
       .w-full.text-center
-        p.mx-auto= t(".loading")
+        p.mx-auto = t(".loading")
         .mt-2.mx-auto.skeleton.w-full
 
   input type="radio" name="settings-tab" class="tab" aria-label=t(".game") checked=(@current_tab == "game")
@@ -25,5 +25,5 @@
     .tab-content.border-base-300.bg-base-100.p-10
       = turbo_frame_tag "settings-notifications", src: new_stable_setting_path, loading: "lazy" do
         .w-full.text-center
-          p.mx-auto= t(".loading")
+          p.mx-auto = t(".loading")
           .mt-2.mx-auto.skeleton.w-full

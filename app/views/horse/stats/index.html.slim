@@ -6,16 +6,16 @@
         .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
           = turbo_frame_tag "#{@horse.slug}-height-stats", src: horse_height_stats_path(@horse), loading: "lazy" do
             .w-full.text-center
-              p.mx-auto= t(".loading_height")
+              p.mx-auto = t(".loading_height")
               .mt-2.mx-auto.skeleton.w-full
     - if policy.view_workout_stats?
-      - workouts_exist = Workouts::Stat.where(horse: @horse).exists?
+      - workouts_exist = Workouts::Stat.exists?(horse: @horse)
       input.tab type="radio" name="horse-stat" aria-label=t(".workout_stats") id="workout-stats" disabled=!workouts_exist
         - if workouts_exist
           .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
             = turbo_frame_tag "#{@horse.slug}-workout-stats", src: horse_workout_stats_path(@horse), loading: "lazy" do
               .w-full.text-center
-                p.mx-auto= t(".loading_stats")
+                p.mx-auto = t(".loading_stats")
                 .mt-2.mx-auto.skeleton.w-full
 
     - if policy.view_jockeys?
@@ -26,5 +26,5 @@
           .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
             = turbo_frame_tag "#{@horse.slug}-jockeys", src: horse_jockeys_path(@horse), loading: "lazy" do
               .w-full.text-center
-                p.mx-auto= t(".loading_jockeys")
+                p.mx-auto = t(".loading_jockeys")
                 .mt-2.mx-auto.skeleton.w-full

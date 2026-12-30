@@ -5,8 +5,8 @@
     = f.text_field :name
     = f.email_field :email, required: true
     - if user.pending_reconfirmation?
-      div.mt-2
-        p.text-warning= t(".currently_waiting_confirmation_for_email", email: user.unconfirmed_email)
+      .mt-2
+        p.text-warning = t(".currently_waiting_confirmation_for_email", email: user.unconfirmed_email)
         = render Ui::Link::Component.new(url: new_confirmation_path(:user)) do
           = t(".send_confirmation")
 

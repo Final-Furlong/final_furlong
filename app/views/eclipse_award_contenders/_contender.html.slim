@@ -7,13 +7,13 @@ tr
       span class="text-#{horse.gender}" = link_to horse.name_with_title, horse_path(horse), data: { turbo_frame: "_top" }
     - else
       = link_to contender.awardable.name, stable_path(contender.awardable), data: { turbo_frame: "_top" }
-  - if params[:category] != "horse" && (contender.record.present? && contender.record.downcase != "none")
+  - if params[:category] != "horse" && contender.record.present? && contender.record.downcase != "none"
     td
-      - if contender.record.include?(',') && !contender.record.include?('$')
-        - horse_ids = contender.record.split(',')
+      - if contender.record.include?(",") && contender.record.exclude?("$")
+        - horse_ids = contender.record.split(",")
         - horse_ids.each do |id|
           - horse = Horses::Horse.find(id)
-          = link_to horse.name_with_title, horse_path(horse), class: "text-#{horse.gender}", target: "_blank"
+          = link_to horse.name_with_title, horse_path(horse), class: "text-#{horse.gender}", target: "_blank", rel: "noopener"
           - unless id == horse_ids.last
             = ",&nbsp;".html_safe
       - else
@@ -21,11 +21,11 @@ tr
   - elsif params[:category] == "horse"
     td
       - awards = Game::EclipseAward.where(year: params[:year], awardable: horse)
-      - localised_awards = awards.map { |award| t("eclipse_awards.award.category_#{award.category}") }.join(', ')
-      span= localised_awards
+      - localised_awards = awards.map { |award| t("eclipse_awards.award.category_#{award.category}") }.join(", ")
+      span = localised_awards
   td
     - if policy(contender).vote?
-      = render Ui::Button::Component.new(url: eclipse_award_votes_path(contender_id: contender.id), style: :outline, size: :small, form_class: 'inline',
+      = render Ui::Button::Component.new(url: eclipse_award_votes_path(contender_id: contender.id), style: :outline, size: :small, form_class: "inline",
         http_method: :post, data: { turbo_confirm: t(".approve_vote", name: contender.awardable.name), turbo_frame: "_top" }) do
         = t(".vote")
     - elsif vote.present? && vote.contender == contender

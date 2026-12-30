@@ -1,6 +1,6 @@
 ruby:
 - content_for :breadcrumbs do
-  = render Nav::Breadcrumbs::Component.new( links: [{ name: Current.stable.name, href: current_stable_path },
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
           { name: t(".title"), href: "#", title: true }])
 
 ruby:

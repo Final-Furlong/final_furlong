@@ -4,12 +4,12 @@
     tbody
       - if Current.user&.admin? || true_user&.admin?
         tr
-          th= t(".id")
+          th = t(".id")
           td
             = horse.id
             = t(".legacy_id", id: horse.legacy_id)
       tr
-        th= t(".name")
+        th = t(".name")
         td
           = turbo_frame_tag :horse_name do
             = horse.name_with_title
@@ -17,7 +17,7 @@
               = render Ui::ButtonizedLink::Component.new(url: edit_name_horse_path(horse), style: :outline, size: :small, extra_classes: "ml-2", http_method: :get) do
                 = t("common.actions.edit")
       tr
-        th= t(".date_of_birth")
+        th = t(".date_of_birth")
         td
           = l(horse.date_of_birth)
           - unless horse.dead?
@@ -25,43 +25,43 @@
             = "(#{horse.age}yo)"
       - if horse.dead?
         tr
-          th= t(".date_of_death")
+          th = t(".date_of_death")
           td
             = l(horse.date_of_death)
             = "&nbsp;".html_safe
             = "(#{horse.age}yo)"
       tr
-        th= t(".location_bred")
-        td= horse.location_bred_name
+        th = t(".location_bred")
+        td = horse.location_bred_name
       tr
-        th= t(".gender")
+        th = t(".gender")
         td
           = horse.gender.titleize
           - if CurrentStable::HorsePolicy.new(Current.user, horse).geld?
             = render Ui::ButtonizedLink::Component.new(url: new_gelding_horse_path(horse), color: :error, style: :outline, size: :small, extra_classes: "ml-2", http_method: :get, data: { turbo_frame: "modal" }) do
               = t("horse.actions.geld")
       tr
-        th= t(".status")
+        th = t(".status")
         td
           = horse.status.titleize
           - if CurrentStable::HorsePolicy.new(Current.user, horse).change_status?
             = render Ui::ButtonizedLink::Component.new(url: edit_horse_status_path(horse), color: :info, style: :outline, size: :small, extra_classes: "ml-2", http_method: :get, data: { turbo_frame: "modal" }) do
               = t("horse.actions.change_status")
       tr
-        th= t(".color")
-        td= horse.appearance.color.titleize
+        th = t(".color")
+        td = horse.appearance.color.titleize
       tr
-        th= t(".markings")
-        td= horse.appearance.markings_description
+        th = t(".markings")
+        td = horse.appearance.markings_description
       - unless horse.stillborn?
         tr
-          th= t(".height")
-          td= horse.appearance.height_display
+          th = t(".height")
+          td = horse.appearance.height_display
       tr
-        th= t(".breeder")
-        td= link_to horse.breeder.name, stable_path(horse.breeder), target: "_top"
+        th = t(".breeder")
+        td = link_to horse.breeder.name, stable_path(horse.breeder), target: "_top"
       tr
-        th= t(".owner")
+        th = t(".owner")
         td
           = link_to horse.owner.name, stable_path(horse.owner), target: "_top"
           - if CurrentStable::HorsePolicy.new(Current.user, horse).change_owner?
@@ -74,31 +74,31 @@
       - unless horse.dead?
         - if horse.active? && (horse.racehorse? || horse.broodmare?)
           tr
-            th= t(".location")
+            th = t(".location")
             td
               - if horse.racehorse?
                 = horse.racehorse_metadata.location_string
                 - if horse.in_transit?
-                  em.ml-2= t(".in_transit", date: l(horse.last_shipment.arrival_date))
+                  em.ml-2 = t(".in_transit", date: l(horse.last_shipment.arrival_date))
                 - elsif (board = horse.current_boarding)
                   - days = "#{board.count_days} #{I18n.t("common.day").pluralize(board.count_days)}"
-                  em.ml-2= t(".boarded", days:)
+                  em.ml-2 = t(".boarded", days:)
               - else
                 = horse.current_location_name
                 - if horse.in_transit?
-                  em.ml-2= t(".in_transit", date: l(horse.last_shipment.arrival_date))
+                  em.ml-2 = t(".in_transit", date: l(horse.last_shipment.arrival_date))
         - if horse.current_lease&.persisted?
           tr
-            th= t(".lease_status")
+            th = t(".lease_status")
             td
               - lease = horse.current_lease
               - leaser_stable = link_to lease.leaser.name, stable_path(lease.leaser), target: "_top"
               = I18n.t("horse.leased_html", stable: leaser_stable, date: l(lease.end_date)).html_safe
               - if lease.termination_request
-                p.ml-2.badge.bg-info.text-info-content.badge-info= t(".lease_termination_requested")
+                p.ml-2.badge.bg-info.text-info-content.badge-info = t(".lease_termination_requested")
         - else
           tr
-            th= t(".sale_status")
+            th = t(".sale_status")
             td
               - if (lease = horse.lease_offer)&.persisted?
                 = t(".offered_for_lease", duration: lease.duration_months, fee: Game::MoneyFormatter.new(lease.fee).to_s)
@@ -116,13 +116,13 @@
                 = t(".not_for_sale")
       - unless horse.stillborn?
         tr
-          th= t(".track_record")
-          td= horse.lifetime_race_record&.description || t("horse.unraced")
+          th = t(".track_record")
+          td = horse.lifetime_race_record&.description || t("horse.unraced")
       - if horse.racehorse?
         = render partial: "horses/racehorse_info", locals: { horse: }
       - if horse.broodmare? || horse.stud?
         tr
-          th= t(".breeding_record")
-          td= horse.breed_ranking_string || t("common.none")
+          th = t(".breeding_record")
+          td = horse.breed_ranking_string || t("common.none")
       - if horse.broodmare?
         = render partial: "horses/broodmare_info", locals: { horse: }

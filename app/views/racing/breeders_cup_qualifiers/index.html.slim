@@ -2,7 +2,7 @@
   = render Nav::Breadcrumbs::Component.new(links: [{ name: t(".title"), href: "#" }])
 
 - if @races.empty?
-  p.text-center= t(".races_already_run")
+  p.text-center = t(".races_already_run")
 - else
   p.text-warning.mb-2.ml-4
     i.ph.ph-warning.mr-2
@@ -14,10 +14,10 @@
         .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
           input type="checkbox"
           .collapse-title.font-semibold.font-medium
-            span= race.name
+            span = race.name
           .collapse-content.text-sm.border-t-1.border-base-content/40
-            - key = race.name.gsub("'",'').gsub(' ', '_').gsub('&', 'and').downcase
+            - key = race.name.delete("'").tr(" ", "_").tr("&", "and").downcase
             = turbo_frame_tag key, src: racing_breeders_cup_qualifier_path(race), loading: "lazy" do
               .w-full.text-center
-                p.mx-auto= t(".loading_qualifiers")
+                p.mx-auto = t(".loading_qualifiers")
                 .mt-2.mx-auto.skeleton.w-full
