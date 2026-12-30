@@ -75,7 +75,7 @@
         - nomination = @horse.breeder.breeders_series_nominations.exists?(year: Date.current.year, series_type: @horse.breeders_series_types)
         - races = []
         .text-center.text-lg.font-bold = t(".breeders_series")
-        - if nomination && @horse.racehorse?
+        - if nomination && @horse.racehorse? && Racing::RaceSchedule.breeders_series.current_year.exists?
           p.text-center.text-success = t(".breeders_series_nomination")
           ruby:
             options = @horse.race_options
