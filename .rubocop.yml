@@ -1,17 +1,13 @@
-inherit_mode:
-  merge:
-    - Exclude
-
 require:
   - standard
 
 plugins:
+  - rubocop-rails
+  - rubocop-rspec
   - rubocop-capybara
   - rubocop-factory_bot
   - rubocop-performance
-  - rubocop-rails
   - rubocop-rake
-  - rubocop-rspec
   - rubocop-rspec_rails
 
 inherit_gem:
@@ -22,7 +18,6 @@ inherit_gem:
 
 AllCops:
   DisplayCopNames: true
-  UseProjectIndex: true
   Exclude:
     - bin/**/*
     - db/**/schema.rb

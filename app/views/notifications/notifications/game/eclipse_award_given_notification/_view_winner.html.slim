@@ -1,6 +1,5 @@
-- winner = %w[stable breeder].include?(notification.params["category"]) ? notification.params["stable_name"] : notification.params["horse_name"]
-button.btn.btn-sm.btn-primary.px-3.py-1.5.me-2.text-center.inline-flex.items-center[
-  type="button"
+button.btn.btn-sm.btn-primary.px-3.me-2.text-center.inline-flex.items-center[
+  type="button" class="py-1.5"
 ]
   - if %w[stable breeder].include?(notification.params["category"])
     = link_to stable_path(Account::Stable.find(notification.params["stable_id"])) do

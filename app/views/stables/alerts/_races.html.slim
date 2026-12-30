@@ -1,8 +1,8 @@
 ruby:
-  if Current.user.activity && Current.user.activity.activities["view_race_results"]
-    date = Current.user.activity.activities["view_race_results"]
+  date = if Current.user.activity && Current.user.activity.activities["view_race_results"]
+    Current.user.activity.activities["view_race_results"]
   else
-    date = [Current.user.last_sign_in_at&.to_date, Date.current - Config::Stables.max_race_result_alert_days.days].compact_blank.min
+    [Current.user.last_sign_in_at&.to_date, Date.current - Config::Stables.max_race_result_alert_days.days].compact_blank.min
   end
   recent_races = Racing::RaceResultHorse.joins(:race).where(stable: Current.stable).merge(Racing::RaceResult.since_date(date).ordered_by_date(:desc)).group(:date).count
   claiming_races = Racing::RaceEntry.joins(:race, :horse).where(race: Racing::RaceSchedule.future.by_type("claiming").select(:id)).where.not(horse: { owner: Current.stable }).group(:date).count
@@ -24,13 +24,12 @@ ruby:
                 = t(".result_count", count: recent_race.last, horses:, date: l(date, format: :long))
           p.my-1
           - claiming_races.each do |claiming_race|
-            - horses = Horses::Horse.model_name.human.downcase.pluralize(claiming_race.last)
             - date = claiming_race.first
             p
-              = link_to post_parade_racing_races_path(date: date), data: { turbo_frame: "_top" } do
+              = link_to post_parade_racing_races_path(date:), data: { turbo_frame: "_top" } do
                 = t(".claiming_alert_count", count: claiming_race.last)
                 = l(date, format: :long)
-              - if Racing::Claim.where(claimer: Current.stable, race_date: date).exists?
+              - if Racing::Claim.exists?(claimer: Current.stable, race_date: date)
                 = t(".existing_claim")
           p.my-1
           - stable_entries.each do |stable_entry|

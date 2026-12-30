@@ -11,19 +11,19 @@
     - if count == 1
       - auction = AuctionPolicy::Scope.new(Current.user, Auction.current).resolve.first
       = render Ui::ButtonizedLink::Component.new(url: auction_path(auction), color: :neutral) do
-        = t(".auctions", count: count)
+        = t(".auctions", count:)
     - else
       = render Ui::ButtonizedLink::Component.new(url: auctions_path(q: { current: true }), color: :neutral) do
-        = t(".auctions", count: count)
+        = t(".auctions", count:)
   - if (count = AuctionPolicy::Scope.new(Current.user, Auction.upcoming).resolve.count).positive?
     = render Ui::ButtonizedLink::Component.new(url: auctions_path(q: { upcoming: true }), color: :neutral) do
-      = t(".auctions_upcoming", count: count)
+      = t(".auctions_upcoming", count:)
   - if (count = Horses::SaleOfferPolicy::Scope.new(Current.user, Horses::SaleOffer).resolve.count).positive?
     = render Ui::ButtonizedLink::Component.new(url: horses_sale_offers_path, color: :neutral) do
-      = t(".for_sale", count: count)
+      = t(".for_sale", count:)
   - if (count = Horses::LeaseOfferPolicy::Scope.new(Current.user, Horses::LeaseOffer).resolve.count).positive?
     = render Ui::ButtonizedLink::Component.new(url: horses_lease_offers_path, color: :neutral) do
-      = t(".for_lease", count: count)
+      = t(".for_lease", count:)
 .clear-both
 
 .card.card-border.mt-2.p-4.shadow-md.border-1.border-base-100

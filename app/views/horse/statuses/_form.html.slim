@@ -3,36 +3,36 @@ ruby:
   possible_statuses = Horses::Status.new("").possible_new_status(horse.type, horse.state)
   statuses = possible_statuses.select { |status| CurrentStable::HorsePolicy.new(Current.user, horse).send(:"status_#{status}?") }
 = form_with model: horse, url: horse_status_path(horse), id: "status-form", html: { class: "form", novalidate: true }, data: { turbo_frame: "_top" } do |f|
-  alert.alert.alert-info.alert-outline= t(".status_info")
+  alert.alert.alert-info.alert-outline = t(".status_info")
   fieldset.fieldset.bg-base-100.border-base-300.rounded-box.border.p-4
-    legend.fieldset-legend= t(".status")
+    legend.fieldset-legend = t(".status")
     - statuses.each do |status|
       label.label
         input.radio type="radio" value=status name="horses_horse[status]" id="horses_horse_status_#{status.downcase}"
         = I18n.t("horses.statuses.#{status.downcase}")
-    - if horse.racehorse? && !horse.female? && !horse.gelding? && !statuses.include?("stud")
+    - if horse.racehorse? && !horse.female? && !horse.gelding? && statuses.exclude?("stud")
       p
         span.text-warning
           i.ph.ph-warning.mr-2
           = t(".not_qualified_for_stud")
           - explanation = []
-          - CurrentStable::HorsePolicy.new(Current.user, horse).status_stud_result.failure.split(',').each do |reason|
+          - CurrentStable::HorsePolicy.new(Current.user, horse).status_stud_result.failure.split(",").each do |reason|
             ruby:
               if %w[not_enough_races not_enough_stakes_wins not_enough_stakes_places not_enough_grade_1_wins not_enough_grade_1_places].include?(reason)
                 lrr = horse.lifetime_race_record
                 required = case reason
-                when 'not_enough_races'
+                when "not_enough_races"
                   Config::Racing.min_races_to_retire - lrr.starts.to_i
-                when 'not_enough_stakes_wins'
+                when "not_enough_stakes_wins"
                   Config::Racing.min_stud_stakes_wins - lrr.stakes_wins.to_i
-                when 'not_enough_stakes_places'
+                when "not_enough_stakes_places"
                   stakes_places = lrr.stakes_seconds.to_i + lrr.stakes_thirds
                   stakes_places += (lrr.stakes_wins - Config::Racing.min_stud_stakes_wins)
                   Config::Racing.min_stud_stakes_places - stakes_places
-                when 'not_enough_grade_1_wins'
+                when "not_enough_grade_1_wins"
                   grade_1_wins = horse.race_result_finishes.by_finish(1).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
                   Config::Racing.min_stud_grade_1_stakes_wins - grade_1_wins
-                when 'not_enough_grade_1_places'
+                when "not_enough_grade_1_places"
                   grade_1_places = horse.race_result_finishes.by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_grade("Grade 1")).count
                   Config::Racing.min_stud_grade_1_stakes_places - grade_1_places
                 end
@@ -43,7 +43,7 @@ ruby:
               else
                 t(".#{reason.to_s.downcase}")
               end
-          = explanation.join(', ')
+          = explanation.join(", ")
     .float-right
-      = render Ui::CloseModalButton::Component.new(style: :outline, extra_classes: "mr-2 sm:hidden", onclick:"dialog.close();")
+      = render Ui::CloseModalButton::Component.new(style: :outline, extra_classes: "mr-2 sm:hidden", onclick: "dialog.close();")
       = render Ui::SubmitButton::Component.new(form: f, text: t("common.actions.save"))

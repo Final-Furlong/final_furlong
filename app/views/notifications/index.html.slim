@@ -3,14 +3,14 @@
     .flex.flex-wrap
       div
         i.ph.ph-info.text-2xl.mr-2
-        span.sr-only= t(".info")
-        h3.inline.text-lg.font-medium= t(".warning")
+        span.sr-only = t(".info")
+        h3.inline.text-lg.font-medium = t(".warning")
       div
         .sm:ml-2.mt-1.text-sm = t(".notification_deletion")
 
 = turbo_frame_tag "notifications", target: "_top" do
   ul.p-2 role="list" aria-orientation="vertical" aria-labelledby="notifications-list"
     - if @notifications.empty?
-      li= t(".no_notifications")
+      li = t(".no_notifications")
     - else
       = render @notifications

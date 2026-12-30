@@ -3,7 +3,7 @@
 
 = turbo_frame_tag "series-winners" do
   - if @series.blank?
-    p.text-center= t(".races_already_run")
+    p.text-center = t(".races_already_run")
   - else
     - @series.each do |series|
       - winners_count = series.winners.size
@@ -18,5 +18,5 @@
             .collapse-content.text-sm.border-t-1.border-base-content/40
               = turbo_frame_tag "series-#{series.id}", src: racing_series_winner_path(series), loading: "lazy" do
                 .w-full.text-center
-                  p.mx-auto= t(".loading_winners")
+                  p.mx-auto = t(".loading_winners")
                   .mt-2.mx-auto.skeleton.w-full

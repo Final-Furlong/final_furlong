@@ -5,52 +5,52 @@
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
       input type="checkbox"
       .collapse-title.font-semibold.text-center
-        span= t("current_stable.race_results.index.by_year")
+        span = t("current_stable.race_results.index.by_year")
       .collapse-content.text-sm
         .card.card-border.bg-base-100.w-full.px-2.rounded-none
           .card-body.p-0.rounded-none
             .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
               input type="checkbox"
               .collapse-title.font-semibold.text-center
-                span= t(".total_with_otb", percent: lifetime.otb_percent.round)
+                span = t(".total_with_otb", percent: lifetime.otb_percent.round)
               .collapse-content.text-sm
                 p
-                  span= t("horse.races.index.starts")
-                  span.float-right= number_with_delimiter(lifetime.starts)
+                  span = t("horse.races.index.starts")
+                  span.float-right = number_with_delimiter(lifetime.starts)
                 p
-                  span= t("horse.races.index.wins")
+                  span = t("horse.races.index.wins")
                   span.float-right
                     = number_with_delimiter(lifetime.wins)
                     = " ("
                     = t("current_stable.race_results.index.percentage", percent: lifetime.win_percent.round)
                     = ")"
                 p
-                  span= t("horse.races.index.seconds")
+                  span = t("horse.races.index.seconds")
                   span.float-right
                     = number_with_delimiter(lifetime.seconds)
                     = " ("
                     = t("current_stable.race_results.index.percentage", percent: lifetime.second_percent.round)
                     = ")"
                 p
-                  span= t("horse.races.index.thirds")
+                  span = t("horse.races.index.thirds")
                   span.float-right
                     = number_with_delimiter(lifetime.thirds)
                     = " ("
                     = t("current_stable.race_results.index.percentage", percent: lifetime.thir_percent.round)
                     = ")"
                 p
-                  span= t("horse.races.index.fourths")
+                  span = t("horse.races.index.fourths")
                   span.float-right
                     = number_with_delimiter(lifetime.fourths)
                     = " ("
                     = t("current_stable.race_results.index.percentage", percent: lifetime.fourth_percent)
                     = ")"
                 p
-                  span= t("horse.races.index.earnings")
+                  span = t("horse.races.index.earnings")
                   span.float-right
                     = Game::MoneyFormatter.new(lifetime.earnings)
                 p
-                  span= t("horse.races.index.points")
+                  span = t("horse.races.index.points")
                   span.float-right
                     = number_with_delimiter(lifetime.points)
         - records.each do |record|
@@ -59,41 +59,41 @@
               .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
                 input type="checkbox"
                 .collapse-title.font-semibold.text-center
-                  span= t(".year_with_otb", year: record.year, percent: record.otb_percent.round)
+                  span = t(".year_with_otb", year: record.year, percent: record.otb_percent.round)
                 .collapse-content.text-sm
                   p
-                    span= t("horse.races.index.starts")
-                    span.float-right= number_with_delimiter(record.starts)
+                    span = t("horse.races.index.starts")
+                    span.float-right = number_with_delimiter(record.starts)
                   p
-                    span= t("horse.races.index.wins")
+                    span = t("horse.races.index.wins")
                     span.float-right
                       = number_with_delimiter(record.wins)
                       = " ("
                       = t("current_stable.race_results.index.percentage", percent: record.win_percent.round)
                       = ")"
                   p
-                    span= t("horse.races.index.seconds")
+                    span = t("horse.races.index.seconds")
                     span.float-right
                       = number_with_delimiter(record.seconds)
                       = " ("
                       = t("current_stable.race_results.index.percentage", percent: record.second_percent.round)
                       = ")"
                   p
-                    span= t("horse.races.index.thirds")
+                    span = t("horse.races.index.thirds")
                     span.float-right
                       = number_with_delimiter(record.thirds)
                       = " ("
                       = t("current_stable.race_results.index.percentage", percent: record.third_percent.round)
                       = ")"
                   p
-                    span= t("horse.races.index.fourths")
+                    span = t("horse.races.index.fourths")
                     span.float-right
                       = number_with_delimiter(record.fourths)
                       = " ("
                       = t("current_stable.race_results.index.percentage", percent: record.fourth_percent.round)
                       = ")"
                   p
-                    span= t("horse.races.index.earnings")
+                    span = t("horse.races.index.earnings")
                     span.float-right
                       = Game::MoneyFormatter.new(record.earnings)
                       = " ("
@@ -101,7 +101,7 @@
                       = t("current_stable.race_results.index.percentage", percent: earnings_pct)
                       = ")"
                   p
-                    span= t("horse.races.index.points")
+                    span = t("horse.races.index.points")
                     span.float-right
                       = number_with_delimiter(record.points.to_i)
                       = " ("
@@ -112,60 +112,60 @@
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
       input type="checkbox"
       .collapse-title.font-semibold.text-center
-        span= t("current_stable.race_results.index.by_year_stakes")
+        span = t("current_stable.race_results.index.by_year_stakes")
       .collapse-content.text-sm
         .card.card-border.bg-base-100.w-full.px-2.rounded-none
           .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
             input type="checkbox"
             .collapse-title.font-semibold.text-center
-              span= t("current_stable.race_results.index.total")
+              span = t("current_stable.race_results.index.total")
             .collapse-content.text-sm
               p
-                span= t("horse.races.index.starts")
-                span.float-right= number_with_delimiter(lifetime.stakes_starts)
+                span = t("horse.races.index.starts")
+                span.float-right = number_with_delimiter(lifetime.stakes_starts)
               p
-                span= t("horse.races.index.wins")
+                span = t("horse.races.index.wins")
                 span.float-right
                   = number_with_delimiter(lifetime.stakes_wins)
                   = " ("
                   = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_win_percent.round)
                   = ")"
               p
-                span= t("horse.races.index.seconds")
+                span = t("horse.races.index.seconds")
                 span.float-right
                   = number_with_delimiter(lifetime.seconds)
                   = " ("
                   = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_second_percent.round)
                   = ")"
               p
-                span= t("horse.races.index.thirds")
+                span = t("horse.races.index.thirds")
                 span.float-right
                   = number_with_delimiter(lifetime.stakes_thirds)
                   = " ("
                   = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_third_percent.round)
                   = ")"
               p
-                span= t("horse.races.index.fourths")
+                span = t("horse.races.index.fourths")
                 span.float-right
                   = number_with_delimiter(lifetime.stakes_fourths)
                   = " ("
                   = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_fourth_percent.round)
                   = ")"
               p
-                span= t("current_stable.race_results.index.otb_percentage")
+                span = t("current_stable.race_results.index.otb_percentage")
                 span.float-right
                   = t("current_stable.race_results.index.percentage", percent: lifetime.stakes_otb_percent.round)
           - records.each do |record|
             .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
               input type="checkbox"
               .collapse-title.font-semibold.text-center
-                span= record.year
+                span = record.year
               .collapse-content.text-sm
                 p
-                  span= t("horse.races.index.starts")
-                  span.float-right= number_with_delimiter(record.stakes_starts)
+                  span = t("horse.races.index.starts")
+                  span.float-right = number_with_delimiter(record.stakes_starts)
                 p
-                  span= t("horse.races.index.wins")
+                  span = t("horse.races.index.wins")
                   span.float-right
                     = number_with_delimiter(record.stakes_wins)
                     = " ("
@@ -173,7 +173,7 @@
                     = t("current_stable.race_results.index.percentage", percent: win_pct)
                     = ")"
                 p
-                  span= t("horse.races.index.seconds")
+                  span = t("horse.races.index.seconds")
                   span.float-right
                     = number_with_delimiter(record.stakes_seconds)
                     = " ("
@@ -181,7 +181,7 @@
                     = t("current_stable.race_results.index.percentage", percent: place_pct)
                     = ")"
                 p
-                  span= t("horse.races.index.thirds")
+                  span = t("horse.races.index.thirds")
                   span.float-right
                     = number_with_delimiter(record.stakes_thirds)
                     = " ("
@@ -189,7 +189,7 @@
                     = t("current_stable.race_results.index.percentage", percent: show_pct)
                     = ")"
                 p
-                  span= t("horse.races.index.fourths")
+                  span = t("horse.races.index.fourths")
                   span.float-right
                     = number_with_delimiter(record.stakes_fourths)
                     = " ("
@@ -197,7 +197,7 @@
                     = t("current_stable.race_results.index.percentage", percent: fourth_pct)
                     = ")"
                 p
-                  span= t("current_stable.race_results.index.otb_percentage")
+                  span = t("current_stable.race_results.index.otb_percentage")
                   span.float-right
                     - otb_pct = record.stakes_otb_percent.round
                     = t("current_stable.race_results.index.percentage", percent: otb_pct)
@@ -207,16 +207,16 @@
       .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
         input type="checkbox"
         .collapse-title.font-semibold.text-center
-          span= t("current_stable.race_results.index.stakes_results")
+          span = t("current_stable.race_results.index.stakes_results")
         .collapse-content.text-sm
-          p.text-center.mt-2= t(".click_year")
+          p.text-center.mt-2 = t(".click_year")
           .tabs.tabs-border.dark:border-neutral-400 role="tablist"
             - ["Grade 1", "Grade 2", "Grade 3", "Ungraded"].each do |grade|
-              - races_count = Racing::RaceResultHorse.where(stable: Current.stable).by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_type('stakes').where(grade:)).count
-              - grade_string = grade.gsub(' ', '_').downcase
+              - races_count = Racing::RaceResultHorse.where(stable: Current.stable).by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_type("stakes").where(grade:)).count
+              - grade_string = grade.tr(" ", "_").downcase
               input.tab type="radio" name="stakes-results" aria-label=t(".stakes_#{grade_string}", count: number_with_delimiter(races_count)) id="grade_#{grade.downcase}" disabled=races_count.zero?
               .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
                 = turbo_frame_tag "stable-grade-#{grade_string}-results", src: grade_results_stable_race_results_path(grade: grade_string), loading: "lazy" do
                   .w-full.text-center
-                    p.mx-auto= t(".loading_results")
+                    p.mx-auto = t(".loading_results")
                     .mt-2.mx-auto.skeleton.w-full

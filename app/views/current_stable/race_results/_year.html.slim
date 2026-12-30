@@ -5,108 +5,109 @@
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
       input type="checkbox"
       .collapse-title.font-semibold.text-center
-        span= t("current_stable.race_results.index.by_year")
+        span = t("current_stable.race_results.index.by_year")
       .collapse-content.text-sm
         table.mx-auto.table.table-zebra.w-1/2
           thead
             tr
-              th= t("current_stable.race_results.index.year")
-              th= t("horse.races.index.starts")
-              th= t("horse.races.index.wins")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.seconds")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.thirds")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.fourths")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.earnings")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.points")
-              th= t("current_stable.race_results.index.percent")
-              th= t("current_stable.race_results.index.otb_percentage")
+              th = t("current_stable.race_results.index.year")
+              th = t("horse.races.index.starts")
+              th = t("horse.races.index.wins")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.seconds")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.thirds")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.fourths")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.earnings")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.points")
+              th = t("current_stable.race_results.index.percent")
+              th = t("current_stable.race_results.index.otb_percentage")
           tbody
             - records.each do |record|
               tr
-                td= record.year
-                td= number_with_delimiter(record.starts)
-                td= number_with_delimiter(record.wins)
-                td= t("current_stable.race_results.index.percentage", percent: record.win_percent.round)
-                td= number_with_delimiter(record.seconds)
-                td= t("current_stable.race_results.index.percentage", percent: record.second_percent.round)
-                td= number_with_delimiter(record.thirds)
-                td= t("current_stable.race_results.index.percentage", percent: record.third_percent.round)
-                td= number_with_delimiter(record.fourths)
-                td= t("current_stable.race_results.index.percentage", percent: record.fourth_percent.round)
-                td= Game::MoneyFormatter.new(record.earnings)
+                td = record.year
+                td = number_with_delimiter(record.starts)
+                td = number_with_delimiter(record.wins)
+                td = t("current_stable.race_results.index.percentage", percent: record.win_percent.round)
+                td = number_with_delimiter(record.seconds)
+                td = t("current_stable.race_results.index.percentage", percent: record.second_percent.round)
+                td = number_with_delimiter(record.thirds)
+                td = t("current_stable.race_results.index.percentage", percent: record.third_percent.round)
+                td = number_with_delimiter(record.fourths)
+                td = t("current_stable.race_results.index.percentage", percent: record.fourth_percent.round)
+                td = Game::MoneyFormatter.new(record.earnings)
                 - earnings_pct = record.percentage(record.earnings, lifetime.earnings)
-                td= t("current_stable.race_results.index.percentage", percent: earnings_pct)
-                td= number_with_delimiter(record.points.to_i)
+                td = t("current_stable.race_results.index.percentage", percent: earnings_pct)
+                td = number_with_delimiter(record.points.to_i)
                 - points_pct = record.percentage(record.points, lifetime.points)
-                td= t("current_stable.race_results.index.percentage", percent: points_pct)
+                td = t("current_stable.race_results.index.percentage", percent: points_pct)
                 - otb_pct = record.otb_percentage
                 td data-sort=otb_pct = t("current_stable.race_results.index.percentage", percent: otb_pct)
           tfoot
             tr
-              th= t("current_stable.race_results.index.total")
-              th= number_with_delimiter(lifetime.starts)
-              th= number_with_delimiter(lifetime.wins)
-              th= t("current_stable.race_results.index.percentage", percent: lifetime.win_percent.round)
-              th= number_with_delimiter(lifetime.seconds)
-              th= t("current_stable.race_results.index.percentage", percent: lifetime.second_percent.round)
-              th= number_with_delimiter(lifetime.thirds)
-              th= t("current_stable.race_results.index.percentage", percent: lifetime.third_percent.round)
-              th= number_with_delimiter(lifetime.fourths)
-              th= t("current_stable.race_results.index.percentage", percent: lifetime.fourth_percent.round)
-              th= Game::MoneyFormatter.new(lifetime.earnings)
-              th= t("current_stable.race_results.index.percentage", percent: 100)
-              th= number_with_delimiter(lifetime.points)
-              th= t("current_stable.race_results.index.percentage", percent: 100)
-              th= t("current_stable.race_results.index.percentage", percent: lifetime.otb_percent.round)
+              th = t("current_stable.race_results.index.total")
+              th = number_with_delimiter(lifetime.starts)
+              th = number_with_delimiter(lifetime.wins)
+              th = t("current_stable.race_results.index.percentage", percent: lifetime.win_percent.round)
+              th = number_with_delimiter(lifetime.seconds)
+              th = t("current_stable.race_results.index.percentage", percent: lifetime.second_percent.round)
+              th = number_with_delimiter(lifetime.thirds)
+              th = t("current_stable.race_results.index.percentage", percent: lifetime.third_percent.round)
+              th = number_with_delimiter(lifetime.fourths)
+              th = t("current_stable.race_results.index.percentage", percent: lifetime.fourth_percent.round)
+              th = Game::MoneyFormatter.new(lifetime.earnings)
+              th = t("current_stable.race_results.index.percentage", percent: 100)
+              th = number_with_delimiter(lifetime.points)
+              th = t("current_stable.race_results.index.percentage", percent: 100)
+              th = t("current_stable.race_results.index.percentage", percent: lifetime.otb_percent.round)
 .card.card-border.bg-base-100.w-full.px-2.rounded-none
   .card-body.p-0.rounded-none
     .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
       input type="checkbox"
       .collapse-title.font-semibold.text-center
-        span= t("current_stable.race_results.index.by_year_stakes")
+        span = t("current_stable.race_results.index.by_year_stakes")
       .collapse-content.text-sm
         table.mx-auto.table.table-zebra.w-1/2.sortable
           thead
             tr
-              th= t("current_stable.race_results.index.year")
-              th= t("horse.races.index.starts")
-              th= t("horse.races.index.wins")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.seconds")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.thirds")
-              th= t("current_stable.race_results.index.percent")
-              th= t("horse.races.index.fourths")
-              th= t("current_stable.race_results.index.percent")
-              th= t("current_stable.race_results.index.otb_percentage")
+              th = t("current_stable.race_results.index.year")
+              th = t("horse.races.index.starts")
+              th = t("horse.races.index.wins")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.seconds")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.thirds")
+              th = t("current_stable.race_results.index.percent")
+              th = t("horse.races.index.fourths")
+              th = t("current_stable.race_results.index.percent")
+              th = t("current_stable.race_results.index.otb_percentage")
           tbody
             ruby:
               starts = wins = seconds = thirds = fourths = 0
             - records.each do |record|
-              - starts += record.stakes_starts
-              - wins += record.stakes_wins
-              - seconds += record.stakes_seconds
-              - thirds += record.stakes_thirds
-              - fourths += record.stakes_fourths
+              ruby:
+                starts += record.stakes_starts
+                wins += record.stakes_wins
+                seconds += record.stakes_seconds
+                thirds += record.stakes_thirds
+                fourths += record.stakes_fourths
             - records.each do |record|
               tr
-                td= record.year
-                td= record.stakes_starts
-                td= record.stakes_wins
+                td = record.year
+                td = record.stakes_starts
+                td = record.stakes_wins
                 - win_pct = record.percentage(record.stakes_wins, record.stakes_starts)
                 td data-sort=win_pct = t("current_stable.race_results.index.percentage", percent: win_pct)
-                td= record.stakes_seconds
+                td = record.stakes_seconds
                 - place_pct = record.percentage(record.stakes_seconds, record.stakes_starts)
                 td data-sort=place_pct = t("current_stable.race_results.index.percentage", percent: place_pct)
-                td= record.stakes_thirds
+                td = record.stakes_thirds
                 - show_pct = record.percentage(record.stakes_thirds, record.stakes_starts)
                 td data-sort=show_pct = t("current_stable.race_results.index.percentage", percent: show_pct)
-                td= record.stakes_fourths
+                td = record.stakes_fourths
                 - fourth_pct = record.percentage(record.stakes_fourths, record.stakes_starts)
                 td data-sort=fourth_pct = t("current_stable.race_results.index.percentage", percent: fourth_pct)
                 - otb_pct = record.percentage(record.stakes_wins + record.stakes_seconds + record.stakes_thirds, record.stakes_starts)
@@ -114,33 +115,33 @@
           tfoot
             - record = records.last
             tr
-              th= t("current_stable.race_results.index.total")
-              th= number_with_delimiter(starts)
-              th= number_with_delimiter(wins)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(wins, starts))
-              th= number_with_delimiter(seconds)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(seconds, starts))
-              th= number_with_delimiter(thirds)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(thirds, starts))
-              th= number_with_delimiter(fourths)
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(fourths, starts))
-              th= t("current_stable.race_results.index.percentage", percent: record.percentage(wins + seconds + thirds, starts))
+              th = t("current_stable.race_results.index.total")
+              th = number_with_delimiter(starts)
+              th = number_with_delimiter(wins)
+              th = t("current_stable.race_results.index.percentage", percent: record.percentage(wins, starts))
+              th = number_with_delimiter(seconds)
+              th = t("current_stable.race_results.index.percentage", percent: record.percentage(seconds, starts))
+              th = number_with_delimiter(thirds)
+              th = t("current_stable.race_results.index.percentage", percent: record.percentage(thirds, starts))
+              th = number_with_delimiter(fourths)
+              th = t("current_stable.race_results.index.percentage", percent: record.percentage(fourths, starts))
+              th = t("current_stable.race_results.index.percentage", percent: record.percentage(wins + seconds + thirds, starts))
 - if wins.positive? || places.positive? || thirds.positive?
   .card.card-border.bg-base-100.w-full.px-2.rounded-none
     .card-body.p-0.rounded-none
       .collapse.collapse-arrow.bg-base-100.border-base-content/50.border.border-1.rounded-none
         input type="checkbox"
         .collapse-title.font-semibold.text-center
-          span= t("current_stable.race_results.index.stakes_results")
+          span = t("current_stable.race_results.index.stakes_results")
         .collapse-content.text-sm
-          p.text-center.mt-2= t(".click_year")
+          p.text-center.mt-2 = t(".click_year")
           .tabs.tabs-border.dark:border-neutral-400 role="tablist"
             - ["Grade 1", "Grade 2", "Grade 3", "Ungraded"].each do |grade|
-              - races_count = Racing::RaceResultHorse.where(stable: Current.stable).by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_type('stakes').where(grade:)).count
-              - grade_string = grade.gsub(' ', '_').downcase
+              - races_count = Racing::RaceResultHorse.where(stable: Current.stable).by_max_finish(3).joins(:race).merge(Racing::RaceResult.by_type("stakes").where(grade:)).count
+              - grade_string = grade.tr(" ", "_").downcase
               input.tab type="radio" name="stakes-results" aria-label=t(".stakes_#{grade_string}", count: number_with_delimiter(races_count)) id="grade_#{grade.downcase}" disabled=races_count.zero?
               .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
                 = turbo_frame_tag "stable-grade-#{grade_string}-results", src: grade_results_stable_race_results_path(grade: grade_string), loading: "lazy" do
                   .w-full.text-center
-                    p.mx-auto= t(".loading_results")
+                    p.mx-auto = t(".loading_results")
                     .mt-2.mx-auto.skeleton.w-full

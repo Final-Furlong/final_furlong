@@ -8,7 +8,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{horse.slug}-injury-history", src: horse_injuries_path(horse), loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_injuries")
+            p.mx-auto = t(".loading_injuries")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy.view_workouts?
@@ -17,7 +17,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{horse.slug}-workout-history", src: horse_workouts_path(horse), loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_workouts")
+            p.mx-auto = t(".loading_workouts")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy.view_jump_trials?
@@ -26,7 +26,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{horse.slug}-jump-trial-history", src: horse_jump_trials_path(horse), loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_jump_trials")
+            p.mx-auto = t(".loading_jump_trials")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy.view_boarding?
@@ -36,7 +36,7 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{horse.slug}-boarding-history", src: horse_boardings_path(horse), loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_boarding")
+            p.mx-auto = t(".loading_boarding")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy.view_shipping?
@@ -45,13 +45,13 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{horse.slug}-shipments-history", src: horse_shipments_path(horse), loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_shipping")
+            p.mx-auto = t(".loading_shipping")
             .mt-2.mx-auto.skeleton.w-full
 
     - if policy.view_highlights?
       input.tab type="radio" name="horse-event" aria-label=t(".highlights") id="highlights"
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
-        p= "highlights history here"
+        p = "highlights history here"
 
     - if policy.view_sales?
       - events_count = horse.sales.count + horse.past_leases.count
@@ -60,5 +60,5 @@
       .tab-content.border-base-400.bg-base-100.p-2.sm:p-4
         = turbo_frame_tag "#{horse.slug}-sales-history", src: horse_sales_path(horse), loading: "lazy" do
           .w-full.text-center
-            p.mx-auto= t(".loading_sales")
+            p.mx-auto = t(".loading_sales")
             .mt-2.mx-auto.skeleton.w-full

@@ -4,7 +4,6 @@ ruby:
       bc_qualified = Racing::BreedersCupPotentialEntry.joins(:horse).max_rank.merge(Horses::Horse.managed_by(Current.stable)).exists?
       bc_count = Horses::Horse::Racehorse.managed_by(Current.stable).breeders_cup_qualified_enterable.count
     else
-      autoload_dir = File.join(Rails.application.root, 'app', 'models', 'racing', 'qualifications')
       race_classes = Racing::Qualifications.constants.select { |c| Racing::Qualifications.const_get(c).is_a?(Class) && c.to_s.starts_with?("BreedersCup") }
       bc_horses = Set.new
       race_classes.each do |class_name|
@@ -20,10 +19,10 @@ ruby:
   else
     bc_qualified = false
   end
-  if Racing::RaceSchedule.breeders_series.current_year.exists?
-    bs_qualified = Racing::BreedersSeriesPotentialEntry.joins(:horse).max_rank.merge(Horses::Horse.managed_by(Current.stable)).exists?
+  bs_qualified = if Racing::RaceSchedule.breeders_series.current_year.exists?
+    Racing::BreedersSeriesPotentialEntry.joins(:horse).max_rank.merge(Horses::Horse.managed_by(Current.stable)).exists?
   else
-    bs_qualified = false
+    false
   end
 - if bc_qualified || bs_qualified
   .float-right.my-2

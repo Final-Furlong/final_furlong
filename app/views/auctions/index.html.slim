@@ -11,20 +11,20 @@
           th.text-center colspan=5
             = "#{@auctions.count} #{"Auction".pluralize(@auctions.count)}"
         tr
-          th= t(".auction_title")
-          th= t(".auctioneer")
-          th= t(".start_time")
-          th= t(".end_time")
-          th= t(".horses")
+          th = t(".auction_title")
+          th = t(".auctioneer")
+          th = t(".start_time")
+          th = t(".end_time")
+          th = t(".horses")
       - @auctions.each do |auction|
         tr
           td
             = link_to auction.title, auction_path(auction), target: "_top"
             - if policy(auction).edit?
               = render Ui::ButtonizedLink::Component.new(url: edit_auction_path(auction), style: :outline,
-                      extra_classes: 'btn-xs lg:btn-sm ml-2', data: { turbo_frame: "modal" }) do
+                      extra_classes: "btn-xs lg:btn-sm ml-2", data: { turbo_frame: "modal" }) do
                 = t("common.actions.edit")
-          td= auction.auctioneer.name
+          td = auction.auctioneer.name
           td data-sort=auction.start_time = l(auction.start_time, format: :short)
           td data-sort=auction.end_time = l(auction.end_time, format: :short)
           - horses = auction.horses_count

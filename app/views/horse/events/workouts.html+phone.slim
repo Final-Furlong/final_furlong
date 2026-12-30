@@ -1,6 +1,6 @@
 = turbo_frame_tag "#{@horse.slug}-workout-history" do
   - if @workouts.blank?
-    p= t(".no_workouts")
+    p = t(".no_workouts")
   - else
     .mx-auto.overflow-x-auto.w-full
       = turbo_frame_tag "workout-list" do

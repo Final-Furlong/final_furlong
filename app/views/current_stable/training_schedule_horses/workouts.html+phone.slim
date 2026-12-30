@@ -6,16 +6,16 @@
                                                    { name: t(".title", count: count[:count]), href: "#" }])
 
 h3.font-bold.text-xl = t(".today_activities")
-p= daily_activities.activity_with_distance(1)
+p = daily_activities.activity_with_distance(1)
 - if daily_activities.activity_with_distance(2) != I18n.t("common.none")
-  p= daily_activities.activity_with_distance(2)
+  p = daily_activities.activity_with_distance(2)
 - if daily_activities.activity_with_distance(3) != I18n.t("common.none")
-  p= daily_activities.activity_with_distance(3)
+  p = daily_activities.activity_with_distance(3)
 
 hr.my-2
 
 .mx-auto.overflow-x-auto.w-full
-  p.text-center= t(".horse_description")
+  p.text-center = t(".horse_description")
   = turbo_frame_tag "workout-list" do
     = render partial: "workout_horse", collection: horses, as: :horse
   = render_load_more(@pagy)
