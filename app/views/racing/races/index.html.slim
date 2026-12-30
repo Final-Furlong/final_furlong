@@ -1,14 +1,14 @@
 ruby:
   date = @races.first.date
   prev_date = Racing::RaceSchedule.where(date: ...date).maximum(:date) || Racing::RaceResult.where(date: ...date).maximum(:date)
-  next_date = Racing::RaceSchedule.where('date > ?', date).minimum(:date)
+  next_date = Racing::RaceSchedule.where("date > ?", date).minimum(:date)
   actions = [:post_parade, :search]
   actions << :breeders_cup_qualifiers if Racing::RaceSchedule.breeders_cup.current_year.exists? && !Racing::BreedersCupPotentialEntry.exists?
   actions << :breeders_series_qualifiers if Racing::RaceSchedule.breeders_series.current_year.exists? && !Racing::BreedersSeriesPotentialEntry.exists?
 - content_for :breadcrumbs do
   = render Nav::Breadcrumbs::Component.new(links: [{ name: t(".title"), href: "#" },
     { name: l(date), href: "#" }]) do
-    = render Nav::Breadcrumbs::Actions::Component.new(actions: actions, path: "/racing/races/", object: date)
+    = render Nav::Breadcrumbs::Actions::Component.new(actions:, path: "/racing/races/", object: date)
 
 = render "prev_next_dates", prev_date:, next_date:
 .overflow-x-auto.rounded-box.border.bg-base-100
@@ -17,20 +17,20 @@ ruby:
       tr
         th.pr-0 data-sort-tbr="2"
           i.ph-fill.ph-horse
-        th= t("racing.race.number")
+        th = t("racing.race.number")
         th data-sort-tbr="3" = t("racing.race.track")
-        th= t("racing.race.type")
+        th = t("racing.race.type")
         th data-sort-tbr="3" = t("racing.race.distance")
         th data-sort-tbr="3" = t("racing.race.surface")
         th data-sort-tbr="3" = t("racing.race.age")
-        th= t("racing.race.gender")
-        th= t("racing.race.name")
-        th= t("racing.race.purse")
+        th = t("racing.race.gender")
+        th = t("racing.race.name")
+        th = t("racing.race.purse")
     tbody
       - @races.each do |race|
         tr
           td.pr-0 data-sort=race.entries_count
-            span= race.entries_count
+            span = race.entries_count
             - if race.requires_qualification?
               .tooltip.tooltip-right.ml-2.text-lg data-tip=t(".requires_qualification")
                 i.ph.ph-warning.text-warning
@@ -40,8 +40,8 @@ ruby:
                 i.ph.ph-plus
               - elsif race.entries_count.positive?
                 i.ph.ph-fill.ph-eye
-          td= race.number
-          td= race.racetrack.name
+          td = race.number
+          td = race.racetrack.name
           td data-sort=race.race_type_sort
             span.hidden.lg:inline
               = race.race_type_string
@@ -52,7 +52,7 @@ ruby:
             span.inline.lg:hidden = t("racing.race.mobile.furlongs", number: race.distance)
           - sort = Config::Racing.surfaces.find_index(race.track_surface.surface)
           td data-sort=sort = t("racing.race.surface_#{race.track_surface.surface}")
-          td= race.race_age_string
+          td = race.race_age_string
           td
             - if race.female_only?
               span.hidden.lg:inline = t("racing.race.female_only")
@@ -60,7 +60,7 @@ ruby:
             - elsif race.male_only?
               span.hidden.lg:inline = t("racing.race.male_only")
               span.inline.lg:hidden = t("racing.race.mobile.male_only")
-          td= race.name
+          td = race.name
           td data-sort=race.purse = Game::MoneyFormatter.new(race.purse).to_s
 .mt-2
   = render "prev_next_dates", prev_date:, next_date:

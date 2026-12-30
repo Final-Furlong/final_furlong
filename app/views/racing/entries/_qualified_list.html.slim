@@ -4,48 +4,48 @@ ruby:
   max_rank = 0
   if race.name.ends_with?("Breeders' Stakes")
     qualified_class = Racing::BreedersSeriesPotentialEntry
-    base_query = qualified_class.where('first_race_id = :id OR second_race_id = :id OR third_race_id = :id', { id: race.id })
+    base_query = qualified_class.where("first_race_id = :id OR second_race_id = :id OR third_race_id = :id", { id: race.id })
   else
     qualified_class = Racing::BreedersCupPotentialEntry.where(race:)
     base_query = qualified_class
   end
 table.table.table-zebra.sortable.n-last.asc
   thead
-    th= t("horses.info.name")
-    th= t("racing.race.age")
-    th= t("racing.breeders_cup_qualifiers.show.record")
-    th= t("racing.breeders_cup_qualifiers.show.rank")
+    th = t("horses.info.name")
+    th = t("racing.race.age")
+    th = t("racing.breeders_cup_qualifiers.show.record")
+    th = t("racing.breeders_cup_qualifiers.show.rank")
     th
   tbody
     - base_query.includes(:horse).not_game_owned.ordered.limit(20).each do |entry|
-      - horse = entry.horse
-      - max_rank = entry.rank
-      - next if !horse.racehorse? || !horse.active?
-      - next if Racing::RaceEntry.exists?(race:, horse:)
+      ruby:
+        horse = entry.horse
+        max_rank = entry.rank
+        next if !horse.racehorse? || !horse.active?
+        next if Racing::RaceEntry.exists?(race:, horse:)
       tr
         td class="text-#{horse.gender}"
           = link_to horse.name, horse_path(horse), data: { turbo_frame: "_top" }
-        td= t("racing.breeders_cup_qualifiers.qualifier.age", age: horse.age)
-        td= entry.record
-        td= entry.rank.ordinalize
+        td = t("racing.breeders_cup_qualifiers.qualifier.age", age: horse.age)
+        td = entry.record
+        td = entry.rank.ordinalize
         td
           - entry_policy = policy(Racing::RaceEntry.new(race:, date: race.date, horse:))
           - if race.entries_count >= Config::Racing.entry_limit_overall
             span.badge.badge-error
               = t("racing.racehorses.status.race_full")
+          - elsif entry.rank <= Config::Racing.entry_limit_overall || last_day
+            - if horse.manager == Current.stable
+              - if entry_policy.new? && entry_policy.create? && race.entries_open? && !Racing::RaceEntry.exists?(horse:, date: race.date)
+                = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_option_path(race, horse: horse.id), size: :small, data: { turbo_frame: "modal" }) do
+                  i.ph-fill.ph-arrow-fat-right
+                  = t("racing.racehorses.status.enter")
+              - else
+                span.badge.badge-error
+                  = t("racing.racehorses.status.cannot_enter")
           - else
-            - if entry.rank <= Config::Racing.entry_limit_overall || last_day
-              - if horse.manager == Current.stable
-                - if entry_policy.new? && entry_policy.create? && race.entries_open? && !Racing::RaceEntry.exists?(horse:, date: race.date)
-                  = render Ui::ButtonizedLink::Component.new(url: new_racing_race_entry_option_path(race, horse: horse.id), size: :small, data: { turbo_frame: "modal" }) do
-                    i.ph-fill.ph-arrow-fat-right
-                    = t("racing.racehorses.status.enter")
-                - else
-                  span.badge.badge-error
-                    = t("racing.racehorses.status.cannot_enter")
-            - else
-              .tooltip.mr-2.text-lg data-tip=t(".wait_for_deadline", date: race.entry_deadline)
-                i.ph.ph-clock.text-warning
+            .tooltip.mr-2.text-lg data-tip=t(".wait_for_deadline", date: race.entry_deadline)
+              i.ph.ph-clock.text-warning
 
     - if max_rank < 20 && qualified_class == Racing::BreedersCupPotentialEntry
       - Racing::BreedersCupPotentialEntry.where(race:).includes(:horse).game_owned.ordered.limit(20 - max_rank).each do |entry|
@@ -54,7 +54,7 @@ table.table.table-zebra.sortable.n-last.asc
         tr
           td class="text-#{horse.gender}"
             = link_to horse.name, horse_path(horse), data: { turbo_frame: "_top" }
-          td= t("racing.breeders_cup_qualifiers.qualifier.age", age: horse.age)
-          td= entry.record
-          td= max_rank.ordinalize
-          td= t(".game_owned", stable: Config::Game.stable)
+          td = t("racing.breeders_cup_qualifiers.qualifier.age", age: horse.age)
+          td = entry.record
+          td = max_rank.ordinalize
+          td = t(".game_owned", stable: Config::Game.stable)

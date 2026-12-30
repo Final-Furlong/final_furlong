@@ -3,7 +3,7 @@
                                                    { name: t(".title"), href: "#" }])
 
 .header
-  h1= t(".title")
+  h1 = t(".title")
 
 = turbo_frame_tag @user do
   = render "form", form: @user_form, url: users_path

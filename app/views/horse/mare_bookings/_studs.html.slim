@@ -12,54 +12,56 @@ ruby:
   applied_studs = Horses::Horse::Stud.joins(:breedings).merge(Horses::Breeding.not_denied.current_year.where(mare:)).order(name: :asc)
   famous_stud_voting = Notifications::Breeding::Stud::FamousStudVotingEndedNotification.exists? || Notifications::Breeding::Stud::FamousStudVotingNotification.exists?
 
-p.text-center.font-bold= t(".available_studs")
+p.text-center.font-bold = t(".available_studs")
 .card.card-border.bg-base-100.w-full.px-2.mt-4
   .card-body.p-0.gap-0
     .collapse.collapse-arrow.collapse-open.bg-base-100.border-base-content/50.border.border-1.rounded-md
       input type="checkbox"
       .collapse-title.font-semibold.font-medium
-        p.text-center= t(".by_approval_status")
+        p.text-center = t(".by_approval_status")
       .collapse-content.text-sm.border-t-1.border-base-content/40
-        div data={ controller: 'mare-booking', 'mare-booking-booking-url-value' => horse_mare_bookings_pick_date_path(mare, stud_id: 'x') }
-          = form_with model: new_booking, url: '#', data: { 'mare-booking-target': 'form' } do |f|
+        div data={ "controller" => "mare-booking", "mare-booking-booking-url-value" => horse_mare_bookings_pick_date_path(mare, stud_id: "x") }
+          = form_with model: new_booking, url: "#", data: { "mare-booking-target": "form" } do |f|
             table.table-responsive.w-full.mt-2
               tbody
                 tr
-                  td= t("common.text.no")
+                  td = t("common.text.no")
                   td
-                    - query = Horses::Horse::Stud.active.joins(:stud_options).includes(:stud_options, :manager).stud_available_for_stable(Current.stable).merge(Horses::Stud::StallionOption.no_approval)
-                    - query = query.merge(Horses::Horse::Stud.not_famous_stud) if famous_stud_voting
-                    - query = query.order(name: :asc)
-                    - query2 = Horses::Horse::Stud.active.joins(:stud_options).includes(:stud_options, :manager).merge(Horses::Stud::StallionOption.bookings_available).managed_by(Current.stable)
-                    - query2 = query2.merge(Horses::Horse::Stud.not_famous_stud) if famous_stud_voting
-                    - query2 = query2.order(name: :asc)
-                    - no_approval_studs = (query.to_a + query2.to_a - applied_studs.to_a).uniq.sort_by { |stud| stud.name }
-                    = f.collection_select :stud_id, no_approval_studs, :id, :name_with_owner_fee, { prompt: t(".select_stud") }, { class: "select w-full", disabled: query.size.zero?, data: { action: 'change->mare-booking#loadPickDateButton', 'mare-booking-target' => 'stud' } }
+                    ruby:
+                      query = Horses::Horse::Stud.active.joins(:stud_options).includes(:stud_options, :manager).stud_available_for_stable(Current.stable).merge(Horses::Stud::StallionOption.no_approval)
+                      query = query.merge(Horses::Horse::Stud.not_famous_stud) if famous_stud_voting
+                      query = query.order(name: :asc)
+                      query2 = Horses::Horse::Stud.active.joins(:stud_options).includes(:stud_options, :manager).merge(Horses::Stud::StallionOption.bookings_available).managed_by(Current.stable)
+                      query2 = query2.merge(Horses::Horse::Stud.not_famous_stud) if famous_stud_voting
+                      query2 = query2.order(name: :asc)
+                      no_approval_studs = (query.to_a + query2.to_a - applied_studs.to_a).uniq.sort_by { |stud| stud.name }
+                    = f.collection_select :stud_id, no_approval_studs, :id, :name_with_owner_fee, { prompt: t(".select_stud") }, { class: "select w-full", disabled: query.size.zero?, data: { action: "change->mare-booking#loadPickDateButton", "mare-booking-target": "stud" } }
                   td
                     = turbo_frame_tag "pick-date-button" do
-                      = f.button t(".pick_date"), class: 'btn btn-disabled btn-outline ml-4'
+                      = f.button t(".pick_date"), class: "btn btn-disabled btn-outline ml-4"
                 tr
-                  td= t("common.text.yes")
+                  td = t("common.text.yes")
                   td.pt-4
                     - query = Horses::Horse::Stud.active.joins(:stud_options).includes(:stud_options, :manager).stud_available_for_stable(Current.stable).merge(Horses::Stud::StallionOption.approval).order(name: :asc)
                     - approval_studs = query.to_a.reject { |stud| no_approval_studs.include?(stud) || applied_studs.include?(stud) }
-                    = f.collection_select :stud_id, approval_studs, :id, :name_with_owner_fee, { prompt: t(".select_stud") }, { class: "select w-full", disabled: query.size.zero?, data: { action: 'change->mare-booking#loadRequestBookingButton', 'mare-booking-target' => 'requestStud' } }
+                    = f.collection_select :stud_id, approval_studs, :id, :name_with_owner_fee, { prompt: t(".select_stud") }, { class: "select w-full", disabled: query.size.zero?, data: { action: "change->mare-booking#loadRequestBookingButton", "mare-booking-target": "requestStud" } }
                   td
                     = turbo_frame_tag "request-booking-button" do
-                      = f.button t(".request_slot"), class: 'btn btn-disabled btn-outline ml-4'
+                      = f.button t(".request_slot"), class: "btn btn-disabled btn-outline ml-4"
     .collapse.collapse-arrow.collapse-open.bg-base-100.border-base-content/50.border.border-1.rounded-md
       input type="checkbox"
       .collapse-title.font-semibold.font-medium
-        span= t(".by_breed_date")
+        span = t(".by_breed_date")
       .collapse-content.text-sm.border-t-1.border-base-content/40
-        div data={ controller: 'mare-booking', 'mare-booking-booking-url-value' => slot_row_horse_mare_bookings_path(mare, ':stud_id', ':slot_id') }
+        div data={ "controller" => "mare-booking", "mare-booking-booking-url-value" => slot_row_horse_mare_bookings_path(mare, ":stud_id", ":slot_id") }
           table.table-responsive.w-full.mt-2
             tbody
               - Breeding::Slot.ordered.each do |slot|
-                - next if slot.month < Date.current.month
-                - next if slot.month == Date.current.month && slot.end_day < Date.current.day
-                - next if raced_this_year && slot.month < min_breed_date.month
-                - next if raced_this_year && slot.month == min_breed_date.month && slot.end_day < min_breed_date.day
-                - next if foaled_this_year && slot.month < min_breed_date.month
-                - next if foaled_this_year && slot.month == min_breed_date.month && slot.end_day < min_breed_date.day
+                ruby:
+                  next if slot.month < Date.current.month
+                  next if slot.month == Date.current.month && slot.end_day < Date.current.day
+                  next if raced_this_year && slot.month < min_breed_date.month
+                  next if raced_this_year && slot.month == min_breed_date.month && slot.end_day < min_breed_date.day
+                  next if foaled_this_year && slot.month < min_breed_date.month
+                  next if foaled_this_year && slot.month == min_breed_date.month && slot.end_day < min_breed_date.day
                 = render "horse/mare_bookings/stud_slot_table_row", mare:, slot:, new_booking:, exclude_studs: applied_studs

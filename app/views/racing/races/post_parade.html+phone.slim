@@ -5,14 +5,14 @@
 
 - if @races.empty?
   h4.text-muted.text-center.my-2
-    small= t(".no_races")
+    small = t(".no_races")
 - else
   - claiming_race = Racing::RaceSchedule.by_type("claiming").exists?(date: @date)
-  - if claiming_race && !Racing::Claim.joins(entry: :race).where(entry: { race: @races }, claimer: Current.stable).exists?
+  - if claiming_race && !Racing::Claim.joins(entry: :race).exists?(entry: { race: @races }, claimer: Current.stable)
     .text-left.mb-4
-      p= t(".claim_limit")
-      p= t(".claim_success")
-      p= t(".claim_failure")
+      p = t(".claim_limit")
+      p = t(".claim_success")
+      p = t(".claim_failure")
   = turbo_frame_tag "race_list" do
     = render partial: "post_parade_race", collection: @races, as: :race
 

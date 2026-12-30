@@ -9,16 +9,16 @@
     .px-2.flex.gap-2.justify-center.uppercase#timer data-controller="countdown" data-countdown-time-value=time
       div
         .bg-neutral.text-neutral-content.px-6.py-1.text-xl.shadow-md.rounded-l-lg#days data-countdown-target="days"
-        small.px-4= t(".days")
+        small.px-4 = t(".days")
       div
         .bg-neutral.text-neutral-content.px-6.py-1.text-xl.shadow-md#hours data-countdown-target="hours"
-        small.px-4= t(".hours")
+        small.px-4 = t(".hours")
       div
         .bg-neutral.text-neutral-content.px-6.py-1.text-xl.shadow-md#minutes data-countdown-target="minutes"
-        small.px-4= t(".minutes")
+        small.px-4 = t(".minutes")
       div
         .bg-neutral.text-neutral-content.px-6.py-1.text-xl.shadow-md.rounded-r-lg#seconds data-countdown-target="seconds"
-        small.px-4= t(".seconds")
+        small.px-4 = t(".seconds")
 
 .flex.items-center.justify-center.mb-2
   .w-full.px-2.py-1.my-2.mt-0.text-yellow-800.border.border-yellow-300.bg-yellow-50.rounded-lg[
@@ -33,7 +33,7 @@
         br
         - if @auction.spending_cap_per_stable.to_i.positive?
           - limit = Game::MoneyFormatter.new(@auction.spending_cap_per_stable).to_s
-          = t(".spending_limit", limit: )
+          = t(".spending_limit", limit:)
         - else
           = t(".no_spending_limit")
 

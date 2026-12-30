@@ -5,7 +5,7 @@
       .collapse.collapse-open.bg-base-100
         input type="checkbox" aria-label=t(".title")
         .collapse-title.font-semibold.font-medium
-          p.font-bold.text-center= t(".title")
+          p.font-bold.text-center = t(".title")
         .collapse-content.text-sm.border-t-1.border-base-content/40.p-2
           - if Game::EclipseAward.exists?(category: %w[stable breeder], awardable: stable)
             table.table.table-responsive
@@ -13,21 +13,19 @@
                 th.text-center colspan=2 = t(".eclipse_awards")
               - if Game::EclipseAward.exists?(category: "stable", awardable: stable)
                 tr
-                  td= t(".stable_of_the_year")
+                  td = t(".stable_of_the_year")
                   td
-                    - years = Game::EclipseAward.where(category: "stable", awardable: stable).order(year: :asc).pluck(:year)
-                    = years.map(&:to_s).join(', ')
+                    = Game::EclipseAward.where(category: "stable", awardable: stable).order(year: :asc).pluck(:year).join(", ")
               - if Game::EclipseAward.exists?(category: "breeder", awardable: stable)
                 tr
-                  td= t(".breeder_of_the_year")
+                  td = t(".breeder_of_the_year")
                   td
-                    - years = Game::EclipseAward.where(category: "breeder", awardable: stable).order(year: :asc).pluck(:year)
-                    = years.map(&:to_s).join(', ')
+                    = Game::EclipseAward.where(category: "breeder", awardable: stable).order(year: :asc).pluck(:year).join(", ")
           - if Racing::BreedersSeriesStableStanding.exists?(breeder_id: stable.id)
             - series = []
-            - Racing::BreedersSeriesStableStanding.where(breeder_id: stable.id).each do |standing|
+            - Racing::BreedersSeriesStableStanding.where(breeder_id: stable.id).find_each do |standing|
               - total = Racing::BreedersSeriesStableStanding.where(year: standing.year).count
-              - rank = Racing::BreedersSeriesStableStanding.where(year: standing.year).where('points > ?', standing.points).count
+              - rank = Racing::BreedersSeriesStableStanding.where(year: standing.year).where("points > ?", standing.points).count
               - if rank <= 2 && total >= 4
                 - series << { series: standing, rank: rank + 1, total: }
             - if series.any?
@@ -38,4 +36,4 @@
                       = t(".breeders_series_title", count: series.size)
                     .collapse-content.text-sm
                       - series.each do |standing|
-                        p= t(".breeders_series", year: standing[:series].year, rank: standing[:rank].ordinalize, total: standing[:total])
+                        p = t(".breeders_series", year: standing[:series].year, rank: standing[:rank].ordinalize, total: standing[:total])

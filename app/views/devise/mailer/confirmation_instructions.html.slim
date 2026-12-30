@@ -1,6 +1,6 @@
-p= t(".greeting", recipient: @email)
+p = t(".greeting", recipient: @email)
 
-p= t(".instruction")
+p = t(".instruction")
 
 p
   = render Ui::Link::Component.new(url: confirmation_url(@resource, confirmation_token: @token)) do

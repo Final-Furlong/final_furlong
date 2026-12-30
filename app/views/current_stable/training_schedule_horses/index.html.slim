@@ -11,9 +11,9 @@ hr.my-2
     table.table.table-responsive.table-zebra.table-sm.sortable.n-last
       thead
         tr
-          td= t(".horse")
-          td= t(".age_gender")
-          td= t("common.actions.title")
+          td = t(".horse")
+          td = t(".age_gender")
+          td = t("common.actions.title")
       tbody id="horse-list"
         = render partial: "schedule_horse", collection: horses.includes(:training_schedule), as: :horse, locals: { schedule: }
   = render_load_more(@pagy)

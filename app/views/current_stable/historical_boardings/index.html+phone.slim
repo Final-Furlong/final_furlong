@@ -1,6 +1,6 @@
 = turbo_frame_tag "#{Current.stable.slug}-boarding-history" do
   - if @boardings.blank?
-    p= t("current_stable.boardings.index.no_boardings")
+    p = t("current_stable.boardings.index.no_boardings")
   - else
     .mx-auto.overflow-x-auto.w-full
       = turbo_frame_tag "boarding-list" do

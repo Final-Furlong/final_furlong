@@ -1,4 +1,4 @@
-= turbo_stream.append  "horse-list" do
+= turbo_stream.append "horse-list" do
   = render partial: "horse", collection: @horses, as: :horse
 
 = render "shared/loading", pagy: @pagy, tag: "training-summary-load-more"
