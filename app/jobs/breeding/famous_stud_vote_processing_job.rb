@@ -11,13 +11,13 @@ class Breeding::FamousStudVoteProcessingJob < ApplicationJob
       Config::Game.famous_stud_count
     end
     top_studs = results.slice(0, needed_studs)
-    other_studs = results.slice(needed_studs + 1, 1_000)
+    other_studs = results.slice(needed_studs, 1_000)
     min_vote = top_studs.last.last
     count = results.count { |item| item[1] >= min_vote }
     delete_notifications
     ties = if count > Config::Game.famous_stud_count
       # do tie-breaker vote
-      top_studs.select { |item| item[1] == min_vote }
+      results.select { |item| item[1] == min_vote }
     else
       []
     end
@@ -38,7 +38,9 @@ class Breeding::FamousStudVoteProcessingJob < ApplicationJob
       end
     end
     other_studs.each do |stud|
-      if stud.first.first == "Horses::Horse"
+      if ties.include?(stud)
+        tied_studs << stud.first.first.constantize.find(stud.first.last).name
+      elsif stud.first.first == "Horses::Horse"
         removed_studs << stud.first.last
         this_stud = stud.first.first.constantize.find(stud.first.last)
         this_stud.update(state: "retired")

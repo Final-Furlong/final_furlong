@@ -1,5 +1,5 @@
 ruby:
-  count = @tie_breaker ? Config::Game.famous_stud_count - Horses::Horse::Stud.where(state: "active").where.not(name: @stud_names).where.associated(:famous_stud).count : Config::Game.famous_stud_count
+  count = @tie_breaker ? Config::Game.famous_stud_count - Horses::Horse::Stud.where(state: "active").where.not(name: @stud_names).where.associated(:famous_stud).distinct.select(:name).count : Config::Game.famous_stud_count
   date = @tie_breaker ? l(@deadline) : Date.new(Date.current.year, 12, 31)
 
 - content_for :breadcrumbs do
