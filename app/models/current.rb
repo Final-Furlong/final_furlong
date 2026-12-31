@@ -6,6 +6,8 @@ class Current < ActiveSupport::CurrentAttributes
 
   def user=(user)
     super
+    return if user.blank?
+
     self.stable = user.stable
     Time.zone = user.setting&.time_zone if user.setting&.time_zone
   end
