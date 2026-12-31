@@ -184,6 +184,9 @@ en:
         title: Horses
       update:
         success: "%{name} was successfully updated."
+    jockey_assignments:
+      create:
+        success: Successfully queued jockey assignments
     leases:
       index:
         title: Leased Horses
@@ -342,6 +345,7 @@ en:
     training_summaries:
       filters:
         age: Age(s)
+        assign_jockey_text: Check this to enable auto-assigning jockeys
         days_since_last_shipment: Days Since Last Shipment
         energy: Energy (Max/Min)
         entered_to_race: Entered to Race
@@ -381,6 +385,7 @@ en:
           zero: No BS Qualified Horses
       show:
         age: Age
+        assign_jockeys: Assign Jockeys
         energy: Energy
         fitness: Fitness
         gender: Gender

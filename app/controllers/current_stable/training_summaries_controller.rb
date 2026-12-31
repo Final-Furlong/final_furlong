@@ -21,10 +21,9 @@ module CurrentStable
       if params.dig(:q, :missing_training_schedule) == "true"
         @query = @query.where.missing(:training_schedule)
       end
-      if params.dig(:q, :missing_jockey_choices) == "true"
-        @query = @query.joins(:race_options).where(race_options: { first_jockey_id: nil })
-      end
-      @query = if params.dig(:q, :resting_from_racing) == "true"
+      @query = if params.dig(:q, :missing_jockey_choices) == "true"
+        @query.joins(:race_options).where(race_options: { first_jockey_id: nil })
+      elsif params.dig(:q, :resting_from_racing) == "true"
         @query.joins(:race_options).where.not(race_options: { rest_date_for_racing: nil })
       else
         @query.joins(:race_options).where(race_options: { rest_date_for_racing: nil })
