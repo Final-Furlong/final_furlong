@@ -14,6 +14,12 @@ module BreedRankable
       "#{breed_ranking.titleize} (#{breed_ranking_points})"
     end
 
+    def breed_ranking_badge
+      return {} if breed_ranking.blank?
+
+      { rank: breed_ranking.downcase, abbr: breed_ranking[0].capitalize, points: breed_ranking_points }
+    end
+
     def breed_ranking_abbr
       return "" if breed_ranking.blank?
 
