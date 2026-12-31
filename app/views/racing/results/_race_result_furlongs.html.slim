@@ -87,17 +87,18 @@ ruby:
         .collapse-content.text-sm
           - winner.fractions.split("|").each do |fraction|
             p = fraction
-    .collapse.bg-base-100.border-base-content/50.border.border-1.rounded-none
-      input type="checkbox"
-      .collapse-title.font-semibold.font-medium
-        span = t("racing.results.injuries")
-        - injuries.each do |injury|
-          span.float-right.text-sm
-            = injury.horse.name
-            = " - "
-            = t("horse.injuries.#{injury.injury_type.downcase.underscore}")
-            - if injury.leg
-              = " (#{injury.leg})"
+    - if (injuries = Horses::HistoricalInjury.where(date: race.date, horse: race.horses.select(:horse_id))).present?
+      .collapse.bg-base-100.border-base-content/50.border.border-1.rounded-none
+        input type="checkbox"
+        .collapse-title.font-semibold.font-medium
+          span = t("racing.results.injuries")
+          - injuries.each do |injury|
+            span.float-right.text-sm
+              = injury.horse.name
+              = " - "
+              = t("horse.injuries.#{injury.injury_type.downcase.underscore}")
+              - if injury.leg
+                = " (#{injury.leg})"
 .hidden.mx-auto.overflow-x-auto.rounded-md.w-full.sm:block
   .table-responsive-md
     table.table.table-responsive.table-zebra.table-sm.sortable.asc.n-last

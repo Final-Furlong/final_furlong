@@ -10,6 +10,7 @@ module Racing
 
     retry_on HTTParty::NetworkError
     retry_on RaceRunError
+    retry_on TypeError
 
     good_job_concurrency_rule(
       label: -> { "race-run-#{arguments.first[:date]}-#{arguments.first[:number]}" },
