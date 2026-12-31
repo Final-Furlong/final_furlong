@@ -5548,49 +5548,6 @@ ALTER SEQUENCE public.horse_appearances_id_seq OWNED BY public.horse_appearances
 
 
 --
--- Name: horse_attributes; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.horse_attributes (
-    id bigint NOT NULL,
-    track_record character varying DEFAULT 'Unraced'::character varying NOT NULL,
-    title character varying,
-    breeding_record public.breed_record DEFAULT 'none'::public.breed_record NOT NULL,
-    dosage_text character varying,
-    string character varying,
-    horse_id bigint NOT NULL,
-    created_at timestamp(6) with time zone NOT NULL,
-    updated_at timestamp(6) with time zone NOT NULL
-);
-
-
---
--- Name: COLUMN horse_attributes.breeding_record; Type: COMMENT; Schema: public; Owner: -
---
-
-COMMENT ON COLUMN public.horse_attributes.breeding_record IS 'none, bronze, silver, gold, platinum';
-
-
---
--- Name: horse_attributes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.horse_attributes_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: horse_attributes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.horse_attributes_id_seq OWNED BY public.horse_attributes.id;
-
-
---
 -- Name: horse_comments; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -8366,13 +8323,6 @@ ALTER TABLE ONLY public.horse_appearances ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
--- Name: horse_attributes id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.horse_attributes ALTER COLUMN id SET DEFAULT nextval('public.horse_attributes_id_seq'::regclass);
-
-
---
 -- Name: horse_comments id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -9025,14 +8975,6 @@ ALTER TABLE ONLY public.historical_injuries
 
 ALTER TABLE ONLY public.horse_appearances
     ADD CONSTRAINT horse_appearances_pkey PRIMARY KEY (id);
-
-
---
--- Name: horse_attributes horse_attributes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.horse_attributes
-    ADD CONSTRAINT horse_attributes_pkey PRIMARY KEY (id);
 
 
 --
@@ -12159,13 +12101,6 @@ CREATE UNIQUE INDEX index_horse_appearances_on_horse_id ON public.horse_appearan
 
 
 --
--- Name: index_horse_attributes_on_horse_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_horse_attributes_on_horse_id ON public.horse_attributes USING btree (horse_id);
-
-
---
 -- Name: index_horse_comments_on_horse_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -14898,14 +14833,6 @@ ALTER TABLE ONLY public.auction_bids
 
 
 --
--- Name: horse_attributes fk_rails_a783c29acc; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.horse_attributes
-    ADD CONSTRAINT fk_rails_a783c29acc FOREIGN KEY (horse_id) REFERENCES public.horses(id) ON UPDATE CASCADE ON DELETE CASCADE;
-
-
---
 -- Name: race_options fk_rails_a899329ee8; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -15328,6 +15255,7 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231215722'),
 ('20261231110407'),
 ('20261228182226'),
 ('20261228115704'),

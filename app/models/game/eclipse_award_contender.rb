@@ -19,8 +19,8 @@ module Game
              ON #{table_name}.awardable_id = #{klass.table_name}.id")
         .where(awardable_type: klass.name)
     }
-    scope :awardable_horse, ->(value) { where(awardable_id: id, awardable_type: "Horses::Horse") }
-    scope :awardable_stable, ->(value) { where(awardable_id: id, awardable_type: "Account::Stable") }
+    scope :awardable_horse, ->(id) { where(awardable_id: id, awardable_type: "Horses::Horse") }
+    scope :awardable_stable, ->(id) { where(awardable_id: id, awardable_type: "Account::Stable") }
     scope :voting_ended, -> { where(voting_ends_at: ...Time.current) }
 
     delegate :name, to: :awardable, prefix: true
