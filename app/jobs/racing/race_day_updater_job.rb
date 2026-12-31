@@ -43,6 +43,36 @@ class Racing::RaceDayUpdaterJob < ApplicationJob
     Horses::Horse::Racehorse.joins(:racehorse_metadata).where(racehorse_metadata: { next_entry_date: nil }).where.missing(:race_entries).where.missing(:future_race_entries).find_each do |horse|
       horse.racehorse_metadata.update(next_entry_date: nil)
     end
+
+    # delete stuff for non-racehorses
+    Racing::RaceOption.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::RaceOption.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Workouts::Activity.joins(:workout).where(workout: Workouts::Workout.joins(:horse).where.not(horse: { state: "active" })).delete_all
+    Workouts::Activity.joins(:workout).where(workout: Workouts::Workout.where.not(horse_id: Horses::Horse::Racehorse.select(:id))).delete_all
+    Workouts::Workout.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Workouts::Workout.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Workouts::Stat.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Workouts::Stat.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Workouts::JumpTrial.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Workouts::JumpTrial.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::TrainingScheduleHorse.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::TrainingScheduleHorse.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::TrainingScheduleHorse.counter_culture_fix_counts
+    Horses::Racehorse::Boarding.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Horses::Racehorse::Boarding.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::RaceEntry.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::RaceEntry.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::FutureRaceEntry.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::FutureRaceEntry.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::HorseJockeyRelationship.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::HorseJockeyRelationship.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::RacehorseMetadata.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::RacehorseMetadata.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::BreedersCupNomination.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::BreedersCupNomination.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+    Racing::SupplementalBreedersCupNomination.joins(:horse).where.not(horse: { state: "active" }).delete_all
+    Racing::SupplementalBreedersCupNomination.where.not(horse_id: Horses::Horse::Racehorse.select(:id)).delete_all
+
     result[:new_jumpers] = swapped_to_sc
     store_job_info(outcome: result)
   end
