@@ -229,3 +229,4 @@ ActiveRecordDoctor.configure do
       "idx_on_horse_id_first_jockey_id_second_jockey_id_th_b7c0ac41cd"
     ]
 end
+

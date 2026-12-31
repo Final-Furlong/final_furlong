@@ -2,6 +2,8 @@ module Horses
   class Horse::Broodmare < Horse
     friendly_id :name_and_foal_status, use: [:slugged, :finders, :history]
 
+    delegate :breed_ranking_string, :breed_ranking_badge, to: :foal_record, allow_nil: true
+
     has_many :foals, class_name: "Horses::Horse", inverse_of: :dam, dependent: :nullify
     has_one :last_broodmare_shipment, -> { order(departure_date: :desc) }, class_name: "Horses::Broodmare::Shipment", inverse_of: :horse, dependent: :delete
     has_many :shipments, class_name: "Horses::Broodmare::Shipment", inverse_of: :horse, dependent: :delete_all
@@ -24,10 +26,6 @@ module Horses
 
     def die(date: Date.current)
       Horses::Broodmare::Death.new(horse: self, date:).run
-    end
-
-    def breed_ranking_string
-      foal_record&.breed_ranking_string
     end
 
     def current_location

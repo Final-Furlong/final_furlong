@@ -5,19 +5,20 @@ class GenerateHorseImageService < ApplicationService
 
   attr_reader :appearance
 
-  def call(horse_id:, max_height: Config::Horses.image_height, max_width: Config::Horses.image_width)
+  def call(horse_id:, max_height: Config::Horses.image_height, max_width: Config::Horses.image_width, include_background: true)
     horse = Horses::Horse.includes(:appearance).find(horse_id)
     @appearance = horse.appearance
 
-    raise "background missing!" unless File.exist?(background_image)
-    raise "background wrong!" unless FastImage.size(background_image).first == 1000
+    raise "background missing!" if include_background && !File.exist?(background_image)
+    raise "background wrong!" if include_background && FastImage.size(background_image).first != 1000
     raise "body missing!" unless File.exist?(body_image)
     raise "body wrong!" unless FastImage.size(body_image).first == 1000
-    horse_image = ImageProcessing::Vips
-      .source(background_image)
-      .composite(body_image, mode: "over")
-      .convert("jpeg")
-      .saver(quality: 75)
+    horse_image = if include_background
+      ImageProcessing::Vips.source(background_image).composite(body_image, mode: "over").convert("jpeg")
+    else
+      ImageProcessing::Vips.source(body_image)
+    end
+    horse_image = horse_image.saver(quality: 75)
     all_markings.each do |body_part, image|
       raise leg_marking_image(body_part, image).inspect unless File.exist?(leg_marking_image(body_part, image))
       raise "leg #{appearance.gender} #{appearance.color} #{body_part} #{image} wrong!" unless FastImage.size(leg_marking_image(body_part, image)).first == 1000
