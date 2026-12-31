@@ -865,20 +865,6 @@ en:
     switch_to_jumps:
       confirm: Are you sure you want to switch %{name} to steeplechase racing? This cannot be un-done.
       confirm_title: Switch to SC
-    titles:
-      abbr:
-        final_furlong: FFCh.
-        grand: GCh.
-        international: ICh.
-        national: NCh.
-        normal: Ch.
-        world: WCh.
-      final_furlong: Final Furlong Champion
-      grand: Grand Champion
-      international: International Champion
-      national: National Champion
-      normal: Champion
-      world: World Champion
     top_win_abbr_a: Allowance Winner
     top_win_abbr_c: Claiming Winner
     top_win_abbr_g1: Grade 1 Stakes Winner
