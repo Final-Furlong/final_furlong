@@ -6,10 +6,10 @@ module Horses::Horse::Appearable
   included do
     delegate :gender, to: :horse
 
-    def image(max_width: 500, max_height: 500)
+    def image(max_width: 500, max_height: 500, include_background: true)
       return @image if @image
 
-      result = GenerateHorseImageService.call(horse_id: horse.id, max_height:, max_width:)
+      result = GenerateHorseImageService.call(horse_id: horse.id, max_height:, max_width:, include_background:)
       if result.success?
         @image = result.payload
       else

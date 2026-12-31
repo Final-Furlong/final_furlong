@@ -2,6 +2,8 @@ module Horses
   class Horse::Stud < Horse
     friendly_id :name_and_foal_status, use: [:slugged, :finders, :history]
 
+    delegate :breed_ranking_string, :breed_ranking_badge, to: :foal_record, allow_nil: true
+
     has_one :famous_stud, class_name: "Horses::Stud::FamousStud", foreign_key: :horse_id, inverse_of: :horse, dependent: :delete
     has_many :foals, class_name: "Horses::Horse", inverse_of: :sire, dependent: :nullify
     has_many :breedings, class_name: "Horses::Breeding", inverse_of: :stud, dependent: :delete_all
@@ -21,10 +23,6 @@ module Horses
 
       key = retired? ? "retired_stud" : "stud"
       I18n.t("horses.statuses.#{key}")
-    end
-
-    def breed_ranking_string
-      foal_record&.breed_ranking_string
     end
 
     def retire
