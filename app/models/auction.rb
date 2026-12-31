@@ -138,8 +138,8 @@ class Auction < ApplicationRecord
     else
       paginated_horses = horses.send(type.to_sym)
     end
-    paginated_horses.includes(winning_bid: :bidder, horse: [:owner, :sire, :dam,
-      :lifetime_race_record, :surface_race_record])
+    paginated_horses.includes(winning_bid: :bidder, horse: [:owner, :lifetime_race_record, :surface_race_record,
+      sire: :foal_record, dam: :foal_record])
       .order("horses.name": :asc, "horses.id": :asc)
   end
 

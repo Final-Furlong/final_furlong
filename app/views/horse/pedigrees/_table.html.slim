@@ -5,40 +5,136 @@
     tbody
       tr
         td.border-1 rowspan=4 class=horse.gender
+          - if horse.appearance
+            - data = Base64.encode64(File.read(horse.appearance.image(max_width: 300, max_height: 300, include_background: false)))
+            - image_alt = horse.slug.presence || horse.public_id
+            img src="data:image/png;base64,#{data}" alt=image_alt width=300
           = horse.name_with_title
           - horse.lifetime_race_record&.surface_icons&.map do |icon|
             .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
               span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          - if (horse.broodmare? || horse.stud?) && (badge = horse.breed_ranking_badge).present?
+            .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+              span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+          br/
+          em = horse.lifetime_race_record&.pedigree_text || t("horse.unraced")
+          - if (abbr = horse.lifetime_race_record&.top_win_abbr).present?
+            .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+              span.badge.badge-outline.badge-sm.ml-1 = abbr
         td.stallion.border-1 rowspan=2
+          - if horse.sire&.appearance
+            - data = Base64.encode64(File.read(horse.sire.appearance.image(max_width: 100, max_height: 100, include_background: false)))
+            - image_alt = horse.sire.slug.presence || t("common.horse")
+            img src="data:image/png;base64,#{data}" alt=image_alt width=100
           = pedigree.sire_display(tag: true, include_title: true, target: "_top")
           - horse.sire&.lifetime_race_record&.surface_icons&.map do |icon|
             .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
               span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          - if (badge = horse.sire&.breed_ranking_badge).present?
+            .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+              span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+          br/
+          em = horse.sire&.lifetime_race_record&.pedigree_text || t("horse.unraced")
+          - if (abbr = horse.sire&.lifetime_race_record&.top_win_abbr).present?
+            .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+              span.badge.badge-outline.badge-sm.ml-1 = abbr
         td.stallion.border-1
-          = pedigree.sire_sire_display(tag: true, include_title: true, target: "_top")
-          - horse.sire&.sire&.lifetime_race_record&.surface_icons&.map do |icon|
-            .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
-              span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          .flex
+            .flex-none
+              - if horse.sire&.sire&.appearance
+                - data = Base64.encode64(File.read(horse.sire.sire.appearance.image(max_width: 50, max_height: 50, include_background: false)))
+                - image_alt = horse.sire.sire.slug.presence || t("common.horse")
+                img src="data:image/png;base64,#{data}" alt=image_alt class="items-center mr-2"
+            .flex-1
+              = pedigree.sire_sire_display(tag: true, include_title: true, target: "_top")
+              - horse.sire&.sire&.lifetime_race_record&.surface_icons&.map do |icon|
+                .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
+                  span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+              - if (badge = horse.sire&.sire&.breed_ranking_badge).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+                  span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+              br/
+              em = horse.sire&.sire&.lifetime_race_record&.pedigree_text || t("horse.unraced")
+              - if (abbr = horse.sire&.sire&.lifetime_race_record&.top_win_abbr).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+                  span.badge.badge-outline.badge-sm.ml-1 = abbr
       tr
         td.mare.border-1
-          = pedigree.sire_dam_display(tag: true, include_title: true, target: "_top")
-          - horse.sire&.dam&.lifetime_race_record&.surface_icons&.map do |icon|
-            .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
-              span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          .flex
+            .flex-none
+              - if horse.sire&.dam&.appearance
+                - data = Base64.encode64(File.read(horse.sire.dam.appearance.image(max_width: 50, max_height: 50, include_background: false)))
+                - image_alt = horse.sire.dam.slug.presence || t("common.horse")
+                img src="data:image/png;base64,#{data}" alt=image_alt class="items-center mr-2"
+            .flex-1
+              = pedigree.sire_dam_display(tag: true, include_title: true, target: "_top")
+              - horse.sire&.dam&.lifetime_race_record&.surface_icons&.map do |icon|
+                .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
+                  span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+              - if (badge = horse.sire&.dam&.breed_ranking_badge).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+                  span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+              br/
+              em = horse.sire&.dam&.lifetime_race_record&.pedigree_text || t("horse.unraced")
+              - if (abbr = horse.sire&.dam&.lifetime_race_record&.top_win_abbr).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+                  span.badge.badge-outline.badge-sm.ml-1 = abbr
       tr
         td.mare.border-1 rowspan=2
+          - if horse.dam&.appearance
+            - data = Base64.encode64(File.read(horse.dam.appearance.image(max_width: 100, max_height: 100, include_background: false)))
+            - image_alt = horse.dam.slug.presence || t("common.horse")
+          img src="data:image/png;base64,#{data}" alt=image_alt width=100
           = pedigree.dam_display(tag: true, include_title: true, target: "_top")
           - horse.dam&.lifetime_race_record&.surface_icons&.map do |icon|
             .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
               span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          - if (badge = horse.dam&.breed_ranking_badge).present?
+            .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+              span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+          br/
+          em = horse.dam&.lifetime_race_record&.pedigree_text || t("horse.unraced")
+          - if (abbr = horse.dam&.lifetime_race_record&.top_win_abbr).present?
+            .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+              span.badge.badge-outline.badge-sm.ml-1 = abbr
         td.stallion.border-1
-          = pedigree.dam_sire_display(tag: true, include_title: true, target: "_top")
-          - horse.dam&.sire&.lifetime_race_record&.surface_icons&.map do |icon|
-            .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
-              span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          .flex
+            .flex-none
+              - if horse.dam&.sire&.appearance
+                - data = Base64.encode64(File.read(horse.dam.sire.appearance.image(max_width: 50, max_height: 50, include_background: false)))
+                - image_alt = horse.dam.sire.slug.presence || t("common.horse")
+                img src="data:image/png;base64,#{data}" alt=image_alt class="items-center mr-2"
+            .flex-1
+              = pedigree.dam_sire_display(tag: true, include_title: true, target: "_top")
+              - horse.dam&.sire&.lifetime_race_record&.surface_icons&.map do |icon|
+                .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
+                  span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+              - if (badge = horse.dam&.sire&.breed_ranking_badge).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+                  span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+              br/
+              em = horse.dam&.sire&.lifetime_race_record&.pedigree_text || t("horse.unraced")
+              - if (abbr = horse.dam&.sire&.lifetime_race_record&.top_win_abbr).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+                  span.badge.badge-outline.badge-sm.ml-1 = abbr
       tr
         td.mare.border-1
-          = pedigree.dam_dam_display(tag: true, include_title: true, target: "_top")
-          - horse.dam&.dam&.lifetime_race_record&.surface_icons&.map do |icon|
-            .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
-              span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+          .flex
+            .flex-none
+              - if horse.dam&.dam&.appearance
+                - data = Base64.encode64(File.read(horse.dam.dam.appearance.image(max_width: 50, max_height: 50, include_background: false)))
+                - image_alt = horse.dam.dam.slug.presence || t("common.horse")
+                img src="data:image/png;base64,#{data}" alt=image_alt class="items-center mr-2"
+            .flex-1
+              = pedigree.dam_dam_display(tag: true, include_title: true, target: "_top")
+              - horse.dam&.dam&.lifetime_race_record&.surface_icons&.map do |icon|
+                .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
+                  span.badge.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
+              - if (badge = horse.dam&.dam&.breed_ranking_badge).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+                  span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+              br/
+              em = horse.dam&.dam&.lifetime_race_record&.pedigree_text || t("horse.unraced")
+              - if (abbr = horse.dam&.dam&.lifetime_race_record&.top_win_abbr).present?
+                .tooltip.ml-2.text-lg data-tip=t("horse.top_win_abbr_#{abbr.downcase}")
+                  span.badge.badge-outline.badge-sm.ml-1 = abbr

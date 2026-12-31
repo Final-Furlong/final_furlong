@@ -3691,7 +3691,58 @@ CREATE MATERIALIZED VIEW public.lifetime_race_records AS
             WHEN (sum(earnings) > (2000000)::numeric) THEN ', Multi-Millionaire'::text
             WHEN (sum(earnings) >= (1000000)::numeric) THEN ', Millionaire'::text
             ELSE ''::text
-        END) AS description
+        END) AS description,
+    concat(
+        CASE
+            WHEN (EXISTS ( SELECT 1
+               FROM (public.race_result_horses rr
+                 JOIN public.race_results r ON ((rr.race_id = r.id)))
+              WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Grade 1'::public.race_grade)))) THEN 'G1'::text
+            ELSE
+            CASE
+                WHEN (EXISTS ( SELECT 1
+                   FROM (public.race_result_horses rr
+                     JOIN public.race_results r ON ((rr.race_id = r.id)))
+                  WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Grade 2'::public.race_grade)))) THEN 'G2'::text
+                ELSE
+                CASE
+                    WHEN (EXISTS ( SELECT 1
+                       FROM (public.race_result_horses rr
+                         JOIN public.race_results r ON ((rr.race_id = r.id)))
+                      WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Grade 3'::public.race_grade)))) THEN 'G3'::text
+                    ELSE
+                    CASE
+                        WHEN (EXISTS ( SELECT 1
+                           FROM (public.race_result_horses rr
+                             JOIN public.race_results r ON ((rr.race_id = r.id)))
+                          WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Ungraded'::public.race_grade)))) THEN 'U'::text
+                        ELSE
+                        CASE
+                            WHEN (EXISTS ( SELECT 1
+                               FROM (public.race_result_horses rr
+                                 JOIN public.race_results r ON ((rr.race_id = r.id)))
+                              WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND ((r.race_type)::text ~~* '%allowance'::text)))) THEN 'A'::text
+                            ELSE
+                            CASE
+                                WHEN (EXISTS ( SELECT 1
+                                   FROM (public.race_result_horses rr
+                                     JOIN public.race_results r ON ((rr.race_id = r.id)))
+                                  WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'claiming'::public.race_type)))) THEN 'C'::text
+                                ELSE
+                                CASE
+                                    WHEN ((sum(wins))::integer > 0) THEN 'M'::text
+                                    ELSE ''::text
+                                END
+                            END
+                        END
+                    END
+                END
+            END
+        END) AS top_win_abbr,
+        CASE
+            WHEN (sum(earnings) > (1000000)::numeric) THEN concat((round((sum(earnings) / (1000000)::numeric), 1))::text, 'M')
+            ELSE concat((round((sum(earnings) / (1000)::numeric), 1))::text, 'K')
+        END AS money_abbreviation
    FROM public.race_records
   GROUP BY horse_id
   WITH NO DATA;
@@ -15277,6 +15328,7 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231110407'),
 ('20261228182226'),
 ('20261228115704'),
 ('20261225152300'),

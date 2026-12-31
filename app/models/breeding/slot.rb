@@ -25,7 +25,7 @@ module Breeding
     end
 
     def end_day
-      (month == 2 && !Date.current.leap?) ? super - 1 : super
+      (month == 2 && !Date.current.leap?) ? super.to_i - 1 : super
     end
 
     def start_date

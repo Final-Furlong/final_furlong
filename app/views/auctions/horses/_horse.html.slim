@@ -11,28 +11,27 @@ tr
   td = horse.age
   td = horse.status.titleize
   - pedigree = Horses::PedigreeDisplayService.new(horse)
-  td.wb-break-all data-sort=pedigree.name(horse: horse.sire) = pedigree.sire_display(tag: true, include_title: true, target: "_top")
-  td.wb-break-all data-sort=pedigree.name(horse: horse.dam) = pedigree.dam_display(tag: true, include_title: true, target: "_top")
+  td.wb-break-all data-sort=pedigree.name(horse: horse.sire)
+    = pedigree.sire_display(tag: true, include_title: true, target: "_top")
+    - if (badge = horse.sire&.breed_ranking_badge).present?
+      .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+        span.badge.badge-sm.ml-1 class="badge-#{badge[:rank]}" = badge[:points]
+  td.wb-break-all data-sort=pedigree.name(horse: horse.dam)
+    = pedigree.dam_display(tag: true, include_title: true, target: "_top")
+    - if (badge = horse.dam&.breed_ranking_badge).present?
+      .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+        span.badge.badge-sm class="badge-#{badge[:rank]}" = badge[:points]
   td.wb-break-all
     = horse.lifetime_race_record&.race_record_races_only || t("horse.unraced")
     - horse.lifetime_race_record&.surface_icons&.map do |icon|
       .tooltip.ml-2.text-lg data-tip=t("horse.ran_on_surface", surface: icon[:surface])
-        span.badge.badge-outline.badge-sm.ml-1 class="badge-#{icon[:style]}" = icon[:letter]
-    - if horse.broodmare? || horse.stud?
-      .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking")
-        - if horse.broodmare?
-          - if horse.foal_record && horse.breed_ranking_string != I18n.t("common.none")
-            span.badge.badge-outline.badge-sm class="text-#{horse.foal_record.breed_ranking}" = horse.breed_ranking_string
-          - else
-            span.badge.badge-outline.badge-sm.text-neutral-content/50 = t("common.none")
-        - elsif horse.stud?
-          - if horse.foal_record && horse.breed_ranking_string != I18n.t("common.none")
-            span.badge.badge-outline.badge-sm class="text-#{horse.foal_record.breed_ranking}" = horse.breed_ranking_string
-          - else
-            span.badge.badge-outline.badge-sm.text-neutral-content/50 = t("horse.no_breed_ranking")
-      - if horse.broodmare? && horse.next_foal
-        .tooltip.ml-2.text-lg data-tip=t(".in_foal", date: l(horse.next_foal.due_date), name: horse.next_foal.stud.name)
-          span.badge.badge-outline.badge-sm.text-primary = t(".in_foal_abbr")
+        span.badge.badge-outline.badge-sm class="badge-#{icon[:style]}" = icon[:letter]
+    - if (horse.broodmare? || horse.stud?) && (badge = horse.breed_ranking_badge).present?
+       .tooltip.ml-2.text-lg data-tip=t("horse.breed_ranking_#{badge[:rank]}")
+         span.badge.badge-sm class="badge-#{badge[:rank]}" = badge[:points]
+    - if horse.broodmare? && horse.next_foal
+      .tooltip.ml-2.text-lg data-tip=t(".in_foal", date: l(horse.next_foal.due_date), name: horse.next_foal.stud.name)
+        span.badge.badge-outline.badge-sm.text-primary = t(".in_foal_abbr")
   - if @include_reserve
     td
       - if auction_horse.reserve_price && bid && bid.current_bid >= auction_horse.reserve_price

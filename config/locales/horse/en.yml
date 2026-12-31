@@ -57,7 +57,11 @@ en:
       stop:
         confirm: Are you sure you want to stop boarding %{horse}?
         confirm_title: Stop Boarding
-    breed_ranking: Breed Ranking
+    breed_ranking_bronze: Bronze Breed Ranking
+    breed_ranking_gold: Gold Breed Ranking
+    breed_ranking_none: No Breed Ranking
+    breed_ranking_platinum: Platinum Breed Ranking
+    breed_ranking_silver: Silver Breed Ranking
     comments:
       comment:
         confirm_delete: Are you sure you want to delete this comment?
@@ -493,7 +497,6 @@ en:
       star_stripe_snip: star, stripe, snip
       stripe: stripe
       stripe_snip: stripe, snip
-    no_breed_ranking: No Breed Ranking
     owners:
       update:
         failure: Could not transfer to Final Furlong
@@ -702,6 +705,10 @@ en:
         dirt: Dirt
         jump: Steeplechase
         turf: Turf
+    starts_wins_count:
+      one: "%{starts}: %{count} win"
+      other: "%{starts}: %{count} wins"
+      zero: "%{starts}: No wins"
     stats:
       index:
         height_stats: Height
@@ -872,6 +879,13 @@ en:
       national: National Champion
       normal: Champion
       world: World Champion
+    top_win_abbr_a: Allowance Winner
+    top_win_abbr_c: Claiming Winner
+    top_win_abbr_g1: Grade 1 Stakes Winner
+    top_win_abbr_g2: Grade 3 Stakes Winner
+    top_win_abbr_g3: Grade 2 Stakes Winner
+    top_win_abbr_m: Maiden Winner
+    top_win_abbr_u: Ungraded Stakes Winner
     training_schedules:
       edit:
         title: Assign Schedule for %{name}
