@@ -35,6 +35,12 @@ module Racing
       "#{race_record_races_only} - #{number_with_delimiter(points)}#{"pt".pluralize(points)} - #{Game::MoneyFormatter.new(earnings)}"
     end
 
+    def pedigree_text
+      return I18n.t("horse.unraced") if unraced?
+
+      [I18n.t("horse.starts_wins_count", starts:, count: wins), [Config::Game.currency, money_abbreviation].join("")].join(" - ")
+    end
+
     def track_record
       description
     end
@@ -110,6 +116,7 @@ end
 #  description        :text
 #  earnings           :bigint
 #  fourths            :integer
+#  money_abbreviation :text
 #  points             :bigint
 #  seconds            :integer
 #  stakes_fourths     :integer
@@ -120,6 +127,7 @@ end
 #  starts             :integer
 #  thirds             :integer
 #  title_abbreviation :text
+#  top_win_abbr       :text
 #  wins               :integer
 #  horse_id           :bigint           primary key, uniquely indexed
 #

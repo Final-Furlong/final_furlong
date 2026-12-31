@@ -49,6 +49,29 @@
   color: #e5e4e2;
 }
 
+.badge-no-breed-ranking {
+  color: #000;
+}
+.dark .badge-no-breed-ranking {
+  color: #fff;
+}
+.badge-bronze {
+  background-color: #cd7f32;
+  color: #fff;
+}
+.badge-silver {
+  background-color: #808080;
+  color: #fff;
+}
+.badge-gold {
+  background-color: #ccac00;
+  color: #000;
+}
+.badge-platinum {
+  background-color: #e5e4e2;
+  color: #000;
+}
+
 td.mare,
 td.filly {
   background-color: var(--table-female-horse-color);

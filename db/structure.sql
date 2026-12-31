@@ -3691,7 +3691,58 @@ CREATE MATERIALIZED VIEW public.lifetime_race_records AS
             WHEN (sum(earnings) > (2000000)::numeric) THEN ', Multi-Millionaire'::text
             WHEN (sum(earnings) >= (1000000)::numeric) THEN ', Millionaire'::text
             ELSE ''::text
-        END) AS description
+        END) AS description,
+    concat(
+        CASE
+            WHEN (EXISTS ( SELECT 1
+               FROM (public.race_result_horses rr
+                 JOIN public.race_results r ON ((rr.race_id = r.id)))
+              WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Grade 1'::public.race_grade)))) THEN 'G1'::text
+            ELSE
+            CASE
+                WHEN (EXISTS ( SELECT 1
+                   FROM (public.race_result_horses rr
+                     JOIN public.race_results r ON ((rr.race_id = r.id)))
+                  WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Grade 2'::public.race_grade)))) THEN 'G2'::text
+                ELSE
+                CASE
+                    WHEN (EXISTS ( SELECT 1
+                       FROM (public.race_result_horses rr
+                         JOIN public.race_results r ON ((rr.race_id = r.id)))
+                      WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Grade 3'::public.race_grade)))) THEN 'G3'::text
+                    ELSE
+                    CASE
+                        WHEN (EXISTS ( SELECT 1
+                           FROM (public.race_result_horses rr
+                             JOIN public.race_results r ON ((rr.race_id = r.id)))
+                          WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'stakes'::public.race_type) AND (r.grade = 'Ungraded'::public.race_grade)))) THEN 'U'::text
+                        ELSE
+                        CASE
+                            WHEN (EXISTS ( SELECT 1
+                               FROM (public.race_result_horses rr
+                                 JOIN public.race_results r ON ((rr.race_id = r.id)))
+                              WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND ((r.race_type)::text ~~* '%allowance'::text)))) THEN 'A'::text
+                            ELSE
+                            CASE
+                                WHEN (EXISTS ( SELECT 1
+                                   FROM (public.race_result_horses rr
+                                     JOIN public.race_results r ON ((rr.race_id = r.id)))
+                                  WHERE ((rr.horse_id = race_records.horse_id) AND (rr.finish_position = 1) AND (r.race_type = 'claiming'::public.race_type)))) THEN 'C'::text
+                                ELSE
+                                CASE
+                                    WHEN ((sum(wins))::integer > 0) THEN 'M'::text
+                                    ELSE ''::text
+                                END
+                            END
+                        END
+                    END
+                END
+            END
+        END) AS top_win_abbr,
+        CASE
+            WHEN (sum(earnings) > (1000000)::numeric) THEN concat((round((sum(earnings) / (1000000)::numeric), 1))::text, 'M')
+            ELSE concat((round((sum(earnings) / (1000)::numeric), 1))::text, 'K')
+        END AS money_abbreviation
    FROM public.race_records
   GROUP BY horse_id
   WITH NO DATA;
@@ -11387,13 +11438,6 @@ CREATE INDEX index_breedings_on_year ON public.breedings USING btree (year);
 
 
 --
--- Name: index_broodmare_foal_records_on_horse_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_broodmare_foal_records_on_horse_id ON public.broodmare_foal_records USING btree (horse_id);
-
-
---
 -- Name: index_broodmare_shipments_on_arrival_date; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -12829,13 +12873,6 @@ CREATE INDEX index_race_options_on_third_jockey_id ON public.race_options USING 
 
 
 --
--- Name: index_race_qualifications_on_horse_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_race_qualifications_on_horse_id ON public.race_qualifications USING btree (horse_id);
-
-
---
 -- Name: index_race_records_on_horse_id_and_year_and_surface; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -13694,13 +13731,6 @@ CREATE UNIQUE INDEX index_stud_breeders_cup_nominations_on_stud_id_and_year ON p
 --
 
 CREATE INDEX index_stud_breeders_cup_nominations_on_year ON public.stud_breeders_cup_nominations USING btree (year);
-
-
---
--- Name: index_stud_foal_records_on_horse_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_stud_foal_records_on_horse_id ON public.stud_foal_records USING btree (horse_id);
 
 
 --
@@ -15277,6 +15307,7 @@ ALTER TABLE ONLY public.supplemental_breeders_cup_nominations
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231110407'),
 ('20261228182226'),
 ('20261228115704'),
 ('20261225152300'),
