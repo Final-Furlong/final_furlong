@@ -10,7 +10,8 @@ module Racing
     validates :happiness, numericality: { only_integer: true, less_than_or_equal_to: 100 }
 
     scope :for_type, ->(type) { joins(:jockey).merge(Racing::Jockey.send(type.to_sym)) }
-    scope :ordered_by_best, -> { order(Arel.sql("FLOOR(horse_jockey_relationships.experience / 20) DESC, FLOOR(happiness / 20) DESC")) }
+    scope :ordered_by_happiness, -> { order(Arel.sql("FLOOR(#{table_name}.happiness / 20) DESC, FLOOR(#{table_name}.experience / 20) DESC")) }
+    scope :ordered_by_best, -> { order(Arel.sql("FLOOR(#{table_name}.experience / 20) DESC, FLOOR(#{table_name}.happiness / 20) DESC")) }
 
     def experience_stars
       experience.abs.fdiv(20).floor

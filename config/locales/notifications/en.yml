@@ -70,6 +70,11 @@ en:
       message: "%{horse} %{injury}"
       message_with_leg: "%{horse} %{injury} their %{leg} leg"
       title: Injured Horse
+    horse_jockey_assignment:
+      message_count:
+        one: 1 horse had jockeys assigned
+        other: "%{count} horses had jockeys assigned"
+      title: Horse Jockey Assignment
     horse_premature_notification:
       message: The foal for %{sire} x %{dam} was born premature
       title: 'Foal Birth: %{mare}'
