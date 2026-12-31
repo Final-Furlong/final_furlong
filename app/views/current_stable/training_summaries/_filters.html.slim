@@ -85,28 +85,30 @@
               = f.text_field :min_workouts_since_last_race, class: "input mr-2", type: "text", placeholder: t(".min")
               = f.text_field :max_workouts_since_last_race, class: "input", type: "text", placeholder: t(".max")
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.where.missing(:training_schedule).exists?
-          div
+          .lg:col-span-2
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.where.missing(:training_schedule).count
             fieldset.fieldset
               label.label.mr-2
                 = checkbox_tag "q[missing_training_schedule]", true, checked: params.dig(:q, :missing_training_schedule), class: "checkbox"
                 = t(".missing_training_schedule_count", count:)
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).exists?(race_options: { first_jockey_id: nil })
-          div
+          .lg:col-span-2
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where(race_options: { first_jockey_id: nil }).count
             fieldset.fieldset
               label.label.mr-2
                 = checkbox_tag "q[missing_jockey_choices]", true, checked: params.dig(:q, :missing_jockey_choices), class: "checkbox"
                 = t(".missing_jockeys_count", count:)
+                .tooltip.text-lg data-tip=t(".assign_jockey_text")
+                  i.ph.ph-question
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_racing: nil }).exists?
-          div
+          .lg:col-span-2
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_racing: nil }).count
             fieldset.fieldset
               label.label.mr-2
                 = checkbox_tag "q[resting_from_racing]", true, checked: params.dig(:q, :resting_from_racing), class: "checkbox"
                 = t(".resting_from_racing", count:)
         - if Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_workouts: nil }).exists?
-          div
+          .lg:col-span-2
             - count = Horses::Horse::Racehorse.managed_by(Current.stable).active.joins(:race_options).where.not(race_options: { rest_date_for_workouts: nil }).count
             fieldset.fieldset
               label.label.mr-2

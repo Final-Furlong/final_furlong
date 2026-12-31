@@ -13,6 +13,7 @@ namespace :stable, module: "current_stable" do
   resources :horse_comments, only: :index
   resources :historical_boardings, only: :index
   resources :horses, only: %i[index edit show update]
+  resources :jockey_assignments, only: :create
   resources :jump_trials, only: %i[index create]
   resources :lease_offers, only: :index
   resources :leases, only: :index

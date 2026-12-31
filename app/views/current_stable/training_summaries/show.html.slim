@@ -2,6 +2,11 @@
   = render "qualified_lists"
   .mx-auto
     = render "filters", query: @query
+    - if params.dig(:q, :missing_jockey_choices) == "true"
+      .float-right
+        = render Ui::Button::Component.new(url: stable_jockey_assignments_path, extra_classes: "my-2", http_method: :post, data: { turbo_frame: "_top" }) do
+          = t(".assign_jockeys")
+      br/
     p.text-lg.text-center = t(".horses_count", count: @count)
     table.table-responsive.table.bordered.table-zebra.table-xs.w-full
       thead
