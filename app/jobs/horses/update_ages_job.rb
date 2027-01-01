@@ -5,7 +5,7 @@ class Horses::UpdateAgesJob < ApplicationJob
 
   def perform
     horses = 0
-    game_stable = Accounts::Stable.find_by(name: Config::Game.stable)
+    game_stable = Account::Stable.find_by(name: Config::Game.stable)
     Horses::Horse.where.not(state: ["unborn", "deceased"]).find_each do |horse|
       horse.age = Date.current.year - horse.date_of_birth.year
       if horse.age >= 2 && horse.type == "Horses::Horse::Foal"
@@ -31,4 +31,3 @@ class Horses::UpdateAgesJob < ApplicationJob
     store_job_info(outcome: { horses: })
   end
 end
-
