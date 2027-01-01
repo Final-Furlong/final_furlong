@@ -6,6 +6,17 @@ en:
       title: Outbid in Auction
       view_bidding:
         link: View Bidding
+    breeders_cup_stud_nomination_reminder:
+      message: The deadline to nominate your studs is %{date}
+      title: Reminder to Nominate Stallions for the Breeders' Cup
+    breeders_cup_weanling_nomination_reminder:
+      message: The deadline to nominate your weanlings is %{date}. You can do a supplemental nomination after they are no longer weanlings, but this costs significantly more.
+      title: Reminder to Nominate Weanlings for the Breeders' Cup
+    breeders_series_nomination_reminder:
+      message: The deadline to nominate horses bred by your stable is %{date}
+      title: Reminder to Nominate for the Breeders' Series
+      view_nominations:
+        link: View Nomination Options
     destroy:
       success: Notification was successfully deleted
     eclipse_award_given_notification:

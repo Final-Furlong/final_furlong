@@ -65,6 +65,11 @@ en:
       budget_description: 'Race Nomination: %{year} Breeders'' Cup - %{name}'
       cannot_afford_nominations: You cannot afford all the nominations
       do_not_own_all_horses: You do not own all the horses you've requested to nominate
+    breeders_series_nominator:
+      budget_description: "%{year} Breeders' Series Nomination: %{series}"
+      cannot_afford_fee: You cannot afford this nomination
+      no_bred_foals: You do not have bred horses for this series
+      series_already_nominated: Already nominated for %{series}
     breedings:
       processor:
         cannot_afford_fee: You cannot afford this breeding
