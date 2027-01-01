@@ -780,3 +780,4 @@ describe Auctions::BidCreator do
     @past_auction ||= create(:auction, :past)
   end
 end
+
