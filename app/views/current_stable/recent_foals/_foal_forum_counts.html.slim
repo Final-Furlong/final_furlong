@@ -1,0 +1,12 @@
+ruby:
+  min_dob = Date.new(Date.current.year - 1, 11, 1)
+  colts = Horses::Horse.min_dob(min_dob).born.not_stillborn.managed_by(Current.stable).not_female.count
+  fillies = Horses::Horse.min_dob(min_dob).born.not_stillborn.managed_by(Current.stable).female.count
+  stillborn = Horses::Horse.min_dob(min_dob).born.stillborn.managed_by(Current.stable).female.count
+  strings = []
+  strings << t(".colt_count", count: colts) if colts.positive?
+  strings << t(".filly_count", count: fillies) if fillies.positive?
+  strings << t(".stillborn", count: stillborn) if stillborn.positive?
+
+= strings.join(" | ")
+= "\n"

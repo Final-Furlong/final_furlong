@@ -70,6 +70,7 @@ module Horses
     scope :min_age, ->(age, year = Date.current.year) { where("DATE_PART('Year', #{table_name}.date_of_birth)::int <= ?", year - age) }
     scope :max_age, ->(age, year = Date.current.year) { where("DATE_PART('Year', #{table_name}.date_of_birth)::int >= ?", year - age) }
     scope :with_age, ->(age) { where(age:) }
+    scope :min_dob, ->(date) { where("#{table_name}.date_of_birth >= ?", date) }
     scope :with_yob, ->(year) { where("DATE_PART('Year', #{table_name}.date_of_birth) = ?", year) }
     scope :max_yob, ->(year) { where("DATE_PART('Year', #{table_name}.date_of_birth) <= ?", year) }
     scope :with_sire, -> { where.associated(:sire) }

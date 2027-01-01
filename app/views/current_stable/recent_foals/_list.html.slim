@@ -4,6 +4,7 @@
 #forum-copy data-controller="clipboard" data-clipboard-success-content-value=t(".copied_forum_format")
   .hidden data-clipboard-target="source" id="forum-foal-list"
     = render partial: "current_stable/recent_foals/foal_forum", collection: foals, as: :foal
+    = render partial: "current_stable/recent_foals/foal_forum_counts"
   #forum-copy-button
     - unless pagy.next
       = render "copy_button"

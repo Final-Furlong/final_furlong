@@ -241,6 +241,14 @@ en:
         sibling_female: "%{type} sister to "
         sibling_male: "%{type} brother to "
         stillborn: Stillborn %{gender}
+      foal_forum_counts:
+        colt_count:
+          one: 1 Colt
+          other: "%{count} Colts"
+        filly_count:
+          one: 1 Filly
+          other: "%{count} Fillies"
+        stillborn: "%{count} Stillborn"
       index:
         title: Foals Born since %{date}
       list:
