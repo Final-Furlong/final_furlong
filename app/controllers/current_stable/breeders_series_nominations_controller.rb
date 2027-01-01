@@ -15,6 +15,7 @@ module CurrentStable
         flash[:error] = result.error
       end
       remaining_series = Account::StablePolicy.new(Current.user, Current.stable).outstanding_stable_breeders_series
+      ::Notifications::Racing::BreedersSeriesNominationReminderNotification.where(user: Current.user).delete_all unless remaining_series.any?
       redirect_to remaining_series.any? ? new_stable_breeders_series_nomination_path : current_stable_path
     end
   end
