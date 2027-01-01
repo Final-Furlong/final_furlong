@@ -86,14 +86,13 @@ describe Horses::HorsePolicy do
         expect(policy).not_to permit_actions(:edit_name, :update)
       end
 
-      it "denies when horse is 2yo and created and has a name" do
+      it "allows when horse is 2yo and created and has a name" do
         horse.date_of_birth = Date.current - 2.years
         horse.name = "Bob"
         horse.sire_id = nil
         horse.dam_id = nil
         horse.gender = "filly"
-        expect(policy).to permit_actions(:index, :show, :image, :thumbnail)
-        expect(policy).not_to permit_actions(:edit_name, :update)
+        expect(policy).to permit_actions(:index, :show, :image, :thumbnail, :edit_name, :update)
       end
 
       it "allows when horse can be gelded" do
@@ -102,18 +101,16 @@ describe Horses::HorsePolicy do
         horse.sire_id = nil
         horse.dam_id = nil
         horse.gender = "colt"
-        expect(policy).to permit_actions(:index, :show, :image, :thumbnail, :update)
-        expect(policy).not_to permit_actions(:edit_name)
+        expect(policy).to permit_actions(:index, :show, :image, :thumbnail, :edit_name, :update)
       end
 
-      it "denies when horse is 2yo and not created" do
+      it "allows when horse is 2yo and not created" do
         horse.date_of_birth = Date.current - 2.years
         horse.sire = build(:stallion)
         horse.dam = build(:broodmare)
         horse.name = nil
         horse.gender = "filly"
-        expect(policy).to permit_actions(:index, :show, :image, :thumbnail)
-        expect(policy).not_to permit_actions(:edit_name, :update)
+        expect(policy).to permit_actions(:index, :show, :image, :thumbnail, :edit_name, :update)
       end
 
       context "when horse has raced" do

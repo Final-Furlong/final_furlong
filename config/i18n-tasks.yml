@@ -148,7 +148,7 @@ ignore_unused:
   - racing.entries.claim.*
   - racing.entry_options.*
   - racing.workout_comments.*
-  - services.booking_requested.*
+  - services.{booking_requested,breeders_series_nominator}.*
   - users.{create,update}.success
   - horses.index.auctions*
 

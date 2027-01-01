@@ -8,6 +8,10 @@ shared:
   breeders_cup_stud_nomination_deadline_month: 2
   breeders_cup_stud_nomination_deadline_day: 14
   breeders_series_deadline_days: 14
+  breeders_series_nomination_fee: 10_000
+  breeders_series_nomination_foal_count: 10
+  breeders_series_nomination_deadline_month: 1
+  breeders_series_nomination_deadline_day: 15
   claiming_deadline_days: 1
   entry_open_days: 8
   entry_deadline_days: 2
