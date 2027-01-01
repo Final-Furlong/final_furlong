@@ -1,6 +1,5 @@
 shared:
   max_name_length: 18
-  max_rename_age: 1
   breed_rankings:
     bronze:
       points: 3.0

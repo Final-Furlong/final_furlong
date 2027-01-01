@@ -29,8 +29,6 @@ module Horses
       return false if record.broodmare? && record.foals.exists?
       return false if record.stud? && record.foals.exists?
       return true if admin?
-      return false if record.age > Config::Horses.max_rename_age && record.name.present?
-      return false if record.age > Config::Horses.max_rename_age && !record.created?
 
       record.owner_id == stable&.id
     end
