@@ -54,5 +54,12 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = false
+
+  config.after_initialize do
+    Prosopite.raise = true
+    Prosopite.pause_during("factory_bot.run_factory")
+    Prosopite.todo_file = Rails.root.join(".prosopite_todo.yml")
+    Prosopite.record_todo = ENV["PROSOPITE_RECORD_TODO"].present?
+  end
 end
 

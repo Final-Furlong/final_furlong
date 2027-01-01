@@ -1,0 +1,214 @@
+# Known N+1 queries, which Prosopite ignores until they're fixed. Remove the entries of
+# the ones you fix, or delete this file and record it again with Prosopite.record_todo.
+---
+- fingerprint: 1e6231ee83f7129f
+  location:
+  query: SELECT "budget_transactions".* FROM "budget_transactions" ORDER BY "budget_transactions"."created_at"
+    DESC LIMIT $1
+- fingerprint: 2f50bcd8314e4086
+  location:
+  query: SELECT "auctions".* FROM "auctions" WHERE "auctions"."id" = $1 LIMIT $2
+- fingerprint: 3eb717d892b8e31d
+  location:
+  query: SELECT 1 AS one FROM "sale_offers" WHERE (sale_offers.buyer_id IS NULL) AND
+    "sale_offers"."id" = $1 LIMIT $2
+- fingerprint: 43086ae82d5f43e6
+  location:
+  query: SELECT 1 AS one FROM "boardings" WHERE "boardings"."start_date" <= $1 AND
+    (end_date IS NULL OR end_date > $2) AND "boardings"."id" = $3 LIMIT $4
+- fingerprint: 4908a4bc2b7f55a9
+  location:
+  query: SELECT 1 AS one FROM "lease_offers" WHERE (lease_offers.leaser_id IS NULL)
+    AND "lease_offers"."id" = $1 LIMIT $2
+- fingerprint: 7bb574c1f6a0b99f
+  location:
+  query: SELECT "racehorse_metadata".* FROM "racehorse_metadata" WHERE "racehorse_metadata"."horse_id"
+    = $1 LIMIT $2
+- fingerprint: 7cac06cb9a0a7221
+  location:
+  query: SELECT 1 AS one FROM "stables" WHERE (name ILIKE $1) AND "stables"."id" =
+    $2 LIMIT $3
+- fingerprint: 819073c92050afa2
+  location:
+  query: SELECT 1 AS one FROM "lease_offers" WHERE "lease_offers"."offer_start_date"
+    <= $1 AND "lease_offers"."owner_id" != $2 AND (lease_offers.leaser_id IS NULL
+    OR (lease_offers.leaser_id = $3)) AND "lease_offers"."id" = $4 LIMIT $5
+- fingerprint: 8aa9887bd85a3c53
+  location:
+  query: SELECT 1 AS one FROM "sale_offers" WHERE "sale_offers"."offer_start_date"
+    <= $1 AND "sale_offers"."owner_id" != $2 AND (sale_offers.buyer_id IS NULL OR
+    (sale_offers.buyer_id = $3)) AND "sale_offers"."id" = $4 LIMIT $5
+- fingerprint: ba422aa9d871fcb0
+  location:
+  query: SELECT 1 AS one FROM "broodmare_shipments" WHERE "broodmare_shipments"."departure_date"
+    <= $1 AND "broodmare_shipments"."id" = $2 LIMIT $3
+- fingerprint: c5eb09888bd98ee1
+  location:
+  query: SELECT "user_push_subscriptions".* FROM "user_push_subscriptions" WHERE "user_push_subscriptions"."id"
+    = $1 LIMIT $2
+- fingerprint: d5ec992405a69ed4
+  location:
+  query: SELECT "jockeys".* FROM "jockeys" WHERE "jockeys"."id" = $1 LIMIT $2
+- fingerprint: e83e7407a600a3ac
+  location:
+  query: SELECT 1 AS one FROM "sale_offers" WHERE "sale_offers"."offer_start_date"
+    <= $1 AND "sale_offers"."id" = $2 LIMIT $3
+- fingerprint: ea3a07dd25670c57
+  location:
+  query: SELECT 1 AS one FROM "lease_offers" WHERE "lease_offers"."offer_start_date"
+    <= $1 AND "lease_offers"."id" = $2 LIMIT $3
+- fingerprint: 50c9d6508461a52f
+  location: app/jobs/auctions/process_sales_job.rb
+  query: SELECT "auction_bids".* FROM "auction_bids" WHERE "auction_bids"."id" = $1
+    LIMIT $2
+- fingerprint: a3d79c24fadf0e64
+  location: app/jobs/auctions/process_sales_job.rb
+  query: SELECT "auction_bids".* FROM "auction_bids" WHERE "auction_bids"."horse_id"
+    = $1 AND "auction_bids"."current_high_bid" = $2 ORDER BY "auction_bids"."created_at"
+    ASC, "auction_bids"."id" ASC LIMIT $3
+- fingerprint: 55ad0810e4dbab95
+  location: app/models/account/stable.rb
+  query: SELECT "users"."id", "users"."slug", "users"."username", "users"."public_id",
+    "users"."status", "users"."discourse_id", "users"."email", "users"."name", "users"."admin",
+    "users"."developer", "users"."discarded_at", "users"."sign_in_count", "users"."current_sign_in_at",
+    "users"."current_sign_in_ip", "users"."unconfirmed_email", "users"."remember_created_at",
+    "users"."failed_attempts", "users"."last_sign_in_at", "users"."last_sign_in_ip",
+    "users"."locked_at", "users"."confirmation_sent_at", "users"."confirmation_token",
+    "users"."confirmed_at", "users"."created_at", "users"."updated_at" FROM "users"
+    WHERE "users"."id" = $1 LIMIT $2
+  enumerated: true
+- fingerprint: 619848463da338c6
+  location: app/models/horses/broodmare/shipment.rb
+  query: SELECT "stables"."name" FROM "stables" WHERE "stables"."id" = $1 LIMIT $2
+  enumerated: false
+- fingerprint: e027d84601615213
+  location: app/models/horses/racehorse/shipment.rb
+  query: SELECT "racetracks"."name" FROM "racetracks" WHERE "racetracks"."location_id"
+    = $1 LIMIT $2
+  enumerated: false
+- fingerprint: 2c15d3951f12475d
+  location: app/models/racing/stable_race_record.rb
+  query: SELECT relispopulated FROM pg_class WHERE relname = 'race_records'
+- fingerprint: e0d520c19a6bee0c
+  location: app/policies/account/stable_policy.rb
+  query: SELECT 1 AS one FROM "horses" INNER JOIN "stables" ON "stables"."id" = "horses"."breeder_id"
+    INNER JOIN "race_options" ON "race_options"."horse_id" = "horses"."id" WHERE "horses"."type"
+    = $1 AND "horses"."breeder_id" = $2 AND "horses"."state" = $3 AND (DATE_PART('Year',
+    horses.date_of_birth) = $4) AND "race_options"."racehorse_type" = $5 LIMIT $6
+- fingerprint: 31c2c8267ade4173
+  location: app/services/accounts/budget_transaction_creator.rb
+  query: SELECT "pg_search_documents".* FROM "pg_search_documents" WHERE "pg_search_documents"."searchable_id"
+    = $1 AND "pg_search_documents"."searchable_type" = $2 LIMIT $3
+- fingerprint: c080ebeaae4dc930
+  location: app/services/accounts/budget_transaction_creator.rb
+  query: SELECT "budget_transactions".* FROM "budget_transactions" WHERE "budget_transactions"."stable_id"
+    = $1 ORDER BY "budget_transactions"."created_at" DESC LIMIT $2
+- fingerprint: 2f50bcd8314e4086
+  location: app/services/auctions/delete_completed_auction_service.rb
+  query: SELECT "auctions".* FROM "auctions" WHERE "auctions"."id" = $1 LIMIT $2
+- fingerprint: fe7fadb796a47585
+  location: app/services/auctions/delete_completed_auction_service.rb
+  query: SELECT "auction_bids".* FROM "auction_bids" WHERE "auction_bids"."horse_id"
+    = $1 AND "auction_bids"."current_high_bid" = $2 LIMIT $3
+- fingerprint: 0c3fb130c3c30ef1
+  location: app/services/auctions/delete_empty_auction_service.rb
+  query: SELECT "auction_horses".* FROM "auction_horses" WHERE "auction_horses"."auction_id"
+    = $1
+- fingerprint: 4462fe532ba337bf
+  location: app/services/auctions/delete_empty_auction_service.rb
+  query: SELECT COUNT(*) FROM "auction_horses" WHERE "auction_horses"."auction_id"
+    = $1
+- fingerprint: 9e25b5fe5f7ef8cc
+  location: app/services/auctions/delete_empty_auction_service.rb
+  query: SELECT "stables".* FROM "stables" WHERE "stables"."id" = $1 LIMIT $2
+- fingerprint: 9d4093e4ef6559db
+  location: app/services/auctions/horse_consigner.rb
+  query: SELECT "horses".* FROM "horses" INNER JOIN "stables" "owner" ON "owner"."id"
+    = "horses"."owner_id" INNER JOIN "horses" "dams_horses" ON "dams_horses"."id"
+    = "horses"."dam_id" AND "dams_horses"."type" = $1 INNER JOIN "lifetime_race_records"
+    ON "lifetime_race_records"."horse_id" = "dams_horses"."id" LEFT OUTER JOIN "auction_horses"
+    "auction_horse" ON "auction_horse"."horse_id" = "horses"."id" WHERE "horses"."type"
+    = $2 AND "owner"."name" = $3 AND "horses"."state" != $4 AND "horses"."state" =
+    $5 AND "auction_horse"."id" IS NULL AND "horses"."age" = $6 AND (stakes_wins +
+    stakes_seconds + stakes_thirds >= $7) ORDER BY RANDOM() LIMIT $8
+- fingerprint: 31c2c8267ade4173
+  location: app/services/auctions/horse_seller.rb
+  query: SELECT "pg_search_documents".* FROM "pg_search_documents" WHERE "pg_search_documents"."searchable_id"
+    = $1 AND "pg_search_documents"."searchable_type" = $2 LIMIT $3
+- fingerprint: 9e25b5fe5f7ef8cc
+  location: app/services/auctions/horse_seller.rb
+  query: SELECT "stables".* FROM "stables" WHERE "stables"."id" = $1 LIMIT $2
+- fingerprint: b9a8209633b28c5f
+  location: app/services/auctions/horse_seller.rb
+  query: SELECT "friendly_id_slugs".* FROM "friendly_id_slugs" WHERE "friendly_id_slugs"."sluggable_id"
+    = $1 ORDER BY "friendly_id_slugs"."id" ASC LIMIT $2
+- fingerprint: 2bb410852acb4e22
+  location: app/services/horses/racehorse/auto_boarding_updater.rb
+  query: SELECT "horses".* FROM "horses" INNER JOIN "boardings" "current_boarding"
+    ON "current_boarding"."end_date" IS NULL AND "current_boarding"."horse_id" = "horses"."id"
+    WHERE "horses"."type" = $1 AND "horses"."owner_id" = $2 AND "current_boarding"."id"
+    IS NOT NULL
+- fingerprint: 31c2c8267ade4173
+  location: app/services/horses/racehorse/auto_boarding_updater.rb
+  query: SELECT "pg_search_documents".* FROM "pg_search_documents" WHERE "pg_search_documents"."searchable_id"
+    = $1 AND "pg_search_documents"."searchable_type" = $2 LIMIT $3
+- fingerprint: 6c540a2e73f8ad63
+  location: app/services/horses/racehorse/auto_boarding_updater.rb
+  query: SELECT "locations".* FROM "locations" WHERE "locations"."id" = $1 LIMIT $2
+- fingerprint: 6e7b90d3f0da3aef
+  location: app/services/horses/racehorse/auto_boarding_updater.rb
+  query: SELECT SUM("boardings"."days") FROM "boardings" WHERE "boardings"."horse_id"
+    = $1 AND "boardings"."end_date" IS NOT NULL AND "boardings"."start_date" <= $2
+    AND (end_date IS NULL OR end_date > $3) AND "boardings"."location_id" = $4
+- fingerprint: 7bb574c1f6a0b99f
+  location: app/services/horses/racehorse/auto_boarding_updater.rb
+  query: SELECT "racehorse_metadata".* FROM "racehorse_metadata" WHERE "racehorse_metadata"."horse_id"
+    = $1 LIMIT $2
+- fingerprint: ceb81abc98f77cd6
+  location: app/services/horses/racehorse/auto_boarding_updater.rb
+  query: SELECT "horses".* FROM "horses" WHERE "horses"."type" = $1 AND "horses"."id"
+    = $2 LIMIT $3
+- fingerprint: 15148121f51473cc
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "horses".* FROM "horses" WHERE "horses"."id" = $1 LIMIT $2
+- fingerprint: 43a3edcadb02166c
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "race_entries".* FROM "race_entries" WHERE "race_entries"."horse_id"
+    = $1 AND "race_entries"."race_id" = $2 LIMIT $3
+- fingerprint: 6a4f5204ea163fd6
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "racing_stats".* FROM "racing_stats" WHERE "racing_stats"."horse_id"
+    = $1 LIMIT $2
+- fingerprint: 914e29b695c378b6
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "race_result_horses".* FROM "race_result_horses" WHERE "race_result_horses"."race_id"
+    = $1 AND "race_result_horses"."horse_id" = $2 LIMIT $3
+- fingerprint: 9e25b5fe5f7ef8cc
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "stables".* FROM "stables" WHERE "stables"."id" = $1 LIMIT $2
+- fingerprint: d5ec992405a69ed4
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "jockeys".* FROM "jockeys" WHERE "jockeys"."id" = $1 LIMIT $2
+- fingerprint: f9887f8bd992880c
+  location: app/services/racing/race_result_creator.rb
+  query: SELECT "horse_jockey_relationships".* FROM "horse_jockey_relationships" WHERE
+    "horse_jockey_relationships"."horse_id" = $1 AND "horse_jockey_relationships"."jockey_id"
+    = $2 LIMIT $3
+- fingerprint: 86721731ae4e6e08
+  location: app/services/racing/race_schedule_updater.rb
+  query: SELECT 1 AS one FROM "race_schedules" WHERE "race_schedules"."date" = $1
+    LIMIT $2
+- fingerprint: 9a4eed913d64533b
+  location: app/services/racing/race_schedule_updater.rb
+  query: SELECT "race_schedules".* FROM "race_schedules" WHERE "race_schedules"."date"
+    <= $1 AND "race_schedules"."day_number" = $2 ORDER BY "race_schedules"."id" ASC
+    LIMIT $3
+- fingerprint: ea39b887bac4aa0b
+  location: app/services/racing/race_schedule_updater.rb
+  query: SELECT "race_schedules"."date" FROM "race_schedules" WHERE "race_schedules"."day_number"
+    = $1 LIMIT $2
+  enumerated: false
+- fingerprint: 161a14bad8d6f374
+  location: app/services/user/send_developer_notifications.rb
+  query: SELECT "user_push_subscriptions".* FROM "user_push_subscriptions" WHERE "user_push_subscriptions"."user_id"
+    = $1

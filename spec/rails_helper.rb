@@ -53,6 +53,9 @@ end
 RSpec.configure do |config|
   config.include TestProf::AnyFixture::DSL
 
+  config.before { |example| Prosopite.scan(example.location) unless example.metadata[:prosopite] == false }
+  config.after { Prosopite.finish }
+
   # Create a user + stable for the whole test run
   config.before(:suite) do
     user = fixture(:user) { FactoryBot.create(:user) }
