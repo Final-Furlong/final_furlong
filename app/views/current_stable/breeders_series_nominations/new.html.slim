@@ -1,0 +1,73 @@
+ruby:
+  title = t(".title")
+  series = Account::StablePolicy.new(Current.user, Current.stable).outstanding_stable_breeders_series
+
+- content_for :breadcrumbs do
+  = render Nav::Breadcrumbs::Component.new(links: [{ name: Current.stable.name, href: current_stable_path },
+          { name: title, href: "#" }])
+
+- if series.empty?
+  p.text-center.text-base-content/80 = t(".no_series")
+- else
+  p.text-center = t(".deadline_html")
+  p.text-center = t(".info")
+  p.text-center = t(".fee_info", fee: Game::MoneyFormatter.new(Config::Racing.breeders_series_nomination_fee), foals: Config::Racing.breeders_series_nomination_foal_count)
+  - series.each do |series_prefix|
+    - Racing::BreedersSeriesNomination::SERIES_TYPES.dup.select { |val| val.start_with?(series_prefix) }.each do |series_key|
+      ruby:
+        query = Horses::Horse::Racehorse.joins(:breeder).where(breeder: Current.stable).active
+        query = if series_key.starts_with?('2yo')
+          query = query.with_yob(Date.current.year - 2).joins(:race_options).merge(Racing::RaceOption.flat)
+          query = query.merge(Racing::RaceOption.dirt) if series_key.ends_with?('dirt')
+          query = query.merge(Racing::RaceOption.turf) if series_key.ends_with?('turf')
+          query
+        elsif series_key.starts_with?('3yo')
+          query = query.with_yob(Date.current.year - 3).joins(:race_options).merge(Racing::RaceOption.flat)
+          query = query.merge(Racing::RaceOption.dirt) if series_key.ends_with?('dirt')
+          query = query.merge(Racing::RaceOption.turf) if series_key.ends_with?('turf')
+          query
+        elsif series_key.starts_with?('4yo')
+          query = query.max_yob(Date.current.year - 4).joins(:race_options).merge(Racing::RaceOption.flat)
+          query = query.merge(Racing::RaceOption.dirt) if series_key.ends_with?('dirt')
+          query = query.merge(Racing::RaceOption.turf) if series_key.ends_with?('turf')
+          query
+        elsif series_key.starts_with?('steeplechase')
+          query.min_age(3).joins(:race_options).merge(Racing::RaceOption.jump)
+        end
+        query = if series_key.include?('filly') || series_key.include?('mare')
+          query.female
+        else
+          query.not_female
+        end
+        bred_count = query.count
+        owned_count = query.where(manager: Current.stable).count
+        next if bred_count.zero?
+      .my-4.mx-auto.overflow-x-auto.rounded-box.border.border-base-content/5.bg-base-100.w-full.sm:w-3/4
+        = form_tag stable_breeders_series_nominations_path
+          table.table.table-zebra
+            thead
+              tr
+                th.text-center colspan=4 = t("racing.breeders_series_qualifiers.index.series_title_#{series_key.downcase}")
+              tr
+                th = t(".total_bred")
+                th = t(".total_owned")
+                th = t(".nomination_cost")
+                th = t("common.actions.title")
+            tbody
+              tr
+                td = bred_count
+                td
+                  = owned_count
+                  - if bred_count.positive?
+                    = " (#{(owned_count.fdiv(bred_count) * 100).round}%)"
+                td
+                  - if bred_count.positive?
+                    = Game::MoneyFormatter.new(Config::Racing.breeders_series_nomination_fee * bred_count.fdiv(Config::Racing.breeders_series_nomination_foal_count).ceil)
+                td
+                  - if bred_count.positive?
+                    - nomination = Racing::BreedersSeriesNomination.new(stable: Current.stable, year: Date.current.year, series_type: series_key)
+                    - if policy(nomination).create?
+                      = hidden_field_tag "series", series_key
+                      = render Ui::SubmitButton::Component.new(text: t(".nominate"), size: :small, style: :outline)
+                    - else
+                      = t(".nominated")

@@ -3,6 +3,7 @@ class Yearly::StartOfYearJob < ApplicationJob
 
   def perform
     return if run_today?
+    return unless Date.current == Date.new(Date.current.year, 1, 1)
 
     classes = []
     class_list.each do |job_class|
@@ -14,7 +15,7 @@ class Yearly::StartOfYearJob < ApplicationJob
   end
 
   def class_list
-    [Horses::UpdateAgesJob, Game::EclipseAwards::ProcessingJob]
+    [Horses::UpdateAgesJob, Game::EclipseAwards::ProcessingJob, Yearly::BreedersSeriesNotificationReminderJob]
   end
 end
 
