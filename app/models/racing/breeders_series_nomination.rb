@@ -1,5 +1,8 @@
 module Racing
   class BreedersSeriesNomination < ApplicationRecord
+    SERIES_TYPES = %w[2yo_dirt 2yo_filly_dirt 2yo_turf 2yo_filly_turf 3yo_dirt 3yo_filly_dirt 3yo_turf
+      3yo_filly_turf 4yo_dirt 4yo_mare_dirt 4yo_turf 4yo_mare_turf steeplechase steeplechase_filly].freeze
+
     belongs_to :stable, class_name: "Account::Stable"
 
     validates :year, presence: true

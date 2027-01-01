@@ -1,6 +1,17 @@
 ---
 en:
   notifications:
+    breeders_series_nomination_reminder:
+      message: The deadline to nominate horses bred by your stable is %{date}
+      title: Reminder to Nominate for the Breeders' Series
+      view_nominations:
+        link: View Nomination Options
+    breeders_cup_stud_nomination_reminder:
+      message: The deadline to nominate your studs is %{date}
+      title: Reminder to Nominate Stallions for the Breeders' Cup
+    breeders_cup_weanling_nomination_reminder:
+      message: The deadline to nominate your weanlings is %{date}. You can do a supplemental nomination after they are no longer weanlings, but this costs significantly more.
+      title: Reminder to Nominate Weanlings for the Breeders' Cup
     auction_outbid_notification:
       message: You no longer have the high bid on %{name} in the %{auction}
       title: Outbid in Auction
@@ -11,10 +22,10 @@ en:
     eclipse_award_given_notification:
       link: View %{title}
       message: "%{winner} has won an Eclipse Award."
-      title: 'Eclipse Award Given: %{year} %{category}'
+      title: "Eclipse Award Given: %{year} %{category}"
     eclipse_award_voting_notification:
       message: You have until %{date} to vote for this award.
-      title: 'Eclipse Award Voting: %{year} %{category}'
+      title: "Eclipse Award Voting: %{year} %{category}"
       view_voting:
         link: Vote
     failed_future_shipment:
@@ -25,8 +36,8 @@ en:
       title: Nominate Famous Studs
       view_nominations: View/Submit Nominations
     famous_stud_voting_ended_notification:
-      message_html: 'Studs Staying On For %{year}: %{kept_studs}<br>New Studs For %{year}: %{new_studs}<br>Retired Studs: %{retired_studs}<br>Non-Voted Studs: %{non_voted_studs}'
-      message_with_ties_html: 'Studs Staying On For %{year}: %{kept_studs}<br>New Studs For %{year}: %{new_studs}<br>Retired Studs: %{retired_studs}<br>Non-Voted Studs: %{non_voted_studs}<br>Tie-breaker Needed To Pick From: %{tied_studs}'
+      message_html: "Studs Staying On For %{year}: %{kept_studs}<br>New Studs For %{year}: %{new_studs}<br>Retired Studs: %{retired_studs}<br>Non-Voted Studs: %{non_voted_studs}"
+      message_with_ties_html: "Studs Staying On For %{year}: %{kept_studs}<br>New Studs For %{year}: %{new_studs}<br>Retired Studs: %{retired_studs}<br>Non-Voted Studs: %{non_voted_studs}<br>Tie-breaker Needed To Pick From: %{tied_studs}"
       title: Famous Stud Voting
       view_voting: Vote on Tie Breaker
     famous_stud_voting_notification:
@@ -53,7 +64,7 @@ en:
     horse_born_notification:
       message: The foal for %{sire} x %{dam} was born
       message_created: The created foal was born
-      title: 'Foal Birth: %{mare}'
+      title: "Foal Birth: %{mare}"
     horse_died_notification:
       message: "%{horse} has died"
       title: Horse Died
@@ -77,13 +88,13 @@ en:
       title: Horse Jockey Assignment
     horse_premature_notification:
       message: The foal for %{sire} x %{dam} was born premature
-      title: 'Foal Birth: %{mare}'
+      title: "Foal Birth: %{mare}"
     horse_retired_notification:
       message: "%{horse} has been retired"
       title: Horse Retired
     horse_stillborn_notification:
       message: The foal for %{sire} x %{dam} was stillborn
-      title: 'Stillborn Foal: %{mare}'
+      title: "Stillborn Foal: %{mare}"
     index:
       info: Info
       no_notifications: You have no notifications.
@@ -96,7 +107,7 @@ en:
       message: The lease on %{name} has ended.
       title: Lease Ended
     lease_offer_expiry_notification:
-      message: 'The lease offer on %{horse} for %{duration} (Fee: %{fee}) has expired.'
+      message: "The lease offer on %{horse} for %{duration} (Fee: %{fee}) has expired."
       title: Lease Offer Expired
     lease_offer_notification:
       accept_lease:
@@ -127,7 +138,7 @@ en:
       message: "%{stable} has purchased %{horse} for %{price}"
       title: Horse Sold
     sale_offer_expiry_notification:
-      message: 'The sale offer on %{horse} (Price: %{price}) has expired.'
+      message: "The sale offer on %{horse} (Price: %{price}) has expired."
       title: Sale Offer Expired
     sale_offer_notification:
       buy_horse:
@@ -156,7 +167,7 @@ en:
       title:
         died: Died
         retired: Retired
-        text: 'Stud %{event}: %{name}'
+        text: "Stud %{event}: %{name}"
     stud_booking_request_cancellation_notification:
       message: "%{stable} has cancelled a requested booking to %{stud} for %{mare} (Slot %{start} - %{end})"
       title: Stud Booking Request Cancelled
@@ -171,7 +182,7 @@ en:
       title:
         died: Died
         retired: Retired
-        text: 'Stud %{event}: %{name}'
+        text: "Stud %{event}: %{name}"
     update:
       success: Notification was marked as %{status}
     view_horse: View %{name}

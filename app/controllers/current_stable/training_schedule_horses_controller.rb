@@ -35,6 +35,7 @@ module CurrentStable
 
       schedule_horse.assign_attributes(schedule_params)
       if authorize(schedule_horse, :create?) && schedule_horse.save!
+        Racing::TrainingScheduleHorse.counter_culture_fix_counts
         flash[:notice] = t(".success", name: schedule_horse.horse.name, schedule: schedule.name)
         redirect_to stable_training_schedules_path
       else
