@@ -102,8 +102,8 @@
                   info[:total] = klass.count
                   info[:percent] = info[:rank].fdiv(info[:total])
                 end
+                races << info
               end
-              races << info
             else
               Racing::BreedersSeriesPotentialEntry.where(horse: @horse).max_rank.each do |potential_entry|
                 series_info = Config::Racing.qualification_classes.find { |info| info[:series] == potential_entry.series }
