@@ -26,7 +26,7 @@ module CurrentStable
     def update_user_activity
       activity = Current.user.activity || Current.user.build_activity
       activities = activity.activities.symbolize_keys
-      date = params[:this_date] ? params[:date] : Date.current
+      date = params[:this_date] ? Date.parse(params[:date]) : Date.current
       return if activities.key?(:view_recent_foals) && activities[:view_recent_foals].to_date >= date
 
       activities[:view_recent_foals] = date.to_date.beginning_of_day
