@@ -80,18 +80,18 @@ describe Auctions::HorseCreator do
 
   context "when stable cannot be found" do
     it "returns created false" do
-      result = described_class.new.create_horse(params.merge(stable_id: SecureRandom.uuid))
+      result = described_class.new.create_horse(params.merge(stable_id: -1))
       expect(result.created?).to be false
     end
 
     it "returns error" do
-      result = described_class.new.create_horse(params.merge(stable_id: SecureRandom.uuid))
+      result = described_class.new.create_horse(params.merge(stable_id: -1))
       expect(result.error).to eq error("stable_not_found")
     end
 
     it "does not consign horses" do
       expect do
-        described_class.new.create_horse(params.merge(stable_id: SecureRandom.uuid))
+        described_class.new.create_horse(params.merge(stable_id: -1))
       end.not_to change(Auctions::Horse, :count)
     end
   end
