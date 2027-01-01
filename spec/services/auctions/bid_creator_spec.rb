@@ -78,18 +78,18 @@ describe Auctions::BidCreator do
 
   context "when bidder cannot be found" do
     it "returns created false" do
-      result = described_class.new.create_bid(bid_params.merge(bidder_id: SecureRandom.uuid))
+      result = described_class.new.create_bid(bid_params.merge(bidder_id: -1))
       expect(result.created?).to be false
     end
 
     it "returns error" do
-      result = described_class.new.create_bid(bid_params.merge(bidder_id: SecureRandom.uuid))
+      result = described_class.new.create_bid(bid_params.merge(bidder_id: -1))
       expect(result.error).to eq error("bidder_not_found")
     end
 
     it "does not create bid" do
       expect do
-        described_class.new.create_bid(bid_params.merge(bidder_id: SecureRandom.uuid))
+        described_class.new.create_bid(bid_params.merge(bidder_id: -1))
       end.not_to change(Auctions::Bid, :count)
     end
   end
@@ -780,4 +780,3 @@ describe Auctions::BidCreator do
     @past_auction ||= create(:auction, :past)
   end
 end
-
