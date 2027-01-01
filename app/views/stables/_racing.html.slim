@@ -42,7 +42,7 @@ ruby:
             span.ml-2 class="text-#{(this_year.second_percent > lifetime.second_percent) ? "success" : "error"}"
               i.ph.ph-fill class="#{(this_year.second_percent > lifetime.second_percent) ? "ph-arrow-fat-up" : "ph-arrow-fat-down"}"
         td
-          = number_with_delimiter(lifetime.seconds.to_i)
+          = number_with_delimiter(lifetime&.seconds.to_i)
           = " (#{lifetime&.second_percent.to_f.round}%)"
       tr
         th = t(".shows")
@@ -82,7 +82,7 @@ ruby:
           = Game::MoneyFormatter.new(this_year&.earnings.to_i)
           - earnings_percent = lifetime&.earnings.to_i.positive? ? (this_year&.earnings.to_i.fdiv(lifetime&.earnings.to_i) * 100).round : 0
           = " (#{earnings_percent.round}%)"
-        td = Game::MoneyFormatter.new(lifetime.earnings.to_i)
+        td = Game::MoneyFormatter.new(lifetime&.earnings.to_i)
       tr
         th = t(".points")
         td
@@ -92,4 +92,4 @@ ruby:
           - else
             = " (0%)"
         td
-          = number_with_delimiter(lifetime.points)
+          = number_with_delimiter(lifetime&.points.to_i)
