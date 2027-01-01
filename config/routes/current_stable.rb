@@ -5,6 +5,7 @@ namespace :stable, module: "current_stable" do
   resources :boardings, only: %i[index new create update]
   resources :breeders_cup_qualified, only: :index
   resources :breeders_cup_nominations, only: %i[new create]
+  resources :breeders_series_nominations, only: %i[new create]
   resources :breeders_series_qualified, only: :index
   resources :budgets, only: %i[index]
   resources :current_boardings, only: :index

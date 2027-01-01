@@ -35,7 +35,8 @@ module Accounts
           { key: :recent_race_results, policy: CurrentStable::RaceResultPolicy },
           { key: :future_races, policy: CurrentStable::FutureRaceEntryPolicy },
           { key: :race_results, policy: CurrentStable::RaceResultPolicy },
-          { key: :nominate_breeders_cup }
+          { key: :nominate_breeders_cup },
+          { key: :nominate_breeders_series }
         ]
       end
     end
