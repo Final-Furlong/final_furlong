@@ -192,6 +192,9 @@ en:
     jockey_assignments:
       create:
         success: Successfully queued jockey assignments
+    lease_offers:
+      index:
+        title: Horses Offered for Lease
     leases:
       index:
         title: Leased Horses

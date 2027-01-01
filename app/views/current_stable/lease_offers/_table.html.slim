@@ -1,0 +1,34 @@
+/# locals: (offers:)
+- if offers.blank?
+  h4.text-muted.text-center.my-2
+    small = t("horses.lease_offers.index.no_offers")
+- else
+  .table-responsive-md
+    table.table.table-responsive.table-zebra
+      thead
+        tr
+          th = Horses::Horse.human_attribute_name("name")
+          th = t("horses.lease_offers.table.age_gender")
+          th = Horses::LeaseOffer.human_attribute_name("leaser")
+          th = Horses::LeaseOffer.human_attribute_name("fee")
+          th = t("common.actions.title")
+        tbody.table-group-divider
+          - offers.each do |offer|
+            - horse = offer.horse
+            tr
+              td.wb-break-all = link_to horse.name_with_title, horse_path(horse), target: "_top"
+              td.wb-break-all
+                = horse.age
+                = "yo "
+                = t("horses.genders.#{horse.gender}")
+              td
+                - if offer.leaser
+                  = offer.leaser.name
+                - else
+                  = t("horses.lease_offers.table.anyone")
+              td = Game::MoneyFormatter.new(offer.fee).to_s
+              td.actions-column.nav-item.dropdown
+                - if CurrentStable::LeaseOfferPolicy.new(Current.user, offer).destroy?
+                  - classes = "text-red-800 border border-red-900 bg-transparent hover:bg-red-900 hover:text-white font-medium rounded-lg text-xs px-3 py-1.5 text-center dark:hover:bg-red-600 dark:border-red-600 dark:text-red-500 dark:hover:text-white"
+                  = button_to horse_lease_offer_path(horse), class: classes, data: { turbo_confirm: t("horse.lease_offers.destroy.confirm"), turbo_method: :delete, turbo_frame: "modal" } do
+                    = t("horse.actions.lease_offer.cancel")

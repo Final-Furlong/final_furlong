@@ -124,6 +124,7 @@ en:
       track_record: Track Record
     lease_offers:
       index:
+        no_offers: No horses being offered for lease
         title: Horses for Lease
       lease_offer:
         anyone: Anyone
@@ -132,6 +133,7 @@ en:
         only_you: You
       table:
         age_gender: Age/Gender
+        anyone: Anyone
         lease_to: Lease To
     sale_offers:
       index:
