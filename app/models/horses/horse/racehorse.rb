@@ -147,7 +147,7 @@ module Horses
     scope :breeders_cup_qualified_enterable, -> { where(id: ::Racing::BreedersCupPotentialEntry.max_rank.select(:horse_id)) }
     scope :breeders_series_qualified_enterable, -> { where(id: ::Racing::BreedersSeriesPotentialEntry.max_rank.select(:horse_id)) }
 
-    delegate :in_transit?, to: :racehorse_metadata
+    delegate :in_transit?, to: :racehorse_metadata, allow_nil: true
 
     def status
       return I18n.t("horses.statuses.deceased") if deceased?

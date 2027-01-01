@@ -8,7 +8,7 @@ class Horses::CreateBabiesCallbackJob < ApplicationJob
 
     result = Horses::Breeding.where(status: "bred", year: Date.current.year).group(:event).count
     result[:new_babies] = foal_count
-    User::SendDeveloperNotifications.call(title: "FF Foals Created", message: "#{foal_count} foal(s) created!")
+    User::SendDeveloperNotifications.call(title: "FF Foals Created", message: "#{foal_count} foal(s) created!") unless foal_count.to_i.zero?
 
     store_job_info(outcome: result, class_name: "Horses::CreateBabiesJob")
   end

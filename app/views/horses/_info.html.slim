@@ -77,7 +77,7 @@
             th = t(".location")
             td
               - if horse.racehorse?
-                = horse.racehorse_metadata.location_string
+                = horse.racehorse_metadata&.location_string
                 - if horse.in_transit?
                   em.ml-2 = t(".in_transit", date: l(horse.last_shipment.arrival_date))
                 - elsif (board = horse.current_boarding)

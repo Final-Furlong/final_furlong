@@ -85,15 +85,20 @@ en:
           other: "%{count} Horses"
         races: Qualified Races
         title: Breeders' Cup Qualified Horses
-    breeders_series_qualified:
-      horse:
-        qualification: "%{series} - Rank %{rank}"
-      index:
-        qualified_count:
-          one: 1 Horse
-          other: "%{count} Horses"
-        races: Qualified Races
-        title: Breeders' Series Qualified Horses
+    breeders_series_nominations:
+      create:
+        success: Successfully nominated for the %{series}
+      new:
+        deadline_html: Nominations are due by <strong>January 31</strong> each year.
+        fee_info: Nomination fee is %{fee} (per %{foals} foals) for an annual nomination to the Breeders' Series races.
+        info: Nomination of a foal crop allows the foals from that year's crop to be raced in the Breeders' Series races.
+        no_series: You do not have any eligible horses to nominate.
+        nominate: Nominate
+        nominated: Nominated
+        nomination_cost: Nomination Cost
+        title: Nominate for Breeders' Series
+        total_bred: Total Bred
+        total_owned: Total Owned
     budgets:
       index:
         category:
@@ -438,6 +443,8 @@ en:
     actions:
       nominate_breeders_cup:
         title: Nominate for Breeders' Cup
+      nominate_breeders_series:
+        title: Nominate for Breeders' Series
     alerts:
       alerts_title: Stable Alerts
       auctions:
