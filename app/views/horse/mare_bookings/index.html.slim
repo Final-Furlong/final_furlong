@@ -5,8 +5,10 @@
     min_breed_date = last_race_date + 1.day if raced_this_year
     unless min_breed_date
       last_foal_date = @horse.foals.born.maximum(:date_of_birth)
-      foaled_this_year = last_foal_date&.year == Date.current.year || (Date.current - last_foal_date).to_i < Config::Breedings.min_days_delay_from_previous_foal
-      min_breed_date = last_foal_date + Config::Breedings.min_days_delay_from_previous_foal if foaled_this_year
+      if last_foal_date
+        foaled_this_year = last_foal_date&.year.to_i == Date.current.year || (Date.current - last_foal_date).to_i < Config::Breedings.min_days_delay_from_previous_foal
+        min_breed_date = last_foal_date + Config::Breedings.min_days_delay_from_previous_foal if foaled_this_year
+      end
     end
   p.font-bold.text-center.text-lg
     = t(".title", name: @horse.name)
