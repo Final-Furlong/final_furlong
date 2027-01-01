@@ -14,7 +14,7 @@ class Yearly::StartOfYearJob < ApplicationJob
   end
 
   def class_list
-    [Horses::UpdateAgesJob]
+    [Horses::UpdateAgesJob, Game::EclipseAwards::ProcessingJob]
   end
 end
 
