@@ -49,10 +49,12 @@ module Workouts
     end
 
     def store_initial_options(schedule)
-      activities = schedule.daily_activities
-      self.activities << self.activities.build(activity: activities.activity1, distance: activities.distance1, activity_index: 1)
-      self.activities << self.activities.build(activity: activities.activity2, distance: activities.distance2, activity_index: 2)
-      self.activities << self.activities.build(activity: activities.activity3, distance: activities.distance3, activity_index: 3)
+      activities = schedule&.daily_activities
+      if activities
+        self.activities << self.activities.build(activity: activities.activity1, distance: activities.distance1, activity_index: 1)
+        self.activities << self.activities.build(activity: activities.activity2, distance: activities.distance2, activity_index: 2)
+        self.activities << self.activities.build(activity: activities.activity3, distance: activities.distance3, activity_index: 3)
+      end
       self.effort = 100
       options = horse.race_options
       self.jockey = options&.first_jockey
