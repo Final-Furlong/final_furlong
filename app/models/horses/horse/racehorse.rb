@@ -1,6 +1,7 @@
 module Horses
   class Horse::Racehorse < Horse
     include Injurable
+    include NewlyRaceable
 
     friendly_id :name_and_foal_status, use: [:slugged, :finders, :history]
 
