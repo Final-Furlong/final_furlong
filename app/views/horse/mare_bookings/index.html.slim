@@ -38,6 +38,6 @@
               td = t("common.actions.title")
           tbody
             = render partial: "booking", collection: @bookings, locals: { min_breed_date: }
-    - if policy(Horses::Breeding.new).create?
+    - if policy(Horses::Breeding.new).new?
       .mt-4
         = render partial: "studs", locals: { mare: @horse }

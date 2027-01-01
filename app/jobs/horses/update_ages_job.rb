@@ -31,3 +31,4 @@ class Horses::UpdateAgesJob < ApplicationJob
     store_job_info(outcome: { horses: })
   end
 end
+

@@ -8,6 +8,10 @@ module Horses
       end
     end
 
+    def new?
+      Date.current.month < Config::Breedings.max_breeding_month
+    end
+
     def create?
       process_breeding_result.success?
     end
@@ -61,7 +65,7 @@ module Horses
 
     def process_breeding_result
       return Failure(:not_breeding_season) if Date.current.month > Config::Breedings.max_breeding_month
-      return Failure(:stud_not_old_enough) if record.stud.age < Config::Breedings.min_age
+      return Failure(:stud_not_old_enough) if record.stud && record.stud.age < Config::Breedings.min_age
       return Failure(:slot_missing) unless record.slot
       return Failure(:date_in_past) if record.slot.past?
       stud_options = record.stud.stud_options
