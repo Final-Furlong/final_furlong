@@ -34,6 +34,11 @@ Rails.application.configure do
         class: "Yearly::StartOfYearJob",
         enabled_by_default: -> { Rails.env.production? }
       },
+      yearly_bc_weanlings_reminder: {
+        cron: "1 1 1 9 *",
+        class: "Yearly::BreedersCupWeanlingNotificationReminderJob",
+        enabled_by_default: -> { Rails.env.production? }
+      },
       famous_stud_retirement: {
         cron: "1 3 25 11 *",
         class: "Breeding::FamousStudRetirementJob",
