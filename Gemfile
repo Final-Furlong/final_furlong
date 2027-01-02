@@ -89,6 +89,7 @@ gem "pg" # Use postgresql as the database for Active Record
 gem "pghero"
 gem "pg_query", ">= 2"
 gem "pg_search"
+gem "prosopite" # n+1 queries
 gem "rails-pg-extras"
 gem "scenic" # versioned views
 gem "store_model"
@@ -132,7 +133,6 @@ group :development, :test do
   gem "i18n-tasks"
   gem "isolator"
   gem "letter_opener"
-  gem "prosopite" # n+1 queries
   gem "puts_debuggerer"
   gem "reek", require: false
   gem "rubocop", require: false
