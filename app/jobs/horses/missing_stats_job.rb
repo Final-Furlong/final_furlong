@@ -18,6 +18,8 @@ class Horses::MissingStatsJob < ApplicationJob
       ids << horse.id
     end
     Horses::Horse.not_stillborn.where.not(id: Horses::FutureEvent.select(:horse_id)).where.not(id: ids).where.not(state: %w[retired deceased]).find_each do |horse|
+      next if horse.type == "Horses::Horse::Stud" && horse.famous_stud
+      
       batch.add(Horses::GenerateStatsJob.perform_later(id: horse.id))
       ids << horse.id
     end
@@ -26,4 +28,3 @@ class Horses::MissingStatsJob < ApplicationJob
     store_job_info(outcome: { horses: ids.count })
   end
 end
-
