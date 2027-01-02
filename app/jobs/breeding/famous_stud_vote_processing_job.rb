@@ -47,7 +47,12 @@ class Breeding::FamousStudVoteProcessingJob < ApplicationJob
       elsif stud.first.first == "Horses::Stud::FamousStudNomination"
         this_stud = stud.first.first.constantize.find(stud.first.last)
         non_voted_studs << this_stud.name
+        this_stud.delete
       end
+    end
+    Horses::Stud::FamousStudNomination.where.not(id: Horses::Stud::FamousStudVote.where(subject_type: "Horses::Stud::FamousStudNomination").select(:subject_id)).find_each do |non_voted_stud|
+      non_voted_studs << non_voted_stud.name
+      non_voted_stud.delete
     end
     Horses::Stud::FamousStudVote.delete_all
     send_notifications(kept_studs, new_studs, tied_studs, removed_studs, non_voted_studs)
