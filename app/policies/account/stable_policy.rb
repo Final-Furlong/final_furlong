@@ -61,7 +61,7 @@ module Account
     end
 
     def outstanding_stable_breeders_series
-      Prosopite.pause
+      Prosopite.pause if defined?(Prosopite)
       series = []
       %w[2yo 3yo 4yo steeplechase].each do |category|
         query = Horses::Horse::Racehorse.joins(:breeder).where(breeder: stable).active
@@ -83,7 +83,7 @@ module Account
           series << category if series_nominations.any? { |val| val == false }
         end
       end
-      Prosopite.resume
+      Prosopite.resume if defined?(Prosopite)
       series
     end
   end
