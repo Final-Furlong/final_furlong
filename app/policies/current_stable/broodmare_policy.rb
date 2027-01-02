@@ -2,6 +2,7 @@ module CurrentStable
   class BroodmarePolicy < ApplicationPolicy
     def breed?
       return false unless record.broodmare?
+      return false unless record.active?
       return false unless record.age >= Config::Breedings.min_age
       return false if Horses::Breeding.in_foal.exists?(mare: record)
 
