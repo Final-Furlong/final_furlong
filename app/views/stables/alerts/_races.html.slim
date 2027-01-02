@@ -29,8 +29,10 @@ ruby:
               = link_to post_parade_racing_races_path(date:), data: { turbo_frame: "_top" } do
                 = t(".claiming_alert_count", count: claiming_race.last)
                 = l(date, format: :long)
+              - Prosopite.pause
               - if Racing::Claim.exists?(claimer: Current.stable, race_date: date)
                 = t(".existing_claim")
+              - Prosopite.resume
           p.my-1
           - stable_entries.each do |stable_entry|
             - horses = Horses::Horse.model_name.human.downcase.pluralize(stable_entry.last)

@@ -23,11 +23,13 @@
                     = Game::EclipseAward.where(category: "breeder", awardable: stable).order(year: :asc).pluck(:year).join(", ")
           - if Racing::BreedersSeriesStableStanding.exists?(breeder_id: stable.id)
             - series = []
+            - Prosopite.pause
             - Racing::BreedersSeriesStableStanding.where(breeder_id: stable.id).find_each do |standing|
               - total = Racing::BreedersSeriesStableStanding.where(year: standing.year).count
               - rank = Racing::BreedersSeriesStableStanding.where(year: standing.year).where("points > ?", standing.points).count
               - if rank <= 2 && total >= 4
                 - series << { series: standing, rank: rank + 1, total: }
+            - Prosopite.resume
             - if series.any?
               .card.bg-base-100.w-full
                 .card-body.p-0.rounded-none

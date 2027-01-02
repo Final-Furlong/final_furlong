@@ -1,8 +1,8 @@
 module Horses::Stud
   class Death
-    attr_reader :horse
+    attr_reader :horse, :date
 
-    def initialize(horse:)
+    def initialize(horse:, date:)
       @horse = horse
     end
 
@@ -13,7 +13,7 @@ module Horses::Stud
         cancel_lease if horse.manager != horse.owner
         Horses::Stud::FutureBreedingEraser.new(horse:, type: "died").run
         if horse.state != "deceased"
-          horse.update(state: "deceased", manager: horse.owner, leaser: nil)
+          horse.update(date_of_death: date, state: "deceased", manager: horse.owner, leaser: nil)
           notify_death(horse:)
         end
       end

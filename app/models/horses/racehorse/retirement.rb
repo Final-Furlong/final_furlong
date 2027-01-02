@@ -15,7 +15,9 @@ module Horses::Racehorse
         horse.sale_offer&.destroy
         horse.race_entries.delete_all
         horse.future_race_entries.delete_all
+        Prosopite.pause
         ::Racing::RaceEntry.counter_culture_fix_counts
+        Prosopite.resume
         ::Racing::Claim.joins(:entry).where(entry: { horse: }).delete_all
         horse.breeders_cup_nomination&.destroy
         horse.current_injuries.delete_all

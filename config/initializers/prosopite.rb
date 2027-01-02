@@ -1,5 +1,13 @@
 if Rails.env.development?
   require "prosopite/middleware/rack"
   Rails.configuration.middleware.use(Prosopite::Middleware::Rack)
+  Prosopite.focus_stack_paths = [Rails.root.join("app").to_s]
+  Prosopite.display_max_n_queries = 3
+  Prosopite.display_query_count = true
+
+  # to skip scanning in-line
+  # Prosopite.pause
+  # <code that has N+1 queries>
+  # Prosopite.resume
 end
 

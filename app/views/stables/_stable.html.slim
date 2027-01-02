@@ -38,7 +38,7 @@
         tr
           td = t(".yearlings_count", count: stable.foals.yearling.count)
           td = t(".weanlings_count", count: stable.foals.weanling.count)
-          td = t(".retired_count", count: stable.racehorses.retired.count + stable.studs.retired.count + stable.broodmares.retired.count + stable.foals.retired.count)
+          td = t(".retired_count", count: Horses::Horse.managed_by(stable).where(state: "retired").count)
         - foals_count = Horses::Horse::Broodmare.managed_by(stable).joins(:next_foal).merge(Horses::Breeding.last_year).count
         - next_year_foals_count = Horses::Horse::Broodmare.managed_by(stable).joins(:next_foal).merge(Horses::Breeding.current_year).count
         - if foals_count.positive? || next_year_foals_count.positive?
